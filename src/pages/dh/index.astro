@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import QuoteForm from "../../components/QuoteForm.astro";
 import { site } from "../../data/site";
 import { resolveDoorHanger } from "../../data/door-hangers";
+import { coverageFaqAnswer } from "../../data/service-areas";
 
 // Server-rendered so ?d=<design> picks the copy and attribution on each scan.
 export const prerender = false;
@@ -29,12 +30,33 @@ const howItWorks = [
   },
 ];
 
+// Service names and one-line descriptions match the site's quote page copy.
 const services = [
-  "Lawn fertilization & weed control",
-  "Flower bed weed control & fertilization",
-  "Fire ant treatments",
-  "Mosquito, flea & tick treatments",
-  "Tree & shrub care",
+  {
+    name: "Lawn Fertilization & Weed Control",
+    desc: "Year-round nutrition and targeted weed control.",
+    featured: true,
+  },
+  { name: "Fire Ant Control", desc: "Seasonal fire ant treatments for South Louisiana lawns." },
+  { name: "Mosquito, Flea & Tick", desc: "Outdoor treatments for biting pests around the yard." },
+  { name: "Flower Bed Weed Control", desc: "Pre- and post-emergent control for beds." },
+  { name: "Tree & Shrub Care", desc: "Nutrition and pest care for ornamentals." },
+];
+
+// Existing site answers (RequestQuotePage FAQ + coverage helper). No new claims.
+const faqs = [
+  {
+    q: "How will I receive pricing?",
+    a: `Our local office follows up during business hours (${site.hours.label}) with clear pricing for your property.`,
+  },
+  {
+    q: "What should I expect after treatment?",
+    a: "We apply professional products according to their labels and provide any applicable watering, mowing, pet, and re-entry instructions with your service communication.",
+  },
+  {
+    q: "What areas does Grow Green service?",
+    a: coverageFaqAnswer(site.address.city),
+  },
 ];
 ---
 
@@ -92,6 +114,7 @@ const services = [
         </div>
 
         <div class="dh-lp__formcol" id="quote">
+          <p class="dh-lp__formnote">No obligation. Our St. Amant office reviews your request and follows up.</p>
           <QuoteForm
             source={hanger.formSource}
             leadSource={hanger.leadSource}
@@ -129,16 +152,35 @@ const services = [
     <section class="dh-lp__section dh-lp__section--alt" aria-labelledby="dh-services">
       <p class="dh-lp__kicker">Lawn and yard care</p>
       <h2 id="dh-services">Lawn and yard care for South Louisiana</h2>
-      <ul class="dh-lp__services">
-        {services.map((s) => <li>{s}</li>)}
+      <ul class="dh-lp__cards">
+        {services.map((s) => (
+          <li class:list={["dh-lp__card", s.featured && "dh-lp__card--featured"]}>
+            <h3>{s.name}</h3>
+            <p>{s.desc}</p>
+          </li>
+        ))}
       </ul>
       <p class="dh-lp__note">
-        Tell us what you’re seeing and we’ll recommend the right treatment for your grass and the season.
+        Not sure which treatment fits? Tell us what you’re seeing and our team will point you in the right direction.
       </p>
+    </section>
+
+    <section class="dh-lp__section" aria-labelledby="dh-faq">
+      <p class="dh-lp__kicker">Good to know</p>
+      <h2 id="dh-faq">Questions homeowners ask</h2>
+      <div class="dh-lp__faq">
+        {faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
     </section>
 
     <footer class="dh-lp__foot">
       <p class="dh-lp__foot-identity">Local · Family-owned · Firefighter-owned</p>
+      <p>Serving Greater Baton Rouge and surrounding South Louisiana communities.</p>
       <p>{site.address.full}</p>
       <p>Office hours: {site.hours.label} ({site.hours.timezone})</p>
       <p>
@@ -494,23 +536,104 @@ const services = [
     line-height: 1.5;
   }
 
-  .dh-lp__services {
+  .dh-lp__cards {
     list-style: none;
-    margin: 1.4rem 0 0;
+    margin: 1.5rem 0 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .dh-lp__card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.05rem 1.1rem;
+    box-shadow: 0 6px 18px rgba(7, 24, 13, 0.05);
+  }
+
+  .dh-lp__card h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.02rem;
+    color: var(--green-950);
+  }
+
+  .dh-lp__card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .dh-lp__card--featured {
+    border-color: var(--green-600);
+    box-shadow: 0 10px 26px rgba(47, 139, 58, 0.14);
+  }
+
+  .dh-lp__faq {
+    margin-top: 1.4rem;
+    max-width: 46rem;
+    display: grid;
     gap: 0.6rem;
   }
 
-  .dh-lp__services li {
-    background: var(--green-50);
-    border: 1px solid #cfe3d4;
-    border-radius: 999px;
-    padding: 0.55rem 1rem;
-    font-weight: 700;
-    font-size: 0.94rem;
-    color: var(--green-900);
+  .dh-lp__faq details {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1.05rem;
+  }
+
+  .dh-lp__faq summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--green-950);
+    list-style: none;
+  }
+
+  .dh-lp__faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dh-lp__faq summary::after {
+    content: "+";
+    float: right;
+    font-weight: 900;
+    color: var(--green-600);
+  }
+
+  .dh-lp__faq details[open] summary::after {
+    content: "–";
+  }
+
+  .dh-lp__faq details p {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .dh-lp__formnote {
+    margin: 0 0 0.75rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Featured service spans the full row; the other four sit in one balanced row. */
+  @media (min-width: 720px) {
+    .dh-lp__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dh-lp__card--featured {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .dh-lp__cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   .dh-lp__note {
