@@ -16,6 +16,10 @@ export type DoorHangerCopy = {
   headline: string;
   lead: string;
   bullets: string[];
+  /** Optional mascot shown beside the headline (matches the printed hanger art). */
+  mascot?: { src: string; alt: string; width: number; height: number };
+  /** Make "Call" the primary action (for hangers whose QR says "Scan to call"). */
+  callFirst?: boolean;
 };
 
 export const DOOR_HANGER_DEFAULT_COPY: DoorHangerCopy = {
@@ -40,6 +44,24 @@ export const doorHangerDesigns: Record<string, DoorHangerCopy> = {
       "We target weeds already growing and help prevent new ones",
       "Firefighter-owned, local crew",
     ],
+  },
+  // "Thicker grass. Fewer weeds." front / "Sorry we missed you" back (QR: Scan to call)
+  "missed-you": {
+    eyebrow: "Sorry we missed you",
+    headline: "Thicker grass. Fewer weeds.",
+    lead: "We were in the neighborhood and wanted to stop by and introduce ourselves. Having trouble with weeds or thin grass? We’d be glad to take a look with you.",
+    bullets: [
+      "Fertilization and weed control tailored to your grass and the season",
+      "Free lawn estimate, no obligation",
+      "Local, firefighter-owned crew",
+    ],
+    mascot: {
+      src: "/images/mascot/waving-240.webp",
+      alt: "Grow Green mascot waving hello",
+      width: 240,
+      height: 360,
+    },
+    callFirst: true,
   },
 };
 

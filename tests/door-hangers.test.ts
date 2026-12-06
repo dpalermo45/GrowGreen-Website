@@ -21,6 +21,18 @@ describe("door hanger QR landing", () => {
     expect(resolveDoorHanger("brand-new-design").copy).toEqual(DOOR_HANGER_DEFAULT_COPY);
   });
 
+  it("has a call-first missed-you design with the waving mascot", () => {
+    const hanger = resolveDoorHanger("missed-you");
+    expect(hanger.copy.headline).toBe("Thicker grass. Fewer weeds.");
+    expect(hanger.copy.callFirst).toBe(true);
+    expect(hanger.copy.mascot?.src).toBe("/images/mascot/waving-240.webp");
+    expect(hanger.attribution.utm_campaign).toBe("missed-you");
+    expect(hanger.formSource).toBe("door-hanger-qr-missed-you");
+    // Other designs stay estimate-first with no mascot.
+    expect(resolveDoorHanger("8-visits").copy.callFirst).toBeUndefined();
+    expect(resolveDoorHanger("8-visits").copy.mascot).toBeUndefined();
+  });
+
   it("attributes every scan to the Door Hanger lead source and its design", () => {
     const hanger = resolveDoorHanger("8-visits");
     expect(hanger.leadSource).toBe("Door Hanger");

@@ -97,6 +97,16 @@ const faqs = [
       <div class="dh-lp__hero-grid">
         <div class="dh-lp__intro">
           <p class="dh-lp__eyebrow">{hanger.copy.eyebrow}</p>
+          {hanger.copy.mascot && (
+            <img
+              class="dh-lp__mascot"
+              src={hanger.copy.mascot.src}
+              alt={hanger.copy.mascot.alt}
+              width={hanger.copy.mascot.width}
+              height={hanger.copy.mascot.height}
+              decoding="async"
+            />
+          )}
           <h1>{hanger.copy.headline}</h1>
           <p class="dh-lp__lead">{hanger.copy.lead}</p>
           <ul class="dh-lp__checks">
@@ -104,7 +114,7 @@ const faqs = [
               <li>{item}</li>
             ))}
           </ul>
-          <div class="dh-lp__cta">
+          <div class:list={["dh-lp__cta", hanger.copy.callFirst && "dh-lp__cta--call-first"]}>
             <a class="dh-lp__cta-primary" href="#quote">Get a free estimate</a>
             <a class="dh-lp__cta-call" href={`tel:${hanger.phoneTel}`}>Call {site.phone}</a>
           </div>
@@ -197,9 +207,17 @@ const faqs = [
       </p>
     </footer>
 
-    <div class="dh-lp__sticky" role="region" aria-label="Quick actions">
-      <a class="dh-lp__sticky-call" href={`tel:${hanger.phoneTel}`}>Call</a>
-      <a class="dh-lp__sticky-quote" href="#quote">Get a free estimate</a>
+    <div
+      class:list={["dh-lp__sticky", hanger.copy.callFirst && "dh-lp__sticky--call-first"]}
+      role="region"
+      aria-label="Quick actions"
+    >
+      <a class="dh-lp__sticky-call" href={`tel:${hanger.phoneTel}`}>
+        {hanger.copy.callFirst ? `Call ${site.phone}` : "Call"}
+      </a>
+      <a class="dh-lp__sticky-quote" href="#quote">
+        {hanger.copy.callFirst ? "Free estimate" : "Get a free estimate"}
+      </a>
     </div>
   </section>
 </BaseLayout>
@@ -412,7 +430,30 @@ const faqs = [
     border: 2px solid rgba(255, 255, 255, 0.55);
   }
 
+  /* Call-first designs ("Scan to call" hangers): Call is the gold primary action. */
+  .dh-lp__cta--call-first .dh-lp__cta-call {
+    order: -1;
+    background: var(--gold);
+    color: var(--green-950);
+    border-color: var(--gold);
+  }
+
+  .dh-lp__cta--call-first .dh-lp__cta-primary {
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+
+  .dh-lp__mascot {
+    float: right;
+    width: clamp(88px, 24vw, 150px);
+    height: auto;
+    margin: 0 0 0.5rem 0.9rem;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+  }
+
   .dh-lp__price {
+    clear: both;
     margin: 1rem 0 0;
     font-size: 0.92rem;
     color: rgba(255, 255, 255, 0.85);
@@ -695,6 +736,7 @@ const faqs = [
     min-height: 2.9rem;
     border-radius: var(--radius-sm);
     font-weight: 800;
+    text-align: center;
     text-decoration: none;
   }
 
@@ -707,6 +749,23 @@ const faqs = [
     background: var(--gold);
     color: var(--green-950);
     border: 2px solid var(--gold);
+  }
+
+  .dh-lp__sticky--call-first {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .dh-lp__sticky--call-first .dh-lp__sticky-call {
+    order: -1;
+    background: var(--gold);
+    color: var(--green-950);
+    border-color: var(--gold);
+  }
+
+  .dh-lp__sticky--call-first .dh-lp__sticky-quote {
+    background: transparent;
+    color: var(--green-800);
+    border-color: var(--green-800);
   }
 
   /* Desktop */
