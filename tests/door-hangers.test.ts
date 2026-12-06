@@ -33,6 +33,15 @@ describe("door hanger QR landing", () => {
     expect(resolveDoorHanger("8-visits").copy.mascot).toBeUndefined();
   });
 
+  it("has an estimate-first just-treated design with the spreader mascot", () => {
+    const hanger = resolveDoorHanger("just-treated");
+    expect(hanger.copy.headline).toBe("We just treated a lawn near you.");
+    expect(hanger.copy.callFirst).toBeUndefined();
+    expect(hanger.copy.mascot?.src).toBe("/images/mascot/spreader-320.webp");
+    expect(hanger.attribution.utm_campaign).toBe("just-treated");
+    expect(hanger.formSource).toBe("door-hanger-qr-just-treated");
+  });
+
   it("attributes every scan to the Door Hanger lead source and its design", () => {
     const hanger = resolveDoorHanger("8-visits");
     expect(hanger.leadSource).toBe("Door Hanger");
