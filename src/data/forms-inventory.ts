@@ -127,6 +127,7 @@ export const forms: FormDefinition[] = [
       "/gym-member-lawn-care-special/",
       "/nextdoor-estimate-request/",
       "/t/kyle-robison/",
+      "/dh/",
     ],
     purpose:
       "Offer-specific and technician-card estimate intake. Same CRM lead bridge as quote, with campaign or tech-referral lead-source / attribution.",
@@ -164,6 +165,7 @@ export const forms: FormDefinition[] = [
       "Inline success on the landing (offer confirmation preserved when offer is active)",
       "$25 offer landings: nextdoor-estimate-request, post-card-estimate-request, trucklead",
       "Technician card QR: /t/<slug>/ (seed: kyle-robison) — lead_source Technician Card - <Name>, UTMs tech-referral",
+      "Door hanger QR: /dh/?d=<design> — lead_source Door Hanger, utm_source door_hanger, utm_medium qr, utm_campaign <design>",
       "Retired /thank-you/ and /thank-you-nextdoor/ redirect to homepage",
       "Never merge careers into this handler",
     ],

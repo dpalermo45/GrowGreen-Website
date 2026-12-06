@@ -40,6 +40,8 @@ function shouldInclude(path: string): boolean {
   if (path.startsWith("/api/")) return false;
   // Technician business-card QR landings — reachable, noindex, not SEO inventory
   if (path.startsWith("/t/")) return false;
+  // Door hanger QR landing — noindex, one page for every hanger design
+  if (path.startsWith("/dh/")) return false;
   return true;
 }
 
