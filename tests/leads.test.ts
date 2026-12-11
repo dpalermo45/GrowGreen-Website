@@ -136,6 +136,16 @@ describe("payload mapping", () => {
     );
   });
 
+  it("maps campaign_id and ad_id for CRM inferred UTM / CAPI match keys", () => {
+    const payload = mapWebsiteLeadToCrm({
+      ...baseInput,
+      campaign_id: "120233445566",
+      ad_id: "120233445599",
+    });
+    expect(payload.campaign_id).toBe("120233445566");
+    expect(payload.ad_id).toBe("120233445599");
+  });
+
   it("prefers event_source_url over page_url when both present", () => {
     const payload = mapWebsiteLeadToCrm({
       ...baseInput,

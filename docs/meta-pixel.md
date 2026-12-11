@@ -13,7 +13,9 @@ Browser Meta Pixel for the Grow Green marketing site. CRM Conversions API / Subs
 | PageView | Once per distinct `pathname + search`; also listens for `astro:page-load` if client navigation is added later |
 | Lead | `window.ggwcTrackMetaLead` after confirmed `POST /api/leads/website/` acceptance only |
 | Lead `eventID` | Same value as CRM `browser_event_id` / form idempotency key; retries reuse it |
+| Lead `eventID` shape | CRM-safe: ≤128 chars, `[A-Za-z0-9\-_:.]+` (matches `normalize_browser_event_id`) |
 | Lead params | Empty object `{}` — no names, email, phone, or form contents |
+| Attribution | Shared `src/lib/analytics/attribution.ts`: UTM / fbclid / gclid / fbp / fbc / `campaign_id` / `ad_id`; session first-touch; synthesize `fbc` from `fbclid` when `_fbc` cookie missing |
 | Consent | Honors `window.__ggwcMarketingConsent === false` (explicit deny). Unset consent allows tracking |
 | Duplicate IDs | Do not also paste a Divi/GTM Pixel with a different or same ID |
 | Failure isolation | Pixel/consent failures never block lead submit or success UI |
@@ -59,8 +61,23 @@ Do **not** set this in local `.env` unless you intentionally want Pixel traffic 
 3. Mock/local: no Lead (Pixel off or `mocked: true`).
 4. Consent deny (`__ggwcMarketingConsent = false`): submit still succeeds; no Lead.
 
+## Attribution contract (website → CRM → CAPI)
+
+| Field | Website behavior |
+| --- | --- |
+| `utm_*` | From URL, else session first-touch, else form defaults (door hanger / tech card) |
+| `fbclid` / `gclid` | URL or session first-touch |
+| `fbp` | `_fbp` cookie (refreshed each capture) |
+| `fbc` | `_fbc` cookie, else `fb.1.{ms}.{fbclid}` when `fbclid` present |
+| `campaign_id` / `ad_id` | From `campaign_id` / `ad_id` (aliases `campaign.id` / `ad.id`) query params |
+| `browser_event_id` | Form idempotency UUID; Pixel `eventID` uses the same value |
+| `event_source_url` | Current page URL |
+
+CRM `enqueue_lead_created` reuses `browser_event_id` as CAPI `event_id` for Pixel↔server dedupe. Website never enables CAPI.
+
 ## Non-goals (follow-up elsewhere)
 
 - Do not enable CRM `META_CAPI_*` / flip `GGWC_SOCIAL_CAPI_DRY_RUN` from this website change.
 - CRM already documents `browser_event_id` dedupe + server CAPI queue — preserve that contract; do not change CRM code here.
 - CRM Academy / MCP knowledge updates are proposed in `docs/crm-doc-proposals.md` only — not applied here.
+- CRM Studio `default_guided_ad_link_url` currently stamps `utm_*` only — appending `campaign_id={{campaign.id}}&ad_id={{ad.id}}` (or numeric ids at create time) is a CRM-side follow-up.

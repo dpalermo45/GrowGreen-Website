@@ -147,10 +147,16 @@ export const forms: FormDefinition[] = [
       { name: "zip", label: "ZIP", type: "text", required: true },
       {
         name: "campaign_id",
-        label: "Campaign id",
+        label: "Meta campaign id",
         type: "hidden",
-        required: true,
-        notes: "Set per landing from src/data/campaigns.ts",
+        notes:
+          "From URL campaign_id / campaign.id when ads append it; not the website campaigns.ts slug",
+      },
+      {
+        name: "ad_id",
+        label: "Meta ad id",
+        type: "hidden",
+        notes: "From URL ad_id / ad.id when ads append it",
       },
       {
         name: "offer_code",

@@ -20,7 +20,7 @@ CRM request fields below were verified from the local CRM repo (`integrations/vi
 | Phone | Digits-only before CRM |
 | Core payload | `first_name`, `last_name`, `email`, `phone`, `lead_source`, `notes`, `property.{address1,city,state,postal_code}` |
 | Promotional SMS (CRM) | First-class `promotional_sms_opt_in` + `promotional_sms_disclosure`. CRM records consent only when opt-in is affirmative **and** disclosure matches CRM `PROMOTIONAL_SMS_DISCLOSURE` exactly (whitespace-normalized). Missing/false → no consent. |
-| Attribution (CRM) | First-class `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `gclid`, `fbc`, `fbp`, `campaign_id`, `ad_id`, `browser_event_id` (aliases `event_id` / `eventID`), `event_source_url` (alias `page_url`) |
+| Attribution (CRM) | First-class `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `gclid`, `fbc`, `fbp`, `campaign_id`, `ad_id`, `browser_event_id` (aliases `event_id` / `eventID`), `event_source_url` (alias `page_url`). Verified on CRM `aggressive-architecture-cleanup` `integrations/views/api_v1.create_lead` → `upsert_inferred_utm` + `enqueue_lead_created(browser_event_id=…)`. |
 | Notes (legacy PHP) | Fixed lines: “Website estimate request.”, optional Source/Page/Submitted, `SMS marketing opt-in: {Yes\|No}` — Astro no longer puts SMS/UTM into notes |
 | Acceptance | HTTP status &lt; 400 **and** JSON `customer.id` present; response to browser `{ ok: true, customer_id }` with **201** |
 | Careers | Must **not** use this lead intake. Live Divi posts to CRM public careers APIs; website proxies via `/api/careers/openings/` + `/api/careers/applications/` |
@@ -40,7 +40,8 @@ CRM request fields below were verified from the local CRM repo (`integrations/vi
 | Facebook LP form | `FacebookNovemberLanding` posts the same consent + attribution contract to `/api/leads/website/` | Replaces `/wp-json/ggwc/v1/website-lead` without browser CRM secrets |
 | GA4 page_view | Google tag in `BaseLayout` `<head>` when `PUBLIC_GA_MEASUREMENT_ID` is set; disabled when unset (local/preview); no PII/form payloads | See `docs/ga4.md` |
 | Meta Pixel PageView | Base snippet in `BaseLayout` when `PUBLIC_META_PIXEL_ID` is set; disabled when unset (local/preview) | See `docs/meta-pixel.md` |
-| Meta Pixel Lead | `ggwcTrackMetaLead` after confirmed acceptance (`ok` + `customer_id`, not `ignored`/`mocked`); `eventID` = `browser_event_id`; empty custom params; memory + sessionStorage dedupe | QuoteForm, RequestQuotePage, FacebookNovemberLanding; Pixel never blocks submit |
+| Meta Pixel Lead | `ggwcTrackMetaLead` after confirmed acceptance (`ok` + `customer_id`, not `ignored`/`mocked`); `eventID` = CRM-safe `browser_event_id` (≤128, token-safe); empty custom params; memory + sessionStorage dedupe | QuoteForm, RequestQuotePage, FacebookNovemberLanding; Pixel never blocks submit |
+| Browser attribution helper | `src/lib/analytics/attribution.ts` — first-touch session bag, `fbc` synthesis, `campaign_id`/`ad_id` capture | BaseLayout + all quote/Facebook LP forms |
 | Quote success UX | Inline “Thank you!” confirmation on the form page (no `/thank-you/` navigation); promo landings keep offer confirmation | Failed submits keep the form + error/retry |
 | Rate limiting | In-memory per-IP limits on website API | Not present in PHP proxy; defensive for public endpoint |
 | Trailing slash | Prefer `/api/leads/website/`; Astro uses `trailingSlash: "ignore"` so Google’s registered `/api/google-reviews/callback` (no slash) also resolves | Legacy WP path was `/wp-json/ggwc/v1/website-lead` |

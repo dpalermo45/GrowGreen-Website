@@ -356,32 +356,27 @@ const offerConfirmText = offerConfirm.trim();
 </style>
 
 <script>
+  import {
+    captureAndPersistBrowserAttribution,
+    normalizeBrowserEventIdForCrm,
+  } from "../lib/analytics/attribution";
+
   function uuid() {
     if (crypto.randomUUID) return crypto.randomUUID();
     return `ggwc-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   }
 
-  function cookieGet(name) {
-    const match = document.cookie.match(
-      new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"),
-    );
-    return match ? decodeURIComponent(match[1]) : "";
-  }
-
   function params(root) {
-    const q = new URLSearchParams(location.search);
     const el = root instanceof HTMLElement ? root : null;
-    return {
-      utm_source: q.get("utm_source") || el?.dataset.utmSource || "",
-      utm_medium: q.get("utm_medium") || el?.dataset.utmMedium || "",
-      utm_campaign: q.get("utm_campaign") || el?.dataset.utmCampaign || "",
-      utm_term: q.get("utm_term") || el?.dataset.utmTerm || "",
-      utm_content: q.get("utm_content") || el?.dataset.utmContent || "",
-      fbclid: q.get("fbclid") || "",
-      gclid: q.get("gclid") || "",
-      fbp: cookieGet("_fbp") || "",
-      fbc: cookieGet("_fbc") || "",
-    };
+    return captureAndPersistBrowserAttribution({
+      defaults: {
+        utm_source: el?.dataset.utmSource || "",
+        utm_medium: el?.dataset.utmMedium || "",
+        utm_campaign: el?.dataset.utmCampaign || "",
+        utm_term: el?.dataset.utmTerm || "",
+        utm_content: el?.dataset.utmContent || "",
+      },
+    });
   }
 
   document.querySelectorAll("[data-quote-form]").forEach((root) => {
@@ -406,10 +401,13 @@ const offerConfirmText = offerConfirm.trim();
     const backBtn = root.querySelector("[data-back]");
     const submitBtn = root.querySelector("[data-submit]");
     const mapToken = root.dataset.mapbox || "";
-    let idempotencyKey = uuid();
+    let idempotencyKey = normalizeBrowserEventIdForCrm(uuid()) || uuid();
     let submitting = false;
     let conversionFired = false;
     let suggestTimer;
+
+    /* Capture first-touch UTMs / click IDs even before submit. */
+    params(root);
 
     function showInlineSuccess(mocked) {
       const offerText = (root.dataset.offerConfirm || "").trim();

@@ -46,6 +46,7 @@ Browser form (Facebook ad LP / homepage / quote forms)
     - Browser `Lead` fires only after website `POST /api/leads/website/` confirms `ok` + `customer_id` (not careers, not mock, not thank-you revisits).
     - `eventID` equals CRM `browser_event_id` for CAPI dedupe; empty browser custom params (no PII in Pixel).
     - Website Pixel ID remains `1014961828315598`. Do not treat website Lead deploy as CAPI go-live.
+    - Website also persists first-touch UTMs in `sessionStorage` (`ggwc_attr_v1`), synthesizes `fbc` from `fbclid` when `_fbc` is missing, and forwards `campaign_id` / `ad_id` when present on the landing URL.
 
 12. **Inline quote confirmation (website):** Office/Academy/MCP process notes (proposal only): successful website quote requests confirm **on the form page** (“Thank you!” + one-business-day follow-up). Standalone `/thank-you/` (and nextdoor/core-aeration variants) now **301 to homepage** — do not train staff that a thank-you URL is required for a valid lead.
 
@@ -54,3 +55,7 @@ Browser form (Facebook ad LP / homepage / quote forms)
     - UTMs: `utm_source=technician-card`, `utm_medium=qr`, `utm_campaign=tech-referral`, `utm_content=<slug>`
     - Notes include `Referred by technician: <Full Name>` (plus Source/Page/Submitted lines)
     - No website-invented employee assignment field; office/CRM should filter on these fields until a first-class `referred_by` exists.
+
+14. **CRM Studio landing URL macros (follow-up in CRM repo):** `default_guided_ad_link_url` / `ensure_guided_ad_utms` should append `campaign_id` + `ad_id` (Meta `{{campaign.id}}` / `{{ad.id}}` or numeric ids after ad create) so website inferred attribution + Ads Overview can join spend to leads without relying only on `utm_campaign` / `utm_content` slugs. Proposal only here.
+
+15. **CAPI dry-run / live (owner gate, CRM-side):** Website alignment does not flip `GGWC_SOCIAL_CAPI_DRY_RUN` or `META_CAPI_*`. After a live website Lead with matching `eventID` is confirmed in Events Manager, owner may take CAPI out of dry-run under existing CRM gates.

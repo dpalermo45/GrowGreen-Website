@@ -226,6 +226,14 @@ const analyticsSlots = [
         </noscript>
       ) : null
     }
+    <script>
+      import { captureAndPersistBrowserAttribution } from "../lib/analytics/attribution";
+      /* First-touch UTM / click-ID capture so later quote forms keep Meta/CRM attribution. */
+      captureAndPersistBrowserAttribution();
+      document.addEventListener("astro:page-load", () => {
+        captureAndPersistBrowserAttribution();
+      });
+    </script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       window.ggwcTrack = function ggwcTrack(eventName, payload) {
@@ -243,7 +251,9 @@ const analyticsSlots = [
           var data = opts && opts.response;
           var httpOk = !!(opts && opts.httpOk);
           var eventId = String((opts && opts.browserEventId) || "").trim();
-          if (!eventId || eventId.length > 200) return false;
+          /* CRM normalize_browser_event_id: ≤128 token-safe chars. */
+          if (!eventId || eventId.length > 128) return false;
+          if (!/^[A-Za-z0-9\-_:.]+$/.test(eventId)) return false;
           if (!httpOk || !data || typeof data !== "object") return false;
           if (data.ok !== true) return false;
           if (data.ignored === true) return false;
