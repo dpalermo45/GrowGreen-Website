@@ -45,6 +45,23 @@ export const doorHangerDesigns: Record<string, DoorHangerCopy> = {
       "Firefighter-owned, local crew",
     ],
   },
+  // "We just treated a lawn near you" front / "Service area" back (QR: Get a Fast Quote)
+  "just-treated": {
+    eyebrow: "Hello, neighbor",
+    headline: "We just treated a lawn near you.",
+    lead: "Grow Green is a local, firefighter-owned crew serving Ascension, Livingston, Baton Rouge and surrounding areas. Get a fast quote for fertilization and weed control planned around your yard.",
+    bullets: [
+      "Lawn fertilization and weed control",
+      "Fast, free quote, no obligation",
+      "Local, firefighter-owned crew",
+    ],
+    mascot: {
+      src: "/images/mascot/spreader-320.webp",
+      alt: "Grow Green mascot with a lawn spreader",
+      width: 320,
+      height: 493,
+    },
+  },
   // "Thicker grass. Fewer weeds." front / "Sorry we missed you" back (QR: Scan to call)
   "missed-you": {
     eyebrow: "Sorry we missed you",

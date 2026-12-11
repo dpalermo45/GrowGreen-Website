@@ -425,10 +425,16 @@ const faqJsonLd = {
 <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
 
 <script>
+  import {
+    captureAndPersistBrowserAttribution,
+    normalizeBrowserEventIdForCrm,
+  } from "../lib/analytics/attribution";
+
   (function () {
     const root = document.getElementById("gg-quote-page");
     if (!root || root.dataset.bound === "1") return;
     root.dataset.bound = "1";
+    captureAndPersistBrowserAttribution();
 
     const mapToken = root.dataset.mapbox || "";
     const form = root.querySelector("#ggq-form");
@@ -448,16 +454,20 @@ const faqJsonLd = {
     const suggestions = root.querySelector("#ggq-suggestions");
     const phoneInput = root.querySelector("#ggq-phone");
 
-    let currentStep = 1;
-    let addressTimer = null;
-    let submitting = false;
-    let conversionFired = false;
-    let idempotencyKey = uuid();
-
     function uuid() {
       if (crypto.randomUUID) return crypto.randomUUID();
       return "quote-" + Date.now() + "-" + Math.random().toString(16).slice(2);
     }
+
+    function nextEventId() {
+      return normalizeBrowserEventIdForCrm(uuid()) || uuid();
+    }
+
+    let currentStep = 1;
+    let addressTimer = null;
+    let submitting = false;
+    let conversionFired = false;
+    let idempotencyKey = nextEventId();
 
     function digits(value) {
       return String(value || "").replace(/\D/g, "");
@@ -667,26 +677,8 @@ const faqJsonLd = {
       }
     });
 
-    function cookieGet(name) {
-      const match = document.cookie.match(
-        new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"),
-      );
-      return match ? decodeURIComponent(match[1]) : "";
-    }
-
     function trackingParams() {
-      const q = new URLSearchParams(location.search);
-      return {
-        utm_source: q.get("utm_source") || "",
-        utm_medium: q.get("utm_medium") || "",
-        utm_campaign: q.get("utm_campaign") || "",
-        utm_term: q.get("utm_term") || "",
-        utm_content: q.get("utm_content") || "",
-        gclid: q.get("gclid") || "",
-        fbclid: q.get("fbclid") || "",
-        fbp: cookieGet("_fbp") || "",
-        fbc: cookieGet("_fbc") || "",
-      };
+      return captureAndPersistBrowserAttribution();
     }
 
     form?.addEventListener("submit", async (event) => {
@@ -808,7 +800,7 @@ const faqJsonLd = {
           successPanel.focus({ preventScroll: true });
           successPanel.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-        idempotencyKey = uuid();
+        idempotencyKey = nextEventId();
       } catch (err) {
         if (submitError instanceof HTMLElement) {
           submitError.innerHTML =

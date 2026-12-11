@@ -89,7 +89,8 @@ Priority migration care (verified from Performance workbook): homepage (583 clic
 - **Meta Pixel:** install in `BaseLayout` when `PUBLIC_META_PIXEL_ID` is set (production: `1014961828315598`). Leave empty for local/preview. See `docs/meta-pixel.md`.
 - Init each tag once; one page view per real navigation (`astro:page-load` safe). Honor `window.__ggwcMarketingConsent === false`.
 - Never send names, email, phone, address, or form contents to GA4.
-- **Lead:** `ggwcTrackMetaLead` only after confirmed website quote acceptance; `eventID` = `browser_event_id`; empty custom params; dedupe in memory + sessionStorage. Never block submit on Pixel failure.
+- **Lead:** `ggwcTrackMetaLead` only after confirmed website quote acceptance; `eventID` = CRM-safe `browser_event_id` (≤128, token-safe); empty custom params; dedupe in memory + sessionStorage. Never block submit on Pixel failure.
+- **Attribution:** `src/lib/analytics/attribution.ts` — first-touch session UTMs/click IDs, synthesize `fbc` from `fbclid` when `_fbc` missing, forward `campaign_id`/`ad_id` when present. See `docs/meta-pixel.md`.
 - Do not enable CRM CAPI from this repo.
 
 ## Google reviews (website display only)

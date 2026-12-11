@@ -3,6 +3,8 @@
  * PageView install: BaseLayout. Lead: post-acceptance quote forms via ggwcTrackMetaLead.
  */
 
+import { normalizeBrowserEventIdForCrm } from "./attribution";
+
 /** Digits-only Meta Pixel IDs (reject placeholders / accidental tokens). */
 export function normalizeMetaPixelId(raw: string | undefined | null): string {
   const id = String(raw ?? "").trim();
@@ -78,11 +80,9 @@ export function isConfirmedWebsiteLeadAcceptance(
   return true;
 }
 
-/** browser_event_id / eventID shared with CRM for CAPI dedupe. */
+/** browser_event_id / eventID shared with CRM for CAPI dedupe (≤128, token-safe). */
 export function normalizeBrowserEventId(raw: string | undefined | null): string {
-  const id = String(raw ?? "").trim();
-  if (!id || id.length > 200) return "";
-  return id;
+  return normalizeBrowserEventIdForCrm(raw);
 }
 
 /**

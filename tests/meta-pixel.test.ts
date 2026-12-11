@@ -223,5 +223,7 @@ describe("Meta Lead fire gates", () => {
     expect(shouldFireMetaLead({ ...base, browserEventId: "" })).toBe(false);
     expect(shouldFireMetaLead({ ...base, browserEventId: "   " })).toBe(false);
     expect(normalizeBrowserEventId("  lead_shared  ")).toBe("lead_shared");
+    expect(normalizeBrowserEventId("bad id!")).toBe("badid");
+    expect(normalizeBrowserEventId("a".repeat(200)).length).toBe(128);
   });
 });

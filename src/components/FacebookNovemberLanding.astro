@@ -300,6 +300,8 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
             <input type="hidden" name="gclid" data-attribution="gclid" value="" />
             <input type="hidden" name="fbp" data-attribution="fbp" value="" />
             <input type="hidden" name="fbc" data-attribution="fbc" value="" />
+            <input type="hidden" name="campaign_id" data-attribution="campaign_id" value="" />
+            <input type="hidden" name="ad_id" data-attribution="ad_id" value="" />
             <input type="hidden" name="state" value="LA" />
 
             <div class="gg-honeypot" aria-hidden="true">
@@ -2026,6 +2028,11 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
 </style>
 
 <script>
+  import {
+    captureAndPersistBrowserAttribution,
+    normalizeBrowserEventIdForCrm,
+  } from "../lib/analytics/attribution";
+
   (function () {
     "use strict";
 
@@ -2097,13 +2104,14 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
 
     function getLeadKey() {
       var storageKey = "gg_facebook_november_2026_estimate_key";
-      var existing = safeSessionGet(storageKey);
+      var existing = normalizeBrowserEventIdForCrm(safeSessionGet(storageKey) || "");
       if (existing) return existing;
 
       var generated =
         window.crypto && typeof window.crypto.randomUUID === "function"
           ? window.crypto.randomUUID()
           : "fb-nov-lp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+      generated = normalizeBrowserEventIdForCrm(generated) || generated;
 
       safeSessionSet(storageKey, generated);
       return generated;
@@ -2193,15 +2201,9 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
       }
     }
 
-    function cookieGet(name) {
-      var match = document.cookie.match(
-        new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"),
-      );
-      return match ? decodeURIComponent(match[1]) : "";
-    }
-
     function fillAttribution() {
-      var params = new URLSearchParams(window.location.search);
+      var tracking = captureAndPersistBrowserAttribution();
+      var pageField = form.querySelector('[data-attribution="page_url"]');
       var keys = [
         "utm_source",
         "utm_medium",
@@ -2210,10 +2212,11 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
         "utm_term",
         "fbclid",
         "gclid",
+        "fbp",
+        "fbc",
+        "campaign_id",
+        "ad_id",
       ];
-      var pageField = form.querySelector('[data-attribution="page_url"]');
-      var fbpField = form.querySelector('[data-attribution="fbp"]');
-      var fbcField = form.querySelector('[data-attribution="fbc"]');
 
       if (pageField) {
         pageField.value = window.location.href.slice(0, 2000);
@@ -2221,16 +2224,9 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
 
       keys.forEach(function (key) {
         var field = form.querySelector('[data-attribution="' + key + '"]');
-        var value = params.get(key);
+        var value = tracking[key] || "";
         if (field && value) field.value = cleanValue(value, 500);
       });
-
-      if (fbpField && !fbpField.value) {
-        fbpField.value = cleanValue(cookieGet("_fbp"), 500);
-      }
-      if (fbcField && !fbcField.value) {
-        fbcField.value = cleanValue(cookieGet("_fbc"), 500);
-      }
     }
 
     function buildNotes() {
@@ -2306,6 +2302,8 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
         gclid: cleanValue(fieldByName("gclid").value, 500),
         fbp: cleanValue(fieldByName("fbp").value, 500),
         fbc: cleanValue(fieldByName("fbc").value, 500),
+        campaign_id: cleanValue(fieldByName("campaign_id").value, 500),
+        ad_id: cleanValue(fieldByName("ad_id").value, 500),
         browser_event_id: leadKey,
         idempotency_key: leadKey,
         website: cleanValue(fieldByName("website") && fieldByName("website").value, 120),
