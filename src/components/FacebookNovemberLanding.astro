@@ -4,28 +4,91 @@ import type { CampaignOffer } from "../data/campaigns";
 import { coverageShortPhrase } from "../data/service-areas";
 import { LA_MAPBOX_BBOX, LA_MAPBOX_PROXIMITY } from "../lib/geo/louisianaMapboxBias";
 import { PROMOTIONAL_SMS_DISCLOSURE } from "../lib/leads/promotionalSms";
+import {
+  facebookEstimateOfferActive,
+  resolveFacebookEstimateSeasonal,
+  type FacebookEstimateSeasonKey,
+} from "../data/facebook-estimate-seasonal";
 
 interface Props {
   campaign: CampaignOffer;
   offerActive: boolean;
 }
 
-const { campaign, offerActive } = Astro.props;
+const { campaign, offerActive: campaignOfferActive } = Astro.props;
 
 const mapToken = import.meta.env.PUBLIC_MAPBOX_TOKEN || "";
-const leadSource =
-  campaign.leadSourceHint ||
-  "Facebook Ad - November 50% Off First Treatment (Up to $75)";
-const promotion =
-  "November Facebook Promo - 50% Off First Lawn Treatment, Maximum $75 Discount";
+const seasonOverride = (import.meta.env.PUBLIC_FB_ESTIMATE_SEASON || "").trim();
+const seasonal = resolveFacebookEstimateSeasonal(
+  new Date(),
+  seasonOverride as FacebookEstimateSeasonKey,
+);
+const useSeasonalLanding = campaign.id === "facebook-estimate";
+const seasonalOfferOn = useSeasonalLanding && facebookEstimateOfferActive(seasonal);
+/** Timed campaign offer (e.g. facebook-50 November) OR seasonal pack offer. */
+const offerActive = useSeasonalLanding ? seasonalOfferOn : campaignOfferActive;
+
+const leadSource = useSeasonalLanding
+  ? seasonal.leadSource
+  : campaign.leadSourceHint ||
+    "Facebook Ad - November 50% Off First Treatment (Up to $75)";
+const promotion = offerActive
+  ? useSeasonalLanding
+    ? seasonal.promotion || seasonal.offerLabel
+    : "November Facebook Promo - 50% Off First Lawn Treatment, Maximum $75 Discount"
+  : "";
 const serviceLabel = "Lawn Fertilization & Weed Control";
 const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
+
+const headlineBefore = useSeasonalLanding ? seasonal.headlineBefore : "Less weeds.";
+const headlineEmphasis = useSeasonalLanding
+  ? seasonal.headlineEmphasis
+  : "More lawn to love.";
+const heroLead = useSeasonalLanding
+  ? seasonal.heroLead
+  : "Give your lawn a plan for every season. Get a free estimate for professional weed control and fertilization from your local, firefighter-owned team.";
+const proofPoints = useSeasonalLanding
+  ? seasonal.proofPoints
+  : ([
+      "Free, no-obligation estimate",
+      "Local firefighter-owned team",
+      `Plans start at $${site.startingPrice.amount}/${site.startingPrice.period}`,
+    ] as [string, string, string]);
+const seasonNoteTitle = useSeasonalLanding ? seasonal.seasonNoteTitle : "Why start in the fall?";
+const seasonNoteBody = useSeasonalLanding
+  ? seasonal.seasonNoteBody
+  : "Weed prevention is part of a year-round plan. Starting now lets us review your lawn and plan the next steps through the cooler months and into spring. We’ll explain what your lawn needs in your estimate.";
+const kicker = useSeasonalLanding
+  ? seasonal.kicker
+  : "South Louisiana lawns · Local lawn experts";
+const ctaPrimary = offerActive
+  ? useSeasonalLanding
+    ? seasonal.ctaPrimary
+    : "Claim the November offer"
+  : useSeasonalLanding
+    ? seasonal.ctaPrimary
+    : "Request my estimate";
+const formEyebrow = offerActive
+  ? useSeasonalLanding
+    ? seasonal.formEyebrow
+    : "Your November offer starts here"
+  : useSeasonalLanding
+    ? seasonal.formEyebrow
+    : "Request your free estimate";
+const offerNumberLabel = useSeasonalLanding
+  ? (seasonal.offerLabel || "").replace(/\s+/g, " ").trim()
+  : "50% off your first lawn treatment";
+const offerDetailLine = useSeasonalLanding
+  ? seasonal.offerDetail || seasonal.seasonLabel
+  : "November special · Save up to $75";
+const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn treatment offer";
 ---
 
 <section
   id="gg-fb-estimate"
-  aria-label="Grow Green November lawn treatment offer"
+  aria-label={`Grow Green ${ariaSeason}`}
   data-fb-november-landing
+  data-fb-estimate-season={useSeasonalLanding ? seasonal.seasonKey : "november-legacy"}
   data-lead-source={leadSource}
   data-source={leadSource}
   data-promotion={offerActive ? promotion : ""}
@@ -35,16 +98,53 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
   data-mapbox-bbox={LA_MAPBOX_BBOX}
   data-offer-active={offerActive ? "true" : "false"}
   data-sms-disclosure={smsDisclosure}
+  data-notes-landing={
+    useSeasonalLanding
+      ? `Landing page: Facebook estimate request (${seasonal.seasonLabel})`
+      : offerActive
+        ? "Landing page: Facebook - November 50% Off First Lawn Treatment (Up to $75)"
+        : "Landing page: Facebook estimate request"
+  }
+  data-content-name={
+    useSeasonalLanding
+      ? `Facebook Estimate Request · ${seasonal.seasonLabel}`
+      : "Facebook November 50% Off First Treatment Estimate"
+  }
+  style={useSeasonalLanding
+    ? `--gg-fb-hero-640: url('${seasonal.heroImage640}'); --gg-fb-hero-960: url('${seasonal.heroImage960}'); --gg-fb-hero-1280: url('${seasonal.heroImage1280}');`
+    : undefined}
 >
   <div class="gg-topline">
     {
       offerActive ? (
+        useSeasonalLanding ? (
+          <>
+            <span>{seasonal.seasonLabel}</span>
+            <span class="gg-topline__dot" aria-hidden="true" />
+            <strong>{seasonal.offerLabel}</strong>
+            {seasonal.offerDetail ? (
+              <>
+                <span class="gg-topline__dot" aria-hidden="true" />
+                <span>{seasonal.offerDetail}</span>
+              </>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <span>November special</span>
+            <span class="gg-topline__dot" aria-hidden="true" />
+            <strong>50% off your first lawn treatment</strong>
+            <span class="gg-topline__dot" aria-hidden="true" />
+            <span>Up to $75 off</span>
+          </>
+        )
+      ) : useSeasonalLanding ? (
         <>
-          <span>November special</span>
+          <span>{seasonal.seasonLabel}</span>
           <span class="gg-topline__dot" aria-hidden="true" />
-          <strong>50% off your first lawn treatment</strong>
+          <strong>Free estimate</strong>
           <span class="gg-topline__dot" aria-hidden="true" />
-          <span>Up to $75 off</span>
+          <span>Plans start at ${site.startingPrice.amount}/{site.startingPrice.period}</span>
         </>
       ) : (
         <>
@@ -89,28 +189,34 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
     <div class="gg-hero__veil" aria-hidden="true"></div>
     <div class="gg-shell gg-hero-grid">
       <div class="gg-hero-copy">
-        <span class="gg-kicker">South Louisiana lawns · Local lawn experts</span>
+        <span class="gg-kicker">{kicker}</span>
         <p class="gg-brand">Grow Green Weed Control</p>
         <h1>
-          Less weeds.
+          {headlineBefore}
           <br />
-          <em>More lawn to love.</em>
+          <em>{headlineEmphasis}</em>
         </h1>
-        <p class="gg-hero-lead">
-          Give your lawn a plan for every season. Get a free estimate for professional weed control
-          and fertilization from your local, firefighter-owned team.
-        </p>
+        <p class="gg-hero-lead">{heroLead}</p>
 
         {
           offerActive ? (
             <div class="gg-offer">
-              <div class="gg-offer-number">
-                50<small>% OFF</small>
-              </div>
-              <div class="gg-offer-text">
-                Your first lawn treatment
-                <span>November special · Save up to $75</span>
-              </div>
+              {useSeasonalLanding ? (
+                <div class="gg-offer-text">
+                  {offerNumberLabel}
+                  <span>{offerDetailLine}</span>
+                </div>
+              ) : (
+                <>
+                  <div class="gg-offer-number">
+                    50<small>% OFF</small>
+                  </div>
+                  <div class="gg-offer-text">
+                    Your first lawn treatment
+                    <span>November special · Save up to $75</span>
+                  </div>
+                </>
+              )}
               <img
                 class="gg-offer-mascot"
                 src="/images/mascot/backpack-sprayer.png"
@@ -119,6 +225,13 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
                 height="106"
                 decoding="async"
               />
+            </div>
+          ) : useSeasonalLanding ? (
+            <div class="gg-offer gg-offer-expired">
+              <div class="gg-offer-text">
+                {seasonal.seasonLabel}
+                <span>Request a free estimate — seasonal care, clear pricing.</span>
+              </div>
             </div>
           ) : (
             <div class="gg-offer gg-offer-expired">
@@ -131,23 +244,21 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
         }
 
         <ul class="gg-hero-points">
-          <li>Free, no-obligation estimate</li>
-          <li>Local firefighter-owned team</li>
-          <li>Plans start at ${site.startingPrice.amount}/{site.startingPrice.period}</li>
+          {proofPoints.map((point) => (
+            <li>{point}</li>
+          ))}
         </ul>
 
         <div class="gg-hero-actions">
           <a class="gg-hero-cta" href="#gg-estimate-form-card">
-            {offerActive ? "Claim the November offer" : "Request my estimate"}
+            {ctaPrimary}
           </a>
           <a class="gg-hero-call" href={`tel:${site.phoneTel}`}>Call {site.phone}</a>
         </div>
       </div>
 
       <div class="gg-form-card" id="gg-estimate-form-card">
-          <p class="gg-form-eyebrow">
-            {offerActive ? "Your November offer starts here" : "Request your free estimate"}
-          </p>
+          <p class="gg-form-eyebrow">{formEyebrow}</p>
           <h2>Let’s price your lawn.</h2>
           <p class="gg-form-intro">
             Tell us where to look and how to reach you. We’ll prepare your custom estimate, usually
@@ -157,7 +268,11 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
           {
             offerActive ? (
               <div class="gg-offer-banner">
-                <strong>50% off your first lawn treatment — up to $75 off.</strong>
+                <strong>
+                  {useSeasonalLanding
+                    ? `${offerNumberLabel}${offerDetailLine ? ` — ${offerDetailLine}` : ""}`
+                    : "50% off your first lawn treatment — up to $75 off."}
+                </strong>
                 <br />
                 Requesting an estimate is free. You decide before any service begins.
               </div>
@@ -345,7 +460,9 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
               <strong>Usually sent within 1 business day.</strong>
               {
                 offerActive
-                  ? "50% off your first lawn treatment, up to $75 off."
+                  ? useSeasonalLanding
+                    ? offerNumberLabel || seasonal.seasonLabel
+                    : "50% off your first lawn treatment, up to $75 off."
                   : site.startingPrice.short
               }
             </p>
@@ -372,7 +489,9 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
             {
               offerActive ? (
                 <p class="gg-success-offer">
-                  November offer: 50% off your first lawn treatment, up to $75 off.
+                  {useSeasonalLanding
+                    ? `${offerNumberLabel}${offerDetailLine ? ` · ${offerDetailLine}` : ""}`
+                    : "November offer: 50% off your first lawn treatment, up to $75 off."}
                 </p>
               ) : null
             }
@@ -471,12 +590,8 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
           height="110"
         />
         <div>
-          <strong>Why start in the fall?</strong>
-          <p>
-            Weed prevention is part of a year-round plan. Starting now lets us review your lawn and
-            plan the next steps through the cooler months and into spring. We’ll explain what your
-            lawn needs in your estimate.
-          </p>
+          <strong>{seasonNoteTitle}</strong>
+          <p>{seasonNoteBody}</p>
         </div>
       </div>
     </div>
@@ -528,7 +643,11 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
           Central, Zachary and surrounding communities. We’ll confirm availability for your address.
         </p>
         <button class="gg-scroll-button gg-local-cta" type="button" data-scroll-to-estimate>
-          {offerActive ? "Claim my November offer" : "Get my free estimate"}
+          {offerActive
+            ? useSeasonalLanding
+              ? ctaPrimary
+              : "Claim my November offer"
+            : "Get my free estimate"}
           <span aria-hidden="true">→</span>
         </button>
       </div>
@@ -560,7 +679,9 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
           <p>
             {
               offerActive
-                ? "Accept when you’re ready. Your November discount applies to your first lawn treatment, up to $75 off."
+                ? useSeasonalLanding
+                  ? `Accept when you’re ready. ${offerNumberLabel || "Your seasonal offer"} will be confirmed in your estimate.`
+                  : "Accept when you’re ready. Your November discount applies to your first lawn treatment, up to $75 off."
                 : "Accept when you’re ready. Your estimate confirms the details for your lawn."
             }
           </p>
@@ -568,7 +689,11 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
       </div>
       <div class="gg-process__cta">
         <button class="gg-scroll-button" type="button" data-scroll-to-estimate>
-          {offerActive ? "Claim 50% off my first treatment" : "Get my free estimate"}
+          {offerActive
+            ? useSeasonalLanding
+              ? ctaPrimary
+              : "Claim 50% off my first treatment"
+            : "Get my free estimate"}
           <span aria-hidden="true">→</span>
         </button>
       </div>
@@ -587,7 +712,7 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
       </div>
       <div>
         {
-          offerActive && (
+          offerActive && !useSeasonalLanding && (
             <details open>
               <summary>How does the November offer work?</summary>
               <p>
@@ -596,6 +721,19 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
                 discount of $75. For example, a $100 first treatment saves $50; a $200 first treatment
                 saves $75. The offer applies to the first lawn treatment, rather than an ongoing
                 monthly discount. Your estimate will confirm the details.
+              </p>
+            </details>
+          )
+        }
+        {
+          offerActive && useSeasonalLanding && (
+            <details open>
+              <summary>How does this seasonal offer work?</summary>
+              <p>
+                Request your free lawn treatment estimate through this page. If a seasonal promotion
+                is active ({offerNumberLabel}
+                {offerDetailLine ? ` — ${offerDetailLine}` : ""}), your estimate will confirm how it
+                applies. Requesting an estimate alone does not enroll you or authorize a charge.
               </p>
             </details>
           )
@@ -633,7 +771,9 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
         <p>
           {
             offerActive
-              ? "Start yours with 50% off your first lawn treatment. Up to $75 off."
+              ? useSeasonalLanding
+                ? `Start with a free estimate${offerNumberLabel ? ` — ${offerNumberLabel}` : ""}.`
+                : "Start yours with 50% off your first lawn treatment. Up to $75 off."
               : "Start with a free estimate from your local, firefighter-owned team."
           }
         </p>
@@ -648,7 +788,10 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
     {
       offerActive ? (
         <p>
-          <strong>November offer:</strong> 50% off the first lawn treatment, maximum savings $75.
+          <strong>{useSeasonalLanding ? "Seasonal offer:" : "November offer:"}</strong>{" "}
+          {useSeasonalLanding
+            ? `${offerNumberLabel}${offerDetailLine ? ` · ${offerDetailLine}` : ""}.`
+            : "50% off the first lawn treatment, maximum savings $75."}{" "}
           Requesting an estimate alone does not apply a discount. Regular program pricing applies to
           subsequent treatments. Offer details will be confirmed in your estimate.
         </p>
@@ -668,7 +811,9 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
     <button class="gg-sticky-button" type="button" data-scroll-to-estimate>
       {
         offerActive
-          ? "Free Estimate · 50% Off First Treatment*"
+          ? useSeasonalLanding
+            ? `Free Estimate${offerNumberLabel ? ` · ${offerNumberLabel}` : ""}`
+            : "Free Estimate · 50% Off First Treatment*"
           : "Get My Free Estimate"
       }
     </button>
@@ -845,18 +990,19 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: url("/images/home/hero-lawn-640.webp") center / cover no-repeat;
+    background: var(--gg-fb-hero-640, url("/images/home/hero-lawn-640.webp")) center / cover
+      no-repeat;
     transform: scale(1.04);
     animation: gg-ken 18s ease-in-out infinite alternate;
   }
   @media (min-width: 700px) {
     #gg-fb-estimate .gg-hero__media {
-      background-image: url("/images/home/hero-lawn-960.webp");
+      background-image: var(--gg-fb-hero-960, url("/images/home/hero-lawn-960.webp"));
     }
   }
   @media (min-width: 1100px) {
     #gg-fb-estimate .gg-hero__media {
-      background-image: url("/images/home/hero-lawn-1280.webp");
+      background-image: var(--gg-fb-hero-1280, url("/images/home/hero-lawn-1280.webp"));
     }
   }
   #gg-fb-estimate .gg-hero__veil {
@@ -1892,12 +2038,15 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
     var MAPBOX_PROXIMITY = root.getAttribute("data-mapbox-proximity") || "";
     var MAPBOX_BBOX = root.getAttribute("data-mapbox-bbox") || "";
     var LEAD_SOURCE =
-      root.getAttribute("data-lead-source") ||
-      "Facebook Ad - November 50% Off First Treatment (Up to $75)";
+      root.getAttribute("data-lead-source") || "Facebook Ad - Estimate Request";
     var PROMOTION = root.getAttribute("data-promotion") || "";
     var SERVICE = root.getAttribute("data-service") || "Lawn Fertilization & Weed Control";
     var OFFER_ACTIVE = root.getAttribute("data-offer-active") === "true";
     var SMS_DISCLOSURE = root.getAttribute("data-sms-disclosure") || "";
+    var NOTES_LANDING =
+      root.getAttribute("data-notes-landing") || "Landing page: Facebook estimate request";
+    var CONTENT_NAME =
+      root.getAttribute("data-content-name") || "Facebook Estimate Request";
 
     var form = root.querySelector("#gg-estimate-form");
     var formCard = root.querySelector("#gg-estimate-form-card");
@@ -2085,12 +2234,7 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
     }
 
     function buildNotes() {
-      var lines = [
-        OFFER_ACTIVE
-          ? "Landing page: Facebook - November 50% Off First Lawn Treatment (Up to $75)"
-          : "Landing page: Facebook estimate request",
-        "Service: " + SERVICE,
-      ];
+      var lines = [NOTES_LANDING, "Service: " + SERVICE];
       if (PROMOTION) {
         lines.push("Promotion: " + PROMOTION);
       }
@@ -2587,7 +2731,7 @@ const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
               window.ggwcTrack("ggwc_lead_accepted", {
                 customer_id: result.data.customer_id,
                 mocked: !!result.data.mocked,
-                content_name: "Facebook November 50% Off First Treatment Estimate",
+                content_name: CONTENT_NAME,
               });
             } catch (trackError) {
               /* Tracking must never block a successful submission. */

@@ -46,17 +46,17 @@ export const campaigns: CampaignOffer[] = [
     id: "facebook-estimate",
     slug: "facebook-estimate-request",
     title: "Facebook Estimate Request",
-    headline: "Less weeds. More lawn to love.",
+    headline: "Seasonal Facebook estimate landing (stable URL)",
     summary:
-      "Facebook estimate request page; WP copy also references the November 50% / $75 offer.",
-    offerLabel: "50% off your first lawn treatment",
-    offerDetail: "November special · Save up to $75",
-    expiresAt: "2026-12-01T06:00:00.000Z",
+      "Stable Meta website destination. Hero, headline, offer, and proof refresh by South Louisiana season — no per-ad landing URLs.",
+    /** Timed promos live in facebook-estimate-seasonal.ts; leave blank for evergreen. */
+    offerLabel: undefined,
+    offerDetail: undefined,
+    expiresAt: null,
     status: "active",
-    leadSourceHint:
-      "Facebook Ad - November 50% Off First Treatment (Up to $75)",
+    leadSourceHint: "Facebook Ad - Estimate Request",
     notes:
-      "Shares November offer + Divi form contract with facebook-50. Auto-expires after November 2026.",
+      "CRM Studio / guided link ads default here. Seasonal copy: src/data/facebook-estimate-seasonal.ts (aligned with CRM ads_landing_seasonal).",
     scrubbedClaims: [
       "8 treatments per year (confirm before bundling into offer copy)",
       "No long-term contract (confirm terms)",

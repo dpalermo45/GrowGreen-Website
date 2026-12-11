@@ -14,6 +14,8 @@ const redirects: Record<string, string> = {
   "/contact/": "/contact-us/",
   "/privacy": "/privacy-policy/",
   "/privacy/": "/privacy-policy/",
+  "/get-quote": "/facebook-estimate-request/",
+  "/get-quote/": "/facebook-estimate-request/",
   "/request-": "/request-a-quote/",
   "/request-/": "/request-a-quote/",
   "/about": "/about-us/",
