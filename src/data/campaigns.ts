@@ -31,12 +31,11 @@ export const campaigns: CampaignOffer[] = [
     offerDetail: "November special · Save up to $75",
     /** End of November America/Chicago — offer auto-hides after this instant */
     expiresAt: "2026-12-01T06:00:00.000Z",
-    status: "active",
-    /** Exact CRM lead_source / source strings from live Divi module */
-    leadSourceHint:
-      "Facebook Ad - November 50% Off First Treatment (Up to $75)",
+    status: "expired",
+    /** CRM stable string (November Divi offer expired Dec 2026). */
+    leadSourceHint: "Facebook Ad - Estimate Request",
     notes:
-      "Divi source saved to form page code.txt. Auto-expires after November 2026 (America/Chicago).",
+      "November 50% offer expired 2026-12-01. lead_source aligned to CRM STABLE_LEAD_SOURCE / FACEBOOK_ESTIMATE_LEAD_SOURCE.",
     scrubbedClaims: [
       "8 treatments per year (confirm before bundling into offer copy)",
       "No long-term contract (confirm terms)",

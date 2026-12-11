@@ -5,6 +5,7 @@ import { coverageShortPhrase } from "../data/service-areas";
 import { LA_MAPBOX_BBOX, LA_MAPBOX_PROXIMITY } from "../lib/geo/louisianaMapboxBias";
 import { PROMOTIONAL_SMS_DISCLOSURE } from "../lib/leads/promotionalSms";
 import {
+  FACEBOOK_ESTIMATE_LEAD_SOURCE,
   facebookEstimateOfferActive,
   resolveFacebookEstimateSeasonal,
   type FacebookEstimateSeasonKey,
@@ -30,8 +31,7 @@ const offerActive = useSeasonalLanding ? seasonalOfferOn : campaignOfferActive;
 
 const leadSource = useSeasonalLanding
   ? seasonal.leadSource
-  : campaign.leadSourceHint ||
-    "Facebook Ad - November 50% Off First Treatment (Up to $75)";
+  : campaign.leadSourceHint || FACEBOOK_ESTIMATE_LEAD_SOURCE;
 const promotion = offerActive
   ? useSeasonalLanding
     ? seasonal.promotion || seasonal.offerLabel
