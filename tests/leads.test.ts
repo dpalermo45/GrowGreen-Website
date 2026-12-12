@@ -168,8 +168,7 @@ describe("payload mapping", () => {
   });
 
   it("preserves Facebook campaign lead_source string", () => {
-    const leadSource =
-      "Facebook Ad - November 50% Off First Treatment (Up to $75)";
+    const leadSource = "Facebook Ad - Estimate Request";
     const payload = mapWebsiteLeadToCrm({
       ...baseInput,
       lead_source: leadSource,

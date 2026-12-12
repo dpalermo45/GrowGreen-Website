@@ -35,7 +35,7 @@ CRM request fields below were verified from the local CRM repo (`integrations/vi
 | Mock mode | `GGWC_CRM_MODE=mock` (default) accepts locally with a fake `customer_id` and never calls CRM | Safe local preview; missing live config must not fake success in `live` mode |
 | Bare HTTP 200 | Empty/`{}` body or missing `customer.id` is **failure**, even if status is 200 | PHP already required `customer.id`; website strengthens “never celebrate bare 200” |
 | Consent never inferred | Unchecked / missing → `promotional_sms_opt_in: false`. Disclosure is whatever the form presented (sent verbatim); website forms use CRM’s canonical promotional disclosure text | Matches CRM `opted_in_value` / disclosure match rules |
-| Attribution mapping | Supported UTM / click-ID / `event_source_url` sent as CRM fields; `lead_source` unchanged (`Website` default; Facebook LP keeps Divi string) | Parity with CRM `create_lead` view |
+| Attribution mapping | Supported UTM / click-ID / `event_source_url` sent as CRM fields; `lead_source` unchanged (`Website` default; Facebook estimate LPs use CRM stable `Facebook Ad - Estimate Request`) | Parity with CRM `create_lead` / `ads_landing_seasonal.STABLE_LEAD_SOURCE` |
 | Notes enrichment | Source / Page / Submitted / promotion / services / customer free-text only | Office context without duplicating consent or attribution |
 | Facebook LP form | `FacebookNovemberLanding` posts the same consent + attribution contract to `/api/leads/website/` | Replaces `/wp-json/ggwc/v1/website-lead` without browser CRM secrets |
 | GA4 page_view | Google tag in `BaseLayout` `<head>` when `PUBLIC_GA_MEASUREMENT_ID` is set; disabled when unset (local/preview); no PII/form payloads | See `docs/ga4.md` |
