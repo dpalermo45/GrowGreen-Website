@@ -40,6 +40,7 @@ Browser form (Facebook ad LP / homepage / quote forms)
 10. **Meta Pixel PageView (website, 2026-11-10):** After the Astro site deploys with `PUBLIC_META_PIXEL_ID=1014961828315598`, update CRM-side docs when convenient (not done in the website PR):
     - `docs/specs/social-media/PHASE_6_CAPI.md` marketing-site Pixel audit: base PageView snippet is on the Astro `BaseLayout` (not WordPress/Divi); consent gate `__ggwcMarketingConsent === false`.
     - `docs/website_lead_bridge.md` / Events Manager checklist: browser PageView Pixel ID is `1014961828315598`; Lead still post-acceptance only; CAPI remains CRM-flagged/dry-run until a separate CRM change.
+    - **WP bridge retired on live Astro host (verified 2026-12-13):** `POST /wp-json/ggwc/v1/website-lead` returns **404** HTML. Browser posts to **`POST /api/leads/website/`** (Astro), which Bearer-posts CRM `POST /integrations/api/v1/leads/` and returns `{ ok, customer_id, mocked }` — CRM raw success remains `{ customer: { id }, property? }` with **no** top-level `ok`/`success`/`id`. Update `docs/website_lead_bridge.md`, Academy, and MCP so they do not teach the WP URL or “gate Pixel on raw CRM `body.ok`” for the public site.
     - Admin Academy / MCP knowledge (`mcp-knowledge-stays-current` / Social Hub topics): note public-site PageView vs CRM CAPI lifecycle — do **not** claim CAPI is live from this website-only change.
 
 11. **Meta Pixel Lead (website, quote acceptance):** When the Astro Lead browser event ships, CRM docs/Academy/MCP should note (proposal only — not applied here):

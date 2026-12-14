@@ -13,7 +13,10 @@ export type CrmConfig = {
     | "reject"
     | "timeout"
     | "malformed"
-    | "http200_empty";
+    /** CRM ambiguous 201 `{ok:true}` without customer — not a Pixel-eligible accept. */
+    | "ambiguous_ok"
+    | "http200_empty"
+    | "auth_fail";
 };
 
 export function readCrmConfigFromEnv(
@@ -46,16 +49,34 @@ async function mockCrm(
     case "null_customer":
       return { status: 201, body: { customer: { id: null } } };
     case "reject":
-      return { status: 422, body: { error: "CRM rejected the lead." } };
+      return { status: 400, body: { error: "CRM rejected the lead." } };
     case "timeout":
       return { status: 0, body: null, timedOut: true };
     case "malformed":
+    case "ambiguous_ok":
+      /* CRM InboundLeadAmbiguousAccepted — 201 with ok only, no customer.id */
       return { status: 201, body: { ok: true } };
     case "http200_empty":
       return { status: 200, body: {} };
+    case "auth_fail":
+      return { status: 401, body: { error: "Invalid or missing API key." } };
     case "success":
     default:
-      return { status: 201, body: { customer: { id: "mock-customer-1001" } } };
+      /* CRM shape A: customer (+ optional property); no top-level ok/success/id */
+      return {
+        status: 201,
+        body: {
+          customer: {
+            id: "mock-customer-1001",
+            lifecycle_stage: "lead",
+            status: "inactive",
+          },
+          property: {
+            id: "mock-property-1",
+            customer_id: "mock-customer-1001",
+          },
+        },
+      };
   }
 }
 

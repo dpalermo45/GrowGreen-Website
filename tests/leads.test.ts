@@ -214,12 +214,37 @@ describe("CRM acceptance parsing", () => {
     expect(res).toEqual({ ok: true, customer_id: 42 });
   });
 
+  it("accepts CRM shape A with property and no top-level ok", () => {
+    const res = parseCrmAcceptance(201, {
+      customer: { id: 986, lead_source: "Facebook Ad - Estimate Request" },
+      property: { id: 1, customer_id: 986, city: "St. Amant" },
+    });
+    expect(res).toEqual({ ok: true, customer_id: 986 });
+  });
+
+  it("rejects CRM ambiguous 201 {ok:true} without customer.id", () => {
+    const res = parseCrmAcceptance(201, { ok: true });
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.code).toBe("malformed_success");
+  });
+
   it("surfaces upstream rejection", () => {
-    const res = parseCrmAcceptance(422, { error: "bad lead" });
+    const res = parseCrmAcceptance(400, { error: "bad lead" });
     expect(res.ok).toBe(false);
     if (!res.ok) {
       expect(res.code).toBe("upstream");
       expect(res.message).toBe("bad lead");
+    }
+  });
+
+  it("surfaces CRM auth failure", () => {
+    const res = parseCrmAcceptance(401, {
+      error: "Invalid or missing API key.",
+    });
+    expect(res.ok).toBe(false);
+    if (!res.ok) {
+      expect(res.code).toBe("upstream");
+      expect(res.message).toBe("Invalid or missing API key.");
     }
   });
 });
