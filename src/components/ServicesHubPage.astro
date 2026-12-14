@@ -2,6 +2,7 @@
 import QuoteForm from "./QuoteForm.astro";
 import { site } from "../data/site";
 import { coverageFaqAnswer, areaServedSchema } from "../data/service-areas";
+import { heroImageAlts } from "../data/hero-image-alts";
 import "../styles/services-hub.css";
 
 const source = "Services Page";
@@ -388,7 +389,7 @@ function goalIcon(kind: (typeof goals)[number]["icon"]) {
     <div class="svc-hero__media" aria-hidden="true">
       <img
         src="/images/home/hero-lawn.webp"
-        alt=""
+        alt={heroImageAlts.lawnWithYardSign}
         width="1920"
         height="1080"
         decoding="async"

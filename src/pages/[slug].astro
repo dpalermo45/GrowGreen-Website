@@ -7,12 +7,14 @@ import ServicePageView from "../components/ServicePageView.astro";
 import CampaignPageView from "../components/CampaignPageView.astro";
 import BlogPostPage from "../components/BlogPostPage.astro";
 import { serviceBySlug, relatedServicePages, services } from "../data/services";
-import { campaignBySlug } from "../data/campaigns";
+import { campaignBySlug, campaignRobotsMeta } from "../data/campaigns";
 import { blogPostBySlug, blogPosts } from "../data/blog-posts.generated";
 import { readableToArticleHtml } from "../lib/content/articleHtml";
 import { curatedArticleHtmlFor } from "../data/blog-articles";
 import { loadPageContent } from "../lib/content/loadPageContent";
 import { allGeoPageSlugs, resolveGeoPage } from "../lib/geo/resolveGeoPage";
+import { preferredCanonicalForGeoPage } from "../lib/geo/preferredCanonical";
+import { breadcrumbListJsonLd, geoBreadcrumbs, normalizeGeoSeoTitle } from "../lib/seo/breadcrumbs";
 import { parishMediaFor } from "../data/parish-media";
 import { PARISH_TRUST_VIDEO, parishVideoFor } from "../data/parish-video";
 import { site } from "../data/site";
@@ -167,8 +169,11 @@ const articleHtml = post
     <BaseLayout
       title={`${parishHub.displayTitle} | Grow Green Weed Control`}
       description={parishHub.intro}
-      canonicalPath={geo.path}
+      canonicalPath={preferredCanonicalForGeoPage(geo)}
       ogImage={parishOg}
+      jsonLd={breadcrumbListJsonLd(
+        geoBreadcrumbs(parishHub.displayTitle, preferredCanonicalForGeoPage(geo)),
+      )}
     >
       {parishVideo && (
         <meta
@@ -199,7 +204,14 @@ const articleHtml = post
 
 {
   kind === "geo" && geo && !isParishHubPage(geo) && (
-    <BaseLayout title={geo.seoTitle} description={geo.seoDesc} canonicalPath={geo.path}>
+    <BaseLayout
+      title={normalizeGeoSeoTitle(geo.seoTitle)}
+      description={geo.seoDesc}
+      canonicalPath={preferredCanonicalForGeoPage(geo)}
+      jsonLd={breadcrumbListJsonLd(
+        geoBreadcrumbs(geo.cityName || geo.title, preferredCanonicalForGeoPage(geo)),
+      )}
+    >
       <CityPageView page={geo} />
     </BaseLayout>
   )
@@ -211,13 +223,7 @@ const articleHtml = post
       title={`${campaign.title} | Grow Green Weed Control`}
       description={campaign.summary}
       canonicalPath={`/${slug}/`}
-      robots={
-        campaign.id === "nextdoor" ||
-        campaign.id === "postcard" ||
-        campaign.id === "trucklead"
-          ? "noindex, follow"
-          : undefined
-      }
+      robots={campaignRobotsMeta(campaign)}
       hideChrome={
         campaign.id === "facebook-50" ||
         campaign.id === "facebook-estimate" ||
@@ -247,6 +253,7 @@ const articleHtml = post
       description={post.seoDesc || post.paragraphs?.[0] || post.title}
       canonicalPath={post.path}
       ogImage={`/images/blog/${post.slug}-640.webp`}
+      ogType="article"
     >
       <link
         slot="head"

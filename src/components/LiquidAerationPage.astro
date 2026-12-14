@@ -2,6 +2,7 @@
 import QuoteForm from "./QuoteForm.astro";
 import { site } from "../data/site";
 import { coverageFaqAnswer, coverageShortPhrase, areaServedSchema } from "../data/service-areas";
+import { heroImageAlts } from "../data/hero-image-alts";
 import "../styles/liquid-aeration.css";
 
 const source = "Liquid Aeration Service Page";
@@ -227,7 +228,7 @@ const breadcrumbSchema = {
         sizes="100vw"
         width="1280"
         height="853"
-        alt=""
+        alt={heroImageAlts.liquidAeration}
         decoding="async"
         fetchpriority="high"
       />

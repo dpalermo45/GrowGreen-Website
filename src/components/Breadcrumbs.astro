@@ -1,0 +1,99 @@
+---
+import type { BreadcrumbItem } from "../lib/seo/breadcrumbs";
+
+interface Props {
+  items: BreadcrumbItem[];
+  /** Visual tone for dark photo heroes vs light pages. */
+  tone?: "light" | "on-dark";
+  class?: string;
+}
+
+const { items, tone = "light", class: className } = Astro.props;
+const last = items.length - 1;
+---
+
+{
+  items.length > 0 && (
+    <nav
+      class:list={["gg-crumbs", tone === "on-dark" && "gg-crumbs--on-dark", className]}
+      aria-label="Breadcrumb"
+    >
+      <ol class="gg-crumbs__list">
+        {items.map((item, i) => (
+          <li class="gg-crumbs__item">
+            {i < last ? (
+              <a href={item.path}>{item.name}</a>
+            ) : (
+              <span aria-current="page">{item.name}</span>
+            )}
+            {i < last && (
+              <span class="gg-crumbs__sep" aria-hidden="true">
+                /
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .gg-crumbs {
+    margin: 0 0 0.85rem;
+  }
+
+  .gg-crumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #64766c;
+  }
+
+  .gg-crumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .gg-crumbs a {
+    color: #2f7a43;
+    text-decoration: none;
+  }
+
+  .gg-crumbs a:hover,
+  .gg-crumbs a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .gg-crumbs__sep {
+    color: #9aab9f;
+    font-weight: 600;
+  }
+
+  .gg-crumbs [aria-current="page"] {
+    color: #14251a;
+  }
+
+  .gg-crumbs--on-dark .gg-crumbs__list {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .gg-crumbs--on-dark a {
+    color: #f0d48a;
+  }
+
+  .gg-crumbs--on-dark .gg-crumbs__sep {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .gg-crumbs--on-dark [aria-current="page"] {
+    color: #fff;
+  }
+</style>

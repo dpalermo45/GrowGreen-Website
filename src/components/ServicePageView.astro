@@ -1,10 +1,12 @@
 ---
 import QuoteForm from "./QuoteForm.astro";
 import CtaBand from "./CtaBand.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
 import { site } from "../data/site";
 import { services } from "../data/services";
 import { serviceAreaCount } from "../data/service-areas";
 import { loadPageContent, normalizePlainText } from "../lib/content/loadPageContent";
+import { breadcrumbListJsonLd, serviceBreadcrumbs } from "../lib/seo/breadcrumbs";
 import "../styles/service-page.css";
 import "../styles/faq-accordion.css";
 
@@ -163,18 +165,22 @@ const listItems = (rich?.list_items || [])
   .slice(0, 10);
 
 const showBullets = bullets.length > 0 && features.length < 3;
+const servicePath = slug ? `/${slug}/` : Astro.url.pathname;
+const crumbItems = parentHref && parentLabel
+  ? [
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services/" },
+      { name: parentLabel, path: parentHref },
+      { name: title, path: servicePath },
+    ]
+  : serviceBreadcrumbs(title, servicePath);
+const breadcrumbJsonLd = breadcrumbListJsonLd(crumbItems);
 ---
 
 <section class="svc-hero" aria-labelledby="svc-hero-title">
   <div class="container svc-hero__grid">
     <div class="svc-hero__copy motion-rise">
-      {
-        parentHref && parentLabel && (
-          <p class="svc-hero__parent">
-            <a href={parentHref}>← {parentLabel}</a>
-          </p>
-        )
-      }
+      <Breadcrumbs items={crumbItems} />
       <p class="svc-eyebrow">Lawn treatment service</p>
       <h1 id="svc-hero-title">{title}</h1>
       <p class="svc-lead">{heroLead}</p>
@@ -457,3 +463,5 @@ const showBullets = bullets.length > 0 && features.length < 3;
   heading={`Get a clear plan for ${title}`}
   text={`Tell us the service address — our local office in ${site.address.city} follows up during business hours.`}
 />
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />

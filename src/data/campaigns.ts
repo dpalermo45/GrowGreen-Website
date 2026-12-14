@@ -135,3 +135,31 @@ export const campaignBySlug = Object.fromEntries(
 export const campaignsNeedingReview = campaigns.filter(
   (c) => c.status === "active-review" || (c.expiresAt === null && Boolean(c.offerLabel)),
 );
+
+/**
+ * Paid / QR channel landings that stay reachable for ads and print, but must not
+ * compete in organic search even while status is "active".
+ */
+const PAID_CHANNEL_NOINDEX_IDS = new Set(["nextdoor", "postcard", "trucklead"]);
+
+/**
+ * Only fully active, non-paid-QR campaigns may be organically indexed.
+ * Expired, draft, and active-review offers stay reachable but noindex.
+ */
+export function campaignIsOrganicIndexable(campaign: CampaignOffer): boolean {
+  if (campaign.status !== "active") return false;
+  if (PAID_CHANNEL_NOINDEX_IDS.has(campaign.id)) return false;
+  return true;
+}
+
+/** Meta robots for campaign landings. `undefined` = use BaseLayout default (index when enabled). */
+export function campaignRobotsMeta(campaign: CampaignOffer): string | undefined {
+  return campaignIsOrganicIndexable(campaign) ? undefined : "noindex, follow";
+}
+
+/** Paths excluded from the public sitemap (trailing slash). */
+export function campaignSitemapExcludedPaths(): string[] {
+  return campaigns
+    .filter((c) => !campaignIsOrganicIndexable(c))
+    .map((c) => `/${c.slug}/`);
+}

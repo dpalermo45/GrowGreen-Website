@@ -2,6 +2,7 @@
 import QuoteForm from "./QuoteForm.astro";
 import { site } from "../data/site";
 import { coverageFaqAnswer, areaServedSchema } from "../data/service-areas";
+import { heroImageAlts } from "../data/hero-image-alts";
 import "../styles/mosquito-flea-tick.css";
 
 const source = "Mosquito Flea Tick Page";
@@ -218,7 +219,7 @@ const breadcrumbSchema = {
         sizes="100vw"
         width="1920"
         height="1280"
-        alt=""
+        alt={heroImageAlts.mosquitoHabitat}
         decoding="async"
         fetchpriority="high"
       />

@@ -8,6 +8,7 @@ import {
   coverageShortPhrase,
   serviceAreaCount,
 } from "../data/service-areas";
+import { heroImageAlts } from "../data/hero-image-alts";
 import "../styles/homepage.css";
 
 const checkSvg = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -86,11 +87,11 @@ const programRounds = [
 
 /** Short homepage sample — full 40 live on /service-areas/. */
 const popularAreas = [
-  { label: "Baton Rouge", href: "/lawn-treatments-baton-rouge/" },
-  { label: "Prairieville", href: "/lawn-treatment-service-prairieville-la/" },
-  { label: "Gonzales", href: "/lawn-treatment-service-in-gonzales-la/" },
-  { label: "Denham Springs", href: "/lawn-treatment-service-in-denham-springs-la/" },
-  { label: "Walker", href: "/lawn-treatment-service-in-walker-la/" },
+  { label: "Baton Rouge", href: "/service-areas/baton-rouge/" },
+  { label: "Prairieville", href: "/service-areas/prairieville/" },
+  { label: "Gonzales", href: "/service-areas/gonzales/" },
+  { label: "Denham Springs", href: "/service-areas/denham-springs/" },
+  { label: "Walker", href: "/service-areas/walker/" },
   { label: "St. Amant", href: "/service-areas/st-amant/" },
 ] as const;
 
@@ -116,6 +117,19 @@ const serviceListJsonLd = {
 <div id="gg-homepage">
   <!-- 1. Offer + estimate -->
   <section id="gg-hero" aria-label="Hero">
+    <picture class="hero-bg" aria-hidden="true">
+      <source media="(min-width: 1500px)" srcset="/images/home/hero-lawn-1600.webp" type="image/webp" />
+      <source media="(min-width: 1100px)" srcset="/images/home/hero-lawn-1280.webp" type="image/webp" />
+      <source media="(min-width: 700px)" srcset="/images/home/hero-lawn-960.webp" type="image/webp" />
+      <img
+        src="/images/home/hero-lawn-640.webp"
+        alt={heroImageAlts.lawnWithYardSign}
+        width="1600"
+        height="900"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
     <div class="hero-wrap">
       <div class="copy">
         <div class="hero-brand">

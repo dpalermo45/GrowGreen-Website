@@ -151,3 +151,20 @@ Total URLs recorded: **138**
 | `/wp-json/ggwc/v1/website-lead/` | intentionally_excluded | 410 | WordPress administrative or theme asset URL — do not recreate | gsc:Not found (404) |
 | `/wp-json/wp/v2/posts/` | intentionally_excluded | 410 | WordPress administrative or theme asset URL — do not recreate | gsc:Blocked due to other 4xx issue, gsc:Crawled - currently not indexed |
 | `/wp-login.php` | intentionally_excluded | 410 | WordPress administrative or theme asset URL — do not recreate | gsc:Excluded by ‘noindex’ tag |
+
+## Local SEO canonical consolidation (2026-12-13)
+
+City hubs under `/service-areas/{slug}/` are the preferred organic URLs. Legacy WP city landings for treatment / fertilization / weed control stay **200** (URL preserved) but emit `rel=canonical` to the matching city hub and are **omitted from sitemap.xml**. Specialty landings (e.g. `/fire-ant-treatments-baton-rouge/`) and primary parish hubs keep self-canonical + sitemap inclusion. Ascension related URLs (`/lawn-fertilization-ascension/`, `/weed-control-ascension/`) canonicalize to `/lawn-treatments-ascension/`.
+
+Implementation: `src/lib/geo/preferredCanonical.ts` (driven by `existingUrl` / `relatedUrls` on `serviceAreas` + `serviceAreaHubs`).
+
+### Campaign indexing
+
+| Path | Organic index | Notes |
+| --- | --- | --- |
+| `/facebook-estimate-request/` | yes | Stable Meta destination (`status: active`) |
+| `/request-an-estimate-facebook-50/` | no | Expired Nov 50% offer — `noindex, follow`, sitemap-excluded |
+| `/gym-member-lawn-care-special/` | no | `active-review` until partner offer confirmed |
+| `/nextdoor-estimate-request/`, `/post-card-estimate-request/`, `/trucklead/` | no | Paid/QR channels — reachable, noindex |
+
+Helpers: `campaignIsOrganicIndexable` / `campaignRobotsMeta` in `src/data/campaigns.ts`.

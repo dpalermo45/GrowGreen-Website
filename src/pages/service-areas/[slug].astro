@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import QuoteForm from "../../components/QuoteForm.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { serviceAreas } from "../../data/service-areas";
 import {
   assertAllServiceAreaContentPresent,
@@ -10,6 +11,11 @@ import {
 } from "../../data/service-area-content";
 import { services } from "../../data/services";
 import { site } from "../../data/site";
+import { heroImageAlts } from "../../data/hero-image-alts";
+import {
+  breadcrumbListJsonLd,
+  cityHubBreadcrumbs,
+} from "../../lib/seo/breadcrumbs";
 import "../../styles/service-area.css";
 import "../../styles/faq-accordion.css";
 
@@ -121,7 +127,9 @@ const imageJsonLd =
       }
     : undefined;
 
-const jsonLd = [faqJsonLd, imageJsonLd].filter(Boolean);
+const crumbItems = cityHubBreadcrumbs(page.name, page.slug);
+const breadcrumbJsonLd = breadcrumbListJsonLd(crumbItems);
+const jsonLd = [faqJsonLd, breadcrumbJsonLd, imageJsonLd].filter(Boolean);
 ---
 
 <BaseLayout
@@ -140,7 +148,7 @@ const jsonLd = [faqJsonLd, imageJsonLd].filter(Boolean);
           <source media="(max-width: 1099px)" srcset="/images/home/hero-lawn-960.webp" type="image/webp" />
           <img
             src="/images/home/hero-lawn-640.webp"
-            alt=""
+            alt={`${page.name}: ${heroImageAlts.lawnWithYardSign}`}
             width="1280"
             height="720"
             decoding="async"
@@ -151,6 +159,7 @@ const jsonLd = [faqJsonLd, imageJsonLd].filter(Boolean);
       <div class="sa-hero__shade" aria-hidden="true"></div>
       <div class="sa-hero__inner">
         <div class="sa-hero__copy motion-rise">
+          <Breadcrumbs items={crumbItems} tone="on-dark" />
           <div class="sa-hero__brand">
             <img src="/images/brand/logo-128.webp" width="56" height="56" alt="" decoding="async" />
             <span>Grow Green Weed Control</span>

@@ -1,6 +1,7 @@
 ---
 import QuoteForm from "./QuoteForm.astro";
 import CtaBand from "./CtaBand.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
 import { site } from "../data/site";
 import { services } from "../data/services";
 import { serviceAreaCount } from "../data/service-areas";
@@ -19,6 +20,8 @@ import {
   parishTrustVideoSchema,
   parishVideoFor,
 } from "../data/parish-video";
+import { geoBreadcrumbs } from "../lib/seo/breadcrumbs";
+import { preferredCanonicalForGeoPage } from "../lib/geo/preferredCanonical";
 import "../styles/faq-accordion.css";
 
 interface Props {
@@ -38,6 +41,7 @@ const faqs = [
 ].filter((faq, index, all) => all.findIndex((f) => f.q === faq.q) === index).slice(0, 10);
 const featuredServices = services.slice(0, 6);
 const uniqueParas = (page.bodyParas || []).filter(Boolean).slice(0, 4);
+const crumbItems = geoBreadcrumbs(hub.displayTitle, preferredCanonicalForGeoPage(page));
 
 const highlights = [
   {
@@ -77,6 +81,7 @@ const steps = [
 <section class="parish-hero" aria-labelledby="parish-hero-title">
   <div class="container parish-hero__grid">
     <div class="parish-hero__copy motion-rise">
+      <Breadcrumbs items={crumbItems} />
       <p class="parish-eyebrow">{hub.eyebrow}</p>
       <h1 id="parish-hero-title">{hub.displayTitle}</h1>
       <p class="parish-lead">{hub.intro}</p>

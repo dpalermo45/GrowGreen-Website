@@ -1,9 +1,10 @@
 import type { APIRoute } from "astro";
 import { services, relatedServicePages } from "../data/services";
 import { serviceAreas } from "../data/service-areas";
-import { campaigns } from "../data/campaigns";
+import { campaignIsOrganicIndexable, campaigns, campaignSitemapExcludedPaths } from "../data/campaigns";
 import { blogPosts } from "../data/blog-posts.generated";
 import { allGeoPages } from "../lib/geo/resolveGeoPage";
+import { geoPathIsSitemapCanonical, normalizeSitePath } from "../lib/geo/preferredCanonical";
 
 export const prerender = true;
 
@@ -28,10 +29,8 @@ const excludedExact = new Set([
   "/thank-you-core-aeration/",
   "/test/",
   "/google-reviews/setup/",
-  // Paid/QR campaign landings — publicly reachable, but noindex + sitemap-excluded
-  "/nextdoor-estimate-request/",
-  "/post-card-estimate-request/",
-  "/trucklead/",
+  // Campaigns that are paid/QR, expired, draft, or pending review
+  ...campaignSitemapExcludedPaths(),
 ]);
 
 function shouldInclude(path: string): boolean {
@@ -55,14 +54,26 @@ export const GET: APIRoute = ({ site }) => {
   for (const s of services) paths.add(`/${s.slug}/`);
   for (const slug of Object.keys(relatedServicePages)) paths.add(`/${slug}/`);
   for (const a of serviceAreas) paths.add(`/service-areas/${a.slug}/`);
-  for (const g of allGeoPages()) paths.add(g.path.endsWith("/") ? g.path : `${g.path}/`);
-  for (const c of campaigns) paths.add(`/${c.slug}/`);
+  // Only list geo URLs that are their own preferred canonical (not city-hub duplicates).
+  for (const g of allGeoPages()) {
+    const path = normalizeSitePath(g.path);
+    if (geoPathIsSitemapCanonical(path)) paths.add(path);
+  }
+  for (const c of campaigns) {
+    if (campaignIsOrganicIndexable(c)) paths.add(`/${c.slug}/`);
+  }
   for (const p of blogPosts) paths.add(p.path.endsWith("/") ? p.path : `${p.path}/`);
+
+  // Build-time lastmod (YYYY-MM-DD) — refresh on each deploy for crawl prioritization.
+  const lastmod = new Date().toISOString().slice(0, 10);
 
   const xml = [...paths]
     .filter(shouldInclude)
     .sort()
-    .map((p) => `  <url><loc>${siteUrl}${p}</loc><changefreq>weekly</changefreq></url>`)
+    .map(
+      (p) =>
+        `  <url><loc>${siteUrl}${p}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq></url>`,
+    )
     .join("\n");
 
   return new Response(

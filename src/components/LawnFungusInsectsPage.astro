@@ -2,6 +2,7 @@
 import QuoteForm from "./QuoteForm.astro";
 import { site } from "../data/site";
 import { coverageFaqAnswer, areaServedSchema } from "../data/service-areas";
+import { heroImageAlts } from "../data/hero-image-alts";
 import "../styles/lawn-fungus-insects.css";
 
 const source = "Lawn Fungus and Insects Page";
@@ -219,7 +220,7 @@ const breadcrumbSchema = {
         src="/images/services/lawn-fungus-large-patch.webp"
         width="480"
         height="640"
-        alt=""
+        alt={heroImageAlts.fungusInsectsHub}
         decoding="async"
         fetchpriority="high"
       />

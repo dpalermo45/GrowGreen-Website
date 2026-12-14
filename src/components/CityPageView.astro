@@ -2,11 +2,14 @@
 import QuoteForm from "./QuoteForm.astro";
 import CtaBand from "./CtaBand.astro";
 import RichPageBody from "./RichPageBody.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
 import { site } from "../data/site";
 import { services } from "../data/services";
 import { serviceAreas, serviceAreaCount } from "../data/service-areas";
 import type { GeoPage } from "../data/geo-pages.generated";
 import { loadPageContent, normalizePlainText } from "../lib/content/loadPageContent";
+import { geoBreadcrumbs } from "../lib/seo/breadcrumbs";
+import { preferredCanonicalForGeoPage } from "../lib/geo/preferredCanonical";
 import "../styles/city-page.css";
 import "../styles/faq-accordion.css";
 
@@ -60,6 +63,10 @@ const nearbyPlaces = (page.nearby || []).map((name) => {
 
 const eyebrow = cityEyebrow(page.cityName, page.parish);
 const parishNote = parishLabel(page.parish);
+const crumbItems = geoBreadcrumbs(
+  page.cityName || page.title,
+  preferredCanonicalForGeoPage(page),
+);
 
 const highlights = [
   {
@@ -105,6 +112,7 @@ const geoBodyFallback = (page.bodyParas || [])
 <section class="city-hero" aria-labelledby="city-hero-title">
   <div class="container city-hero__grid">
     <div class="city-hero__copy motion-rise">
+      <Breadcrumbs items={crumbItems} />
       <p class="city-eyebrow">{eyebrow}</p>
       <h1 id="city-hero-title">{page.title}</h1>
       <p class="city-lead">{page.intro}</p>

@@ -4,6 +4,7 @@ import LouisianaParishMap from "../../components/LouisianaParishMap.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import { coverageCorridorPhrase, serviceAreas, serviceAreaHubs } from "../../data/service-areas";
 import { site } from "../../data/site";
+import { heroImageAlts } from "../../data/hero-image-alts";
 import "../../styles/service-areas-hub.css";
 
 export const prerender = true;
@@ -43,7 +44,7 @@ const parishCount = groupedParishes.length;
           sizes="100vw"
           width="1280"
           height="853"
-          alt=""
+          alt={heroImageAlts.lawnWithYardSign}
           decoding="async"
           fetchpriority="high"
         />

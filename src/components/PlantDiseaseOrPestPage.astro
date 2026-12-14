@@ -1,7 +1,9 @@
 ---
 import QuoteForm from "./QuoteForm.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
 import { site } from "../data/site";
 import { coverageFaqAnswer, areaServedSchema } from "../data/service-areas";
+import { breadcrumbListJsonLd } from "../lib/seo/breadcrumbs";
 import "../styles/plant-disease-or-pest.css";
 
 const source = "Ornamental Plant Disease and Pest Page";
@@ -229,6 +231,14 @@ const faqSchema = {
   })),
 };
 
+const crumbItems = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services/" },
+  { name: "Tree & Shrub Care", path: "/tree-and-shrub-care/" },
+  { name: "Plant Disease & Pests", path: "/plant-disease-or-pest/" },
+];
+const breadcrumbJsonLd = breadcrumbListJsonLd(crumbItems);
+
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -257,7 +267,7 @@ const serviceSchema = {
         sizes="100vw"
         width="768"
         height="1024"
-        alt=""
+        alt={actionPhoto.alt}
         decoding="async"
         fetchpriority="high"
       />
@@ -265,13 +275,7 @@ const serviceSchema = {
     <div class="opdp-hero__shade" aria-hidden="true"></div>
     <div class="f-inner opdp-hero__grid">
       <div class="motion-rise">
-        <nav class="opdp-crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="/tree-and-shrub-care/">Tree &amp; Shrub Care</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Plant Disease &amp; Pests</span>
-        </nav>
+        <Breadcrumbs items={crumbItems} tone="on-dark" />
         <div class="opdp-hero__brand">
           <img src="/images/brand/logo-128.webp" width="64" height="64" alt="" decoding="async" />
           <span>Grow Green Weed Control</span>
@@ -694,6 +698,7 @@ const serviceSchema = {
 
 <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
 <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
 
 <script>
   const root = document.querySelector<HTMLElement>("[data-opdp-page]");

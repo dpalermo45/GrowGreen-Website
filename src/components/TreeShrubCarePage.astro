@@ -1,7 +1,10 @@
 ---
 import QuoteForm from "./QuoteForm.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
 import { site } from "../data/site";
 import { coverageFaqAnswer, areaServedSchema } from "../data/service-areas";
+import { heroImageAlts } from "../data/hero-image-alts";
+import { breadcrumbListJsonLd, serviceBreadcrumbs } from "../lib/seo/breadcrumbs";
 import "../styles/tree-shrub-care.css";
 
 const source = "Tree & Shrub Care Service Page";
@@ -191,6 +194,9 @@ const actionImageSchema = {
   height: actionPhoto.height,
   creditText: "Grow Green Weed Control",
 };
+
+const crumbItems = serviceBreadcrumbs("Tree & Shrub Care", "/tree-and-shrub-care/");
+const breadcrumbJsonLd = breadcrumbListJsonLd(crumbItems);
 ---
 
 <div class="tree-page tree-page--fit-first" data-tree-page>
@@ -202,7 +208,7 @@ const actionImageSchema = {
         sizes="100vw"
         width="1280"
         height="853"
-        alt=""
+        alt={heroImageAlts.treeShrubHero}
         decoding="async"
         fetchpriority="high"
       />
@@ -210,6 +216,7 @@ const actionImageSchema = {
     <div class="tree-hero__shade" aria-hidden="true"></div>
     <div class="f-inner tree-hero__grid">
       <div class="motion-rise">
+        <Breadcrumbs items={crumbItems} tone="on-dark" />
         <div class="tree-hero__brand">
           <img src="/images/brand/logo-128.webp" width="64" height="64" alt="" decoding="async" />
           <span>Grow Green Weed Control</span>
@@ -535,3 +542,4 @@ const actionImageSchema = {
 <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
 <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 <script type="application/ld+json" set:html={JSON.stringify(actionImageSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />

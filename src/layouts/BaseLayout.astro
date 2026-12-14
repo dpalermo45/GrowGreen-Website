@@ -12,6 +12,10 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogImage?: string;
+  /** Open Graph type. Use "article" for blog posts. */
+  ogType?: "website" | "article";
+  /** ISO date for article:published_time when ogType is article. */
+  ogPublishedTime?: string;
   noindex?: boolean;
   /**
    * Explicit robots directive when set (e.g. "noindex, follow" for campaign LPs).
@@ -28,6 +32,8 @@ const {
   description: descriptionRaw = "Local lawn fertilization and weed control for South Louisiana. Firefighter-owned. Free estimates.",
   canonicalPath = Astro.url.pathname,
   ogImage = site.defaultOgImage,
+  ogType = "website",
+  ogPublishedTime,
   noindex,
   robots: robotsProp,
   hideChrome = false,
@@ -68,12 +74,16 @@ const analyticsSlots = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={robotsContent} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={absoluteOg} />
     <meta property="og:site_name" content={site.name} />
+    {ogType === "article" && ogPublishedTime && (
+      <meta property="article:published_time" content={ogPublishedTime} />
+    )}
+    {ogType === "article" && <meta property="article:author" content={site.name} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
