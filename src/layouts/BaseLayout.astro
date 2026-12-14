@@ -244,6 +244,7 @@ const analyticsSlots = [
        * Meta Lead after confirmed website quote acceptance.
        * Safe no-op when Pixel/consent unavailable. Never throws into form handlers.
        * opts: { response, httpOk, browserEventId }
+       * Keep gates in sync with src/lib/analytics/metaPixel.ts → attemptBrowserMetaLead.
        */
       window.__ggwcMetaLeadsFired = window.__ggwcMetaLeadsFired || Object.create(null);
       window.ggwcTrackMetaLead = function ggwcTrackMetaLead(opts) {

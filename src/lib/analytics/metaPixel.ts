@@ -107,3 +107,84 @@ export function shouldFireMetaLead(opts: {
 }
 
 export const META_LEAD_SESSION_PREFIX = "ggwc_meta_lead:";
+
+export type BrowserMetaLeadFireResult =
+  | { fired: true; eventId: string }
+  | { fired: false; reason: string };
+
+type BrowserMetaLeadDeps = {
+  fbq?: ((...args: unknown[]) => void) | null;
+  marketingConsent?: boolean | null;
+  alreadyFired?: Record<string, boolean>;
+  sessionStorage?: Pick<Storage, "getItem" | "setItem"> | null;
+};
+
+/**
+ * Browser Meta `Lead` after confirmed website acceptance.
+ * Mirrors `window.ggwcTrackMetaLead` in `BaseLayout.astro` (is:inline).
+ * Keep gates identical: ok + customer_id, not ignored/mocked, CRM-safe eventID,
+ * consent, fbq present, memory + sessionStorage dedupe, empty custom params.
+ */
+export function attemptBrowserMetaLead(
+  opts: {
+    response: WebsiteLeadClientResponse | null | undefined;
+    httpOk: boolean;
+    browserEventId: string | undefined | null;
+  },
+  deps: BrowserMetaLeadDeps = {},
+): BrowserMetaLeadFireResult {
+  const eventId = normalizeBrowserEventId(opts.browserEventId);
+  if (!eventId) return { fired: false, reason: "invalid_event_id" };
+
+  if (
+    !isConfirmedWebsiteLeadAcceptance(opts.response, opts.httpOk) ||
+    opts.response?.mocked === true
+  ) {
+    return { fired: false, reason: "not_accepted" };
+  }
+
+  if (!isMarketingConsentGranted(deps.marketingConsent)) {
+    return { fired: false, reason: "consent_denied" };
+  }
+
+  const fbq = deps.fbq;
+  if (typeof fbq !== "function") {
+    return { fired: false, reason: "pixel_unavailable" };
+  }
+
+  const firedMap = deps.alreadyFired || Object.create(null);
+  const storageKey = META_LEAD_SESSION_PREFIX + eventId;
+  if (firedMap[eventId]) {
+    return { fired: false, reason: "duplicate" };
+  }
+
+  const storage = deps.sessionStorage;
+  if (storage) {
+    try {
+      if (storage.getItem(storageKey) === "1") {
+        firedMap[eventId] = true;
+        return { fired: false, reason: "duplicate" };
+      }
+    } catch {
+      /* sessionStorage may be blocked */
+    }
+  }
+
+  firedMap[eventId] = true;
+  if (storage) {
+    try {
+      storage.setItem(storageKey, "1");
+    } catch {
+      /* sessionStorage may be blocked */
+    }
+  }
+
+  try {
+    /* Empty custom data — no names/email/phone/form contents */
+    fbq("track", "Lead", {}, { eventID: eventId });
+  } catch {
+    return { fired: false, reason: "pixel_error" };
+  }
+
+  return { fired: true, eventId };
+}

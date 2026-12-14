@@ -22,7 +22,7 @@ CRM request fields below were verified from the local CRM repo (`integrations/vi
 | Promotional SMS (CRM) | First-class `promotional_sms_opt_in` + `promotional_sms_disclosure`. CRM records consent only when opt-in is affirmative **and** disclosure matches CRM `PROMOTIONAL_SMS_DISCLOSURE` exactly (whitespace-normalized). Missing/false → no consent. |
 | Attribution (CRM) | First-class `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `gclid`, `fbc`, `fbp`, `campaign_id`, `ad_id`, `browser_event_id` (aliases `event_id` / `eventID`), `event_source_url` (alias `page_url`). Verified on CRM `aggressive-architecture-cleanup` `integrations/views/api_v1.create_lead` → `upsert_inferred_utm` + `enqueue_lead_created(browser_event_id=…)`. |
 | Notes (legacy PHP) | Fixed lines: “Website estimate request.”, optional Source/Page/Submitted, `SMS marketing opt-in: {Yes\|No}` — Astro no longer puts SMS/UTM into notes |
-| Acceptance | HTTP status &lt; 400 **and** JSON `customer.id` present; response to browser `{ ok: true, customer_id }` with **201** |
+| Acceptance | CRM success **201** body shape A `{ customer: { id }, property? }` (no top-level `ok`/`success`/`id`); website bridge responds to browser `{ ok: true, customer_id, mocked }` with **201**. Ambiguous CRM `{ ok: true }` without `customer.id` is **not** acceptance. Live WP `/wp-json/ggwc/v1/website-lead` is retired (**404**); browser uses `/api/leads/website/` only. |
 | Careers | Must **not** use this lead intake. Live Divi posts to CRM public careers APIs; website proxies via `/api/careers/openings/` + `/api/careers/applications/` |
 | Welcome / follow-up | Owned by CRM after accepted lead create — website must not send welcome SMS/email or office SLA texts |
 
