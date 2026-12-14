@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
- * Build favicons from the full Grow Green logo on a black rounded square.
+ * Build favicons from the full Grow Green logo on a transparent rounded square.
  */
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = path.join(root, "public/images/brand/logo.png");
@@ -13,7 +13,7 @@ const out = path.join(outDir, "favicon.png");
 const size = 180;
 const pad = 10;
 const radius = 36;
-const bg = { r: 0, g: 0, b: 0, alpha: 1 };
+const bg = { r: 0, g: 0, b: 0, alpha: 0 };
 const iconSize = size - pad * 2;
 
 const { data, info } = await sharp(src)
@@ -91,4 +91,4 @@ await sharp(base)
 await sharp(out).resize(48, 48).png().toFile(path.join(outDir, "favicon-48.png"));
 await sharp(out).resize(32, 32).png().toFile(path.join(outDir, "favicon-32.png"));
 
-console.log(`Wrote ${path.relative(root, out)} (+ 32 / 48) from full logo on black`);
+console.log(`Wrote ${path.relative(root, out)} (+ 32 / 48) from full logo on transparent`);
