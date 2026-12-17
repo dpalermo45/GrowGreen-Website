@@ -1,7 +1,7 @@
 ---
 import QuoteForm from "./QuoteForm.astro";
 import { site } from "../data/site";
-import { coverageFaqAnswer, servedParishNames, areaServedSchema } from "../data/service-areas";
+import { coverageFaqAnswer, coverageShortPhrase, servedParishNames, areaServedSchema } from "../data/service-areas";
 import { heroImageAlts } from "../data/hero-image-alts";
 import "../styles/fire-ant-treatment.css";
 
@@ -380,8 +380,7 @@ const breadcrumbSchema = {
         <p class="f-kicker f-kicker--light">Locally focused</p>
         <h2 class="f-title" id="ants-local-title">Fire ant control built for South Louisiana lawns.</h2>
         <p class="f-lead ants-local-band__lead">
-          Grow Green Weed Control is a local lawn treatment company accepting customers in 40 communities across 10 South
-          Louisiana parishes from our office in {site.address.city}.
+          Grow Green Weed Control is a local lawn treatment company accepting customers in {coverageShortPhrase()} from our office in {site.address.city}.
         </p>
         <div class="ants-areas">
           {areas.map((area) => <span class="ants-area">{area}</span>)}

@@ -36,7 +36,7 @@ if (!page) {
 
 const { content } = page;
 const regionLabel = `${page.parish} Parish`;
-const nearby = nearbyServiceAreas(page, 6);
+const nearby = nearbyServiceAreas(page, 8);
 const featuredServices = services.slice(0, 6);
 const [firstSection, ...restSections] = content.sections;
 const gallery = content.images || [];
@@ -74,7 +74,7 @@ const steps = [
 ];
 
 /** Claims-safe city FAQs from confirmed site facts + this page’s location. */
-const faqs = [
+const sharedFaqs = [
   {
     q: `Do you serve ${page.name}?`,
     a: `Yes. Grow Green Weed Control accepts customers in ${page.name} (${regionLabel}). Send your service address for a free estimate so we can confirm coverage for your property.`,
@@ -96,6 +96,11 @@ const faqs = [
     a: `Our office is open ${site.hours.label} (${site.hours.timezone}).`,
   },
 ];
+
+// City-specific FAQs (when provided) lead; drop the shared coverage question if a local one already answers it.
+const localFaqs = content.faqs || [];
+const localCoversServe = localFaqs.some((f) => /^do you (serve|treat)/i.test(f.q));
+const faqs = [...localFaqs, ...sharedFaqs.filter((_, i) => !(i === 0 && localCoversServe))];
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -127,9 +132,48 @@ const imageJsonLd =
       }
     : undefined;
 
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `Lawn fertilization and weed control in ${page.name}, LA`,
+  serviceType: "Lawn fertilization and weed control",
+  description: content.metaDescription,
+  url: `${siteOrigin}/service-areas/${page.slug}/`,
+  provider: {
+    "@type": "LocalBusiness",
+    name: site.name,
+    url: `${siteOrigin}/`,
+    telephone: site.phone,
+    email: site.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.address.street,
+      addressLocality: site.address.city,
+      addressRegion: site.address.state,
+      postalCode: site.address.zip,
+      addressCountry: "US",
+    },
+  },
+  areaServed: {
+    "@type": "Place",
+    name: `${page.name}, Louisiana`,
+    containedInPlace: { "@type": "AdministrativeArea", name: `${regionLabel}, Louisiana` },
+  },
+  offers: {
+    "@type": "Offer",
+    description: site.startingPrice.short,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      minPrice: site.startingPrice.amount,
+      priceCurrency: "USD",
+      unitText: "MONTH",
+    },
+  },
+};
+
 const crumbItems = cityHubBreadcrumbs(page.name, page.slug);
 const breadcrumbJsonLd = breadcrumbListJsonLd(crumbItems);
-const jsonLd = [faqJsonLd, breadcrumbJsonLd, imageJsonLd].filter(Boolean);
+const jsonLd = [serviceJsonLd, faqJsonLd, breadcrumbJsonLd, imageJsonLd].filter(Boolean);
 ---
 
 <BaseLayout
@@ -289,6 +333,22 @@ const jsonLd = [faqJsonLd, breadcrumbJsonLd, imageJsonLd].filter(Boolean);
             )
           }
 
+          {
+            content.facts && content.facts.length > 0 && (
+              <section class="sa-facts" aria-labelledby="sa-facts-title">
+                <h2 id="sa-facts-title">{page.name} at a glance</h2>
+                <dl>
+                  {content.facts.map((fact) => (
+                    <div>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )
+          }
+
           <aside class="sa-callout">
             <img
               src="/images/mascot/firefighter-240.webp"
@@ -334,6 +394,21 @@ const jsonLd = [faqJsonLd, breadcrumbJsonLd, imageJsonLd].filter(Boolean);
               }
             </ol>
           </section>
+
+          {
+            content.relatedLinks && content.relatedLinks.length > 0 && (
+              <section class="sa-nearby" aria-labelledby="sa-related-title">
+                <h2 id="sa-related-title">Helpful for {page.name} lawns</h2>
+                <ul class="sa-chips">
+                  {content.relatedLinks.map((link) => (
+                    <li>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
 
           {
             nearby.length > 0 && (

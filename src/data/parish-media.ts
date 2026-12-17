@@ -200,6 +200,14 @@ export const parishMediaByKey: Record<string, ParishMediaSet> = {
       photos["residential-lawn-sidewalk-edge"],
     ],
   },
+  "St. Charles": {
+    parishKey: "St. Charles",
+    hero: photos["residential-lawn-shrubs-brick-home"],
+    gallery: [
+      photos["residential-lawn-clean-edge-walkway"],
+      photos["lawn-treatment-truck-hose-street"],
+    ],
+  },
   "St. Tammany": {
     parishKey: "St. Tammany",
     hero: photos["residential-lawn-sidewalk-edge"],

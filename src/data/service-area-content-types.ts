@@ -15,11 +15,29 @@ export type ServiceAreaImage = {
   sizes?: string;
 };
 
+/** City-specific FAQ (rendered on the page and in FAQPage JSON-LD ahead of the shared FAQs). */
+export type ServiceAreaFaq = {
+  q: string;
+  a: string;
+};
+
+/** Short, extractable fact row for the "At a glance" block (also helps AI answer engines). */
+export type ServiceAreaFact = {
+  label: string;
+  value: string;
+};
+
 export type ServiceAreaContent = {
   headline: string;
   metaDescription: string;
   intro: string;
   sections: ServiceAreaSection[];
+  /** Optional at-a-glance facts (parish, local setting, what we emphasize here). */
+  facts?: ServiceAreaFact[];
+  /** Optional city-specific FAQs; shown before the shared FAQs. */
+  faqs?: ServiceAreaFaq[];
+  /** Optional internal links to the service pages / guides that matter most for this community. */
+  relatedLinks?: { label: string; href: string }[];
   /** Preferred nearby area slugs; falls back to parish/region clustering. */
   nearbySlugs?: string[];
   /** Primary photo (first gallery image). Prefer `images` when multiple. */

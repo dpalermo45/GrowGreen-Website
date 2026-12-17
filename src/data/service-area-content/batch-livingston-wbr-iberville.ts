@@ -30,7 +30,7 @@ export const batchLivingstonWbrIberville: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["walker", "watson", "livingston", "springfield"],
+    nearbySlugs: ["walker", "watson", "livingston", "springfield", "springville", "frost"],
   },
   "walker": {
     headline: "Lawn treatment service in Walker, LA",
@@ -92,7 +92,7 @@ export const batchLivingstonWbrIberville: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["albany", "livingston", "killian", "maurepas"],
+    nearbySlugs: ["albany", "livingston", "killian", "maurepas", "wadesboro"],
   },
   "livingston": {
     headline: "Lawn fertilization in Livingston, LA",
@@ -123,7 +123,7 @@ export const batchLivingstonWbrIberville: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["denham-springs", "walker", "port-vincent", "springfield"],
+    nearbySlugs: ["denham-springs", "walker", "port-vincent", "springfield", "colyell", "holden", "frost", "verdun"],
   },
   "port-vincent": {
     headline: "Lawn treatment service in Port Vincent, LA",
@@ -154,7 +154,7 @@ export const batchLivingstonWbrIberville: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["maurepas", "killian", "springfield", "livingston"],
+    nearbySlugs: ["maurepas", "killian", "springfield", "livingston", "galvez"],
   },
   "watson": {
     headline: "Lawn fertilization and weed control in Watson, LA",
@@ -216,7 +216,7 @@ export const batchLivingstonWbrIberville: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["springfield", "livingston", "watson", "hammond"],
+    nearbySlugs: ["springfield", "livingston", "watson", "hammond", "holden", "springville"],
   },
   "killian": {
     headline: "Lawn fertilization in Killian, LA",
@@ -247,7 +247,7 @@ export const batchLivingstonWbrIberville: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["maurepas", "port-vincent", "springfield", "livingston"],
+    nearbySlugs: ["maurepas", "port-vincent", "springfield", "livingston", "holden"],
   },
   "maurepas": {
     headline: "Weed control and lawn care treatments in Maurepas, LA",
@@ -278,7 +278,7 @@ export const batchLivingstonWbrIberville: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["port-vincent", "killian", "springfield", "ponchatoula"],
+    nearbySlugs: ["port-vincent", "killian", "springfield", "ponchatoula", "colyell"],
   },
   "addis": {
     headline: "Lawn fertilization and weed control in Addis, LA",

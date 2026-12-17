@@ -1,5 +1,6 @@
 import { serviceAreas } from "./service-areas";
 import type { ServiceAreaImage } from "./service-area-content-types";
+import { localServiceAreaPhotos } from "./service-area-local-photos";
 
 type PoolKind = "lawn" | "truck" | "property";
 
@@ -95,7 +96,12 @@ const SECONDARY_HIGHLIGHTS = [7, 42, 21, 34, 17].map(poolPhoto);
 
 const GALLERY_SIZES = "(max-width: 700px) 100vw, (max-width: 1100px) 58vw, 640px";
 
-function captionFor(cityName: string, kind: PoolKind | "community", isPrimary: boolean): string {
+function captionFor(cityName: string, kind: PoolKind | "community" | "local", isPrimary: boolean): string {
+  if (kind === "local") {
+    return isPrimary
+      ? `Lawn care by Grow Green Weed Control serving ${cityName}, LA`
+      : `More lawn care serving ${cityName}, LA from Grow Green Weed Control`;
+  }
   if (kind === "community") {
     return `Grow Green Weed Control team at a community event — lawn care serving ${cityName}, LA`;
   }
@@ -115,7 +121,7 @@ function captionFor(cityName: string, kind: PoolKind | "community", isPrimary: b
 }
 
 function toPageImage(
-  photo: PoolPhoto | { kind: "community"; src: string; alt: string; width: number; height: number; srcSm?: string },
+  photo: PoolPhoto | LocalPhoto,
   cityName: string,
   isPrimary: boolean,
 ): ServiceAreaImage {
@@ -145,9 +151,18 @@ function toPageImage(
   };
 }
 
+type LocalPhoto = {
+  kind: "community" | "local";
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  srcSm?: string;
+};
+
 type RawAssignment = {
   citySlug: string;
-  photos: Array<PoolPhoto | { kind: "community"; src: string; alt: string; width: number; height: number; srcSm?: string }>;
+  photos: Array<PoolPhoto | LocalPhoto>;
 };
 
 function buildRawAssignments(): RawAssignment[] {
@@ -155,8 +170,8 @@ function buildRawAssignments(): RawAssignment[] {
   const others = cities.filter((c) => c.slug !== "prairieville");
   const pool = [...serviceAreaPhotoPool];
 
-  if (pool.length < others.length) {
-    throw new Error(`Not enough service-area photos: need ${others.length}, have ${pool.length}`);
+  if (pool.length === 0) {
+    throw new Error("Service-area photo pool is empty");
   }
 
   const rows: RawAssignment[] = [
@@ -178,7 +193,9 @@ function buildRawAssignments(): RawAssignment[] {
   ];
 
   others.forEach((city, index) => {
-    const primary = pool[index];
+    // Cities beyond the pool size reuse stock photos until local photos are added in
+    // service-area-local-photos.ts. Existing cities keep their original assignment (index < pool.length).
+    const primary = pool[index % pool.length];
     const photos: RawAssignment["photos"] = [primary];
     if (index < SECONDARY_HIGHLIGHTS.length * 2) {
       const extra = SECONDARY_HIGHLIGHTS[index % SECONDARY_HIGHLIGHTS.length];
@@ -186,6 +203,15 @@ function buildRawAssignments(): RawAssignment[] {
     }
     rows.push({ citySlug: city.slug, photos });
   });
+
+  // Real local photos (when supplied) replace the stock assignment for that city.
+  for (const [citySlug, localPhotos] of Object.entries(localServiceAreaPhotos)) {
+    if (!localPhotos.length) continue;
+    const photos: LocalPhoto[] = localPhotos.map((p) => ({ ...p, kind: "local" as const }));
+    const existing = rows.findIndex((r) => r.citySlug === citySlug);
+    if (existing >= 0) rows[existing] = { citySlug, photos };
+    else rows.push({ citySlug, photos });
+  }
 
   return rows;
 }

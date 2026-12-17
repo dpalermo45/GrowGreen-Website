@@ -126,7 +126,7 @@ export const batchNorthshoreRiverMetro: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["gramercy", "lutcher", "paulina", "donaldsonville"],
+    nearbySlugs: ["gramercy", "lutcher", "paulina", "donaldsonville", "lemannville"],
   },
 
   "laplace": {
@@ -158,7 +158,7 @@ export const batchNorthshoreRiverMetro: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["gramercy", "lutcher", "metairie", "kenner"],
+    nearbySlugs: ["gramercy", "lutcher", "metairie", "kenner", "reserve", "destrehan"],
   },
 
   "metairie": {
@@ -190,7 +190,7 @@ export const batchNorthshoreRiverMetro: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["kenner", "laplace"],
+    nearbySlugs: ["kenner", "laplace", "harahan"],
   },
 
   "kenner": {
@@ -222,7 +222,7 @@ export const batchNorthshoreRiverMetro: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["metairie", "laplace"],
+    nearbySlugs: ["metairie", "laplace", "destrehan", "harahan"],
   },
 
   "madisonville": {
@@ -254,7 +254,7 @@ export const batchNorthshoreRiverMetro: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["mandeville", "covington", "hammond"],
+    nearbySlugs: ["mandeville", "covington", "hammond", "bedico"],
   },
 
   "covington": {
@@ -350,7 +350,7 @@ export const batchNorthshoreRiverMetro: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["ponchatoula", "covington", "madisonville"],
+    nearbySlugs: ["ponchatoula", "covington", "madisonville", "coburn", "wadesboro"],
   },
 
   "ponchatoula": {
@@ -382,6 +382,6 @@ export const batchNorthshoreRiverMetro: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["hammond", "covington", "springfield"],
+    nearbySlugs: ["hammond", "covington", "springfield", "bedico"],
   },
 };

@@ -1,6 +1,6 @@
 ---
 import { site } from "../data/site";
-import { serviceAreas } from "../data/service-areas";
+import { serviceAreas, serviceAreaCount } from "../data/service-areas";
 
 const year = new Date().getFullYear();
 
@@ -165,7 +165,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
             <a href={l.href}>{l.label}</a>
           ))
         }
-        <a class="ggf26-area-more" href="/service-areas/">View all 40 areas →</a>
+        <a class="ggf26-area-more" href="/service-areas/">View all {serviceAreaCount} areas →</a>
       </nav>
     </div>
 

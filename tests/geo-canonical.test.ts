@@ -42,6 +42,14 @@ describe("preferred geo canonicals", () => {
     expect(geoPathIsSitemapCanonical("/weed-control-ascension/")).toBe(false);
   });
 
+  it("keeps the Livingston Parish hub self-canonical (town of Livingston has its own page)", () => {
+    expect(preferredCanonicalForGeoPath("/lawn-treatments-livingston-parish/")).toBe(
+      "/lawn-treatments-livingston-parish/",
+    );
+    expect(geoPathIsSitemapCanonical("/lawn-treatments-livingston-parish/")).toBe(true);
+    expect(geoPathIsSitemapCanonical("/service-areas/livingston/")).toBe(true);
+  });
+
   it("excludes folded city duplicates from sitemap canonical set", () => {
     expect(geoPathIsSitemapCanonical("/lawn-treatments-baton-rouge/")).toBe(false);
     expect(geoPathIsSitemapCanonical("/service-areas/baton-rouge/")).toBe(true);

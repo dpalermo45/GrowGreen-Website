@@ -26,7 +26,7 @@ export const parishHubCopyByKey: Record<string, ParishHubCopy> = {
     parishKey: "Ascension",
     localTitle: "Home parish care from our St. Amant office",
     localLead:
-      "Ascension Parish is where Grow Green is based. From St. Amant, Prairieville, and Gonzales to Geismar, Dutchtown, Sorrento, Donaldsonville, and Darrow, the same local team handles estimates, treatments, and office support.",
+      "Ascension Parish is where Grow Green is based. From St. Amant, Prairieville, and Gonzales to Galvez, Oak Grove, Geismar, Dutchtown, Sorrento, Donaldsonville, Darrow, Lemannville, and Palo Alto, the same local team handles estimates, treatments, and office support.",
     climateNote:
       "Ascension summers push rapid weed growth and heat stress on warm-season turf. We time nutrition and weed control around local growing conditions rather than a fixed national calendar.",
     turfNote:
@@ -46,7 +46,7 @@ export const parishHubCopyByKey: Record<string, ParishHubCopy> = {
     parishKey: "Livingston",
     localTitle: "Livingston Parish lawns from Denham Springs to Albany",
     localLead:
-      "Livingston Parish coverage includes Denham Springs, Walker, Springfield, Livingston, Port Vincent, Watson, Albany, Killian, and Maurepas—with estimates reviewed from our Ascension-based office.",
+      "Livingston Parish coverage includes Denham Springs, Walker, Springfield, Livingston, Port Vincent, Watson, Albany, Killian, Maurepas, Holden, Colyell, Verdun, Springville, and Frost—with estimates reviewed from our Ascension-based office.",
     climateNote:
       "Livingston Parish sees heavy summer growth, wet stretches, and cool-season weed pressure in fall and winter. Visit timing follows turf response and weather, not identical applications every trip.",
     turfNote:
@@ -106,7 +106,7 @@ export const parishHubCopyByKey: Record<string, ParishHubCopy> = {
     parishKey: "East Baton Rouge",
     localTitle: "East Baton Rouge Parish—from city lots to suburban corridors",
     localLead:
-      "East Baton Rouge Parish is one of our primary corridors. We serve Baton Rouge, Central, Zachary, St. George, and Baker with season-smart liquid lawn programs.",
+      "East Baton Rouge Parish is one of our primary corridors. We serve Baton Rouge, Central, Zachary, St. George, Baker, and Greenwell Springs with season-smart liquid lawn programs.",
     climateNote:
       "Mature tree shade, clay soils, and intense summer heat shape how turf and weeds respond. We adjust nutrition and weed control to what the lawn is doing that season.",
     turfNote:
@@ -126,7 +126,7 @@ export const parishHubCopyByKey: Record<string, ParishHubCopy> = {
     parishKey: "Jefferson",
     localTitle: "Jefferson Parish lawn treatments for Metairie and Kenner",
     localLead:
-      "In Jefferson Parish we serve Metairie and Kenner with the same firefighter-owned lawn-treatment approach used across our South Louisiana coverage map.",
+      "In Jefferson Parish we serve Metairie, Kenner, and Harahan with the same firefighter-owned lawn-treatment approach used across our South Louisiana coverage map.",
     climateNote:
       "Metro New Orleans humidity, irrigation habits, and compact lots create steady weed and fungus pressure. Seasonal prevention helps more than occasional spot sprays alone.",
     turfNote:
@@ -166,7 +166,7 @@ export const parishHubCopyByKey: Record<string, ParishHubCopy> = {
     parishKey: "St. John the Baptist",
     localTitle: "LaPlace and St. John the Baptist Parish lawn care",
     localLead:
-      "In St. John the Baptist Parish we serve LaPlace with season-smart fertilization and weed control timed for South Louisiana warm-season grass.",
+      "In St. John the Baptist Parish we serve LaPlace and Reserve with season-smart fertilization and weed control timed for South Louisiana warm-season grass.",
     climateNote:
       "LaPlace lawns face long summers and persistent weeds. A planned visit rhythm generally works better than waiting until the lawn is fully overtaken.",
     turfNote:
@@ -179,6 +179,26 @@ export const parishHubCopyByKey: Record<string, ParishHubCopy> = {
       {
         q: "What does pricing start at?",
         a: "Lawn fertilization and weed control plans start at $39/month. Final pricing depends on lawn size and selected services.",
+      },
+    ],
+  },
+  "St. Charles": {
+    parishKey: "St. Charles",
+    localTitle: "East bank River Road lawn care in St. Charles Parish",
+    localLead:
+      "In St. Charles Parish we serve Destrehan with fertilization and weed control built for mature shade, older landscaping, and humid River Parishes summers.",
+    climateNote:
+      "Heat, humidity, and tree canopy shape turf along the River Road corridor. We adjust feeding and weed control to sun and shade zones rather than repeating one mix everywhere.",
+    turfNote:
+      "St. Augustine is common under oaks, with bermuda or zoysia on sunnier lots. Tell us about shade, beds, and irrigation so the plan fits the yard.",
+    faqs: [
+      {
+        q: "Where do you serve in St. Charles Parish?",
+        a: `Confirmed coverage includes ${cities("St. Charles")}. Other nearby addresses can be reviewed from the estimate form.`,
+      },
+      {
+        q: "Can beds and trees be included?",
+        a: "Yes. Flower-bed weed control and tree-and-shrub care are optional add-ons when you want them.",
       },
     ],
   },
@@ -206,7 +226,7 @@ export const parishHubCopyByKey: Record<string, ParishHubCopy> = {
     parishKey: "Tangipahoa",
     localTitle: "Tangipahoa Parish lawn care for Hammond and Ponchatoula",
     localLead:
-      "Tangipahoa Parish coverage includes Hammond and Ponchatoula, with the same clear estimate process and seasonal lawn program used across our Florida Parishes corridor.",
+      "Tangipahoa Parish coverage includes Hammond, Ponchatoula, Bedico, Wadesboro, and Coburn, with the same clear estimate process and seasonal lawn program used across our Florida Parishes corridor.",
     climateNote:
       "Florida Parishes humidity and vigorous summer growth keep weeds active. Pre-emergent timing and post-emergent follow-up are part of keeping progress through the year.",
     turfNote:

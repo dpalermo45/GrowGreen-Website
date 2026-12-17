@@ -162,13 +162,13 @@ for (const [from, to] of redirects) {
   const html = await (await fetch(`${base}/`)).text();
   const phoneOk = html.includes("(225) 461-3199");
   const priceOk = html.includes("$39");
-  const coverageOk = html.includes("40 communities") || html.includes("10 South Louisiana");
+  const coverageOk = /\b\d+ communities\b/.test(html) || /\b\d+ South Louisiana parishes\b/.test(html);
   record("facts-phone", phoneOk ? "PASS" : "FAIL", phoneOk ? "phone present" : "missing phone");
   record("facts-price", priceOk ? "PASS" : "FAIL", priceOk ? "$39 present" : "missing $39");
   record(
     "facts-coverage",
     coverageOk ? "PASS" : "FAIL",
-    coverageOk ? "40/10 coverage language present" : "coverage phrase missing",
+    coverageOk ? "coverage count language present" : "coverage phrase missing",
   );
 }
 

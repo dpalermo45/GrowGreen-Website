@@ -112,3 +112,9 @@ Assignments live in `src/data/service-area-images.ts` (merged onto every city pa
 | `srcset` / `sizes` | Full + 480w (or 640w for Prairieville) |
 | `og:image` | Primary gallery photo |
 | JSON-LD | `ImageGallery` + `ImageObject` (`caption`, `description`, dims) |
+
+### Dec 2026 expansion photos
+
+The 16 expansion cities reuse the stock pool (`index % pool.length`) until real local photos are added. Real photos go in `public/images/service-areas/local/` and are registered in `src/data/service-area-local-photos.ts`; see `docs/service-area-photo-requests.md` and `scripts/process-local-service-area-photos.mjs`.
+
+**Update (2026-12-16):** 34 owner-supplied local photos (480x640 webp + 640w) now live in `public/images/service-areas/local/` and are registered per page in `src/data/service-area-local-photos.ts` (2 per expansion page; 3 for Harahan and Holden). Alt text describes only what is visible. Captions use generic wording (no customer locations claimed).

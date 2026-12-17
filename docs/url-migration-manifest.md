@@ -168,3 +168,31 @@ Implementation: `src/lib/geo/preferredCanonical.ts` (driven by `existingUrl` / `
 | `/nextdoor-estimate-request/`, `/post-card-estimate-request/`, `/trucklead/` | no | Paid/QR channels â€” reachable, noindex |
 
 Helpers: `campaignIsOrganicIndexable` / `campaignRobotsMeta` in `src/data/campaigns.ts`.
+## Service-area expansion (2026-12-16)
+
+16 new community pages under `/service-areas/{slug}/` — all **new** URLs (no prior WP page, no redirects needed). Each is in `sitemap.xml`, linked from the `/service-areas/` directory, from nearby city pages, and from its parish hub.
+
+| Slug | Community | Parish | Outcome |
+| --- | --- | --- | --- |
+| `/service-areas/reserve/` | Reserve | St. John the Baptist | new, indexed |
+| `/service-areas/destrehan/` | Destrehan | St. Charles | new, indexed |
+| `/service-areas/lemannville/` | Lemannville (also searched as Lemanville) | Ascension | new, indexed |
+| `/service-areas/palo-alto/` | Palo Alto | Ascension | new, indexed |
+| `/service-areas/harahan/` | Harahan | Jefferson | new, indexed |
+| `/service-areas/galvez/` | Galvez | Ascension | new, indexed |
+| `/service-areas/oak-grove/` | Oak Grove | Ascension | new, indexed |
+| `/service-areas/greenwell-springs/` | Greenwell Springs | East Baton Rouge | new, indexed |
+| `/service-areas/colyell/` | Colyell | Livingston | new, indexed |
+| `/service-areas/verdun/` | Verdun | Livingston | new, indexed |
+| `/service-areas/holden/` | Holden | Livingston | new, indexed |
+| `/service-areas/springville/` | Springville | Livingston | new, indexed |
+| `/service-areas/frost/` | Frost | Livingston | new, indexed |
+| `/service-areas/bedico/` | Bedico | Tangipahoa | new, indexed |
+| `/service-areas/wadesboro/` | Wadesboro | Tangipahoa | new, indexed |
+| `/service-areas/coburn/` | Coburn | Tangipahoa | new, indexed |
+| `/lawn-treatments-st-charles-parish/` | St. Charles Parish hub | St. Charles | new parish hub, indexed (parish map links here) |
+
+Other changes in this pass:
+
+- `/lawn-treatments-livingston-parish/` is now **self-canonical** and back in the sitemap. The town of Livingston (`/service-areas/livingston/`) had been given the parish hub as its `existingUrl`, which folded the parish hub into the town page.
+- Coverage counts (56 communities, 11 parishes) are derived from `src/data/service-areas.ts` everywhere (footer, fire-ant page, hub pages, `llms.txt`).

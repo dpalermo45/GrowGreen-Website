@@ -33,7 +33,7 @@ export const batchAscensionEbr: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["prairieville", "gonzales", "geismar", "dutchtown", "sorrento", "darrow"],
+    nearbySlugs: ["prairieville", "gonzales", "geismar", "dutchtown", "sorrento", "darrow", "galvez"],
   },
   "prairieville": {
     headline: "Lawn Treatment Service in Prairieville, LA",
@@ -71,7 +71,7 @@ export const batchAscensionEbr: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["st-amant", "gonzales", "geismar", "dutchtown", "baton-rouge", "central"],
+    nearbySlugs: ["st-amant", "gonzales", "geismar", "dutchtown", "baton-rouge", "central", "galvez", "oak-grove"],
   },
   "gonzales": {
     headline: "Lawn Fertilization and Weed Control in Gonzales, LA",
@@ -105,7 +105,7 @@ export const batchAscensionEbr: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["prairieville", "geismar", "dutchtown", "st-amant", "sorrento", "darrow"],
+    nearbySlugs: ["prairieville", "geismar", "dutchtown", "st-amant", "sorrento", "darrow", "oak-grove"],
   },
   "geismar": {
     headline: "Lawn Care in Geismar, LA — Weed Control and Fertilization",
@@ -173,7 +173,7 @@ export const batchAscensionEbr: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["geismar", "gonzales", "prairieville", "st-amant", "sorrento", "darrow"],
+    nearbySlugs: ["geismar", "gonzales", "prairieville", "st-amant", "sorrento", "darrow", "galvez"],
   },
   "sorrento": {
     headline: "Lawn Fertilization in Sorrento, LA",
@@ -275,7 +275,7 @@ export const batchAscensionEbr: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["baton-rouge", "zachary", "baker", "st-george", "denham-springs", "prairieville"],
+    nearbySlugs: ["baton-rouge", "zachary", "baker", "st-george", "denham-springs", "prairieville", "greenwell-springs"],
   },
   "zachary": {
     headline: "Lawn Fertilization in Zachary, LA",
@@ -309,7 +309,7 @@ export const batchAscensionEbr: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["baker", "central", "baton-rouge", "st-george", "denham-springs", "walker"],
+    nearbySlugs: ["baker", "central", "baton-rouge", "st-george", "denham-springs", "walker", "greenwell-springs"],
   },
   "st-george": {
     headline: "Lawn Care in St. George, LA",
@@ -377,7 +377,7 @@ export const batchAscensionEbr: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["zachary", "central", "baton-rouge", "st-george", "denham-springs", "walker"],
+    nearbySlugs: ["zachary", "central", "baton-rouge", "st-george", "denham-springs", "walker", "greenwell-springs"],
   },
   "donaldsonville": {
     headline: "Lawn Fertilization in Donaldsonville, LA",
@@ -411,7 +411,7 @@ export const batchAscensionEbr: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["darrow", "sorrento", "gonzales", "geismar", "white-castle", "plaquemine"],
+    nearbySlugs: ["darrow", "sorrento", "gonzales", "geismar", "white-castle", "plaquemine", "palo-alto", "lemannville"],
   },
   "darrow": {
     headline: "Lawn Care in Darrow, LA",
@@ -445,6 +445,6 @@ export const batchAscensionEbr: Record<string, ServiceAreaContent> = {
         ],
       },
     ],
-    nearbySlugs: ["donaldsonville", "sorrento", "st-amant", "gonzales", "convent", "white-castle"],
+    nearbySlugs: ["donaldsonville", "sorrento", "st-amant", "gonzales", "convent", "white-castle", "lemannville", "palo-alto"],
   },
 };

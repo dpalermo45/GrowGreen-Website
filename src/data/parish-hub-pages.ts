@@ -54,7 +54,7 @@ export const additionalParishHubs: ParishHubDefinition[] = [
     region: "Metro New Orleans",
     seoTitle: "Lawn Treatments in Jefferson Parish, LA | Grow Green Weed Control",
     seoDesc:
-      "Professional lawn fertilization and weed control for Metairie, Kenner, and Jefferson Parish properties. Local South Louisiana team. Free estimates.",
+      "Professional lawn fertilization and weed control for Metairie, Kenner, Harahan, and Jefferson Parish properties. Local South Louisiana team. Free estimates.",
     intro:
       "Jefferson Parish turf faces Gulf humidity, compacted clay soils, and year-round weed pressure in Metairie and Kenner neighborhoods. Grow Green brings the same season-smart liquid program used across our South Louisiana coverage area.",
     bodyParas: [
@@ -86,13 +86,29 @@ export const additionalParishHubs: ParishHubDefinition[] = [
     region: "River Parishes",
     seoTitle: "Lawn Treatments in St. John the Baptist Parish, LA | Grow Green",
     seoDesc:
-      "Lawn fertilization and weed control for LaPlace and St. John the Baptist Parish. Season-smart programs for warm-season turf. Free local estimates.",
+      "Lawn fertilization and weed control for LaPlace, Reserve, and St. John the Baptist Parish. Season-smart programs for warm-season turf. Free local estimates.",
     intro:
       "St. John the Baptist Parish lawns—especially around LaPlace—deal with heat, humidity, and aggressive weeds that keep returning without a seasonal plan. Grow Green focuses on fertilization and weed control for warm-season turf.",
     bodyParas: [
       `Confirmed coverage in this parish includes ${formatList(communityNames("St. John the Baptist"))}.`,
       "Share the service address so we can confirm the property falls inside our accepted coverage and prepare accurate pricing for the treatable lawn area.",
       "Plans start at $39/month as a starting price. Final pricing depends on lawn size and selected services—not a one-click quote invented online.",
+    ],
+  },
+  {
+    parishKey: "St. Charles",
+    slug: "lawn-treatments-st-charles-parish",
+    path: "/lawn-treatments-st-charles-parish/",
+    region: "River Parishes",
+    seoTitle: "Lawn Treatments in St. Charles Parish, LA | Grow Green Weed Control",
+    seoDesc:
+      "Lawn fertilization and weed control in Destrehan and St. Charles Parish along the River Road corridor. Firefighter-owned. Plans from $39/month. Free estimates.",
+    intro:
+      "St. Charles Parish lawns along the east bank River Road corridor mix mature shade, established landscaping, and long humid summers. Grow Green builds season-smart fertilization and weed-control programs for the warm-season grasses common in Destrehan and nearby communities.",
+    bodyParas: [
+      `Confirmed St. Charles Parish communities include ${formatList(communityNames("St. Charles"))}. Send any service address so we can confirm coverage.`,
+      "Older neighborhoods here often have heavy tree cover, so we separate sun and shade zones during the estimate and adjust feeding and weed control to match.",
+      "Add-ons such as flower-bed weed control, tree and shrub care, and fire ant treatments stay optional. We do not offer mowing.",
     ],
   },
   {

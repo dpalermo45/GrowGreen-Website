@@ -3,14 +3,26 @@ import type { ServiceAreaContent } from "./service-area-content-types";
 import { batchAscensionEbr } from "./service-area-content/batch-ascension-ebr";
 import { batchLivingstonWbrIberville } from "./service-area-content/batch-livingston-wbr-iberville";
 import { batchNorthshoreRiverMetro } from "./service-area-content/batch-northshore-river-metro";
+import { batchExpansionRiverMetro } from "./service-area-content/batch-expansion-river-metro";
+import { batchExpansionAscensionEbr } from "./service-area-content/batch-expansion-ascension-ebr";
+import { batchExpansionLivingstonTangipahoa } from "./service-area-content/batch-expansion-livingston-tangipahoa";
 import { resolveServiceAreaImages } from "./service-area-images";
 
-export type { ServiceAreaContent, ServiceAreaImage, ServiceAreaSection } from "./service-area-content-types";
+export type {
+  ServiceAreaContent,
+  ServiceAreaFact,
+  ServiceAreaFaq,
+  ServiceAreaImage,
+  ServiceAreaSection,
+} from "./service-area-content-types";
 
 const bySlug: Record<string, ServiceAreaContent> = {
   ...batchAscensionEbr,
   ...batchLivingstonWbrIberville,
   ...batchNorthshoreRiverMetro,
+  ...batchExpansionRiverMetro,
+  ...batchExpansionAscensionEbr,
+  ...batchExpansionLivingstonTangipahoa,
 };
 
 export type ServiceAreaPage = ServiceArea & {

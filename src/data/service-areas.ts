@@ -20,7 +20,7 @@ function slugify(name: string): string {
 }
 
 /**
- * All 40 accepted service locations from source inventory.
+ * Accepted service locations: the original 40-city inventory plus the Dec 2026 expansion.
  * Parish / region values are standard Louisiana geography (not invented customer claims).
  */
 export const serviceAreas: ServiceArea[] = [
@@ -198,9 +198,10 @@ export const serviceAreas: ServiceArea[] = [
     region: "Greater Baton Rouge",
   },
   {
+    // Town of Livingston (parish seat). The parish hub /lawn-treatments-livingston-parish/
+    // is listed in serviceAreaHubs and must stay self-canonical — do not set existingUrl here.
     name: "Livingston",
     slug: "livingston",
-    existingUrl: "/lawn-treatments-livingston-parish/",
     parish: "Livingston",
     region: "Livingston Parish",
   },
@@ -285,6 +286,105 @@ export const serviceAreas: ServiceArea[] = [
     parish: "Iberville",
     region: "West Bank",
   },
+  // —— Expansion (Dec 2026): additional communities with their own /service-areas/{slug}/ pages ——
+  // Parish placement from USGS GNIS / U.S. Census place files / state parish directories.
+  // Append only — service-area-images.ts assigns photos by array position.
+  {
+    name: "Reserve",
+    slug: "reserve",
+    parish: "St. John the Baptist",
+    region: "River Parishes",
+  },
+  {
+    name: "Destrehan",
+    slug: "destrehan",
+    parish: "St. Charles",
+    region: "River Parishes",
+  },
+  {
+    name: "Lemannville",
+    slug: "lemannville",
+    parish: "Ascension",
+    region: "River Parishes",
+  },
+  {
+    name: "Palo Alto",
+    slug: "palo-alto",
+    parish: "Ascension",
+    region: "River Parishes",
+  },
+  {
+    name: "Harahan",
+    slug: "harahan",
+    parish: "Jefferson",
+    region: "Metro New Orleans",
+  },
+  {
+    name: "Galvez",
+    slug: "galvez",
+    parish: "Ascension",
+    region: "Greater Baton Rouge",
+  },
+  {
+    name: "Oak Grove",
+    slug: "oak-grove",
+    parish: "Ascension",
+    region: "Greater Baton Rouge",
+  },
+  {
+    name: "Greenwell Springs",
+    slug: "greenwell-springs",
+    parish: "East Baton Rouge",
+    region: "Greater Baton Rouge",
+  },
+  {
+    name: "Colyell",
+    slug: "colyell",
+    parish: "Livingston",
+    region: "Livingston Parish",
+  },
+  {
+    name: "Verdun",
+    slug: "verdun",
+    parish: "Livingston",
+    region: "Livingston Parish",
+  },
+  {
+    name: "Holden",
+    slug: "holden",
+    parish: "Livingston",
+    region: "Livingston Parish",
+  },
+  {
+    name: "Springville",
+    slug: "springville",
+    parish: "Livingston",
+    region: "Livingston Parish",
+  },
+  {
+    name: "Frost",
+    slug: "frost",
+    parish: "Livingston",
+    region: "Livingston Parish",
+  },
+  {
+    name: "Bedico",
+    slug: "bedico",
+    parish: "Tangipahoa",
+    region: "Florida Parishes",
+  },
+  {
+    name: "Wadesboro",
+    slug: "wadesboro",
+    parish: "Tangipahoa",
+    region: "Florida Parishes",
+  },
+  {
+    name: "Coburn",
+    slug: "coburn",
+    parish: "Tangipahoa",
+    region: "Florida Parishes",
+  },
 ];
 
 /** Parish / multi-city hub pages that exist in WP (not single cities). */
@@ -350,6 +450,12 @@ export const serviceAreaHubs = [
     existingUrl: "/lawn-treatments-tangipahoa-parish/",
     parish: "Tangipahoa",
   },
+  {
+    name: "St. Charles Parish",
+    slug: "st-charles-parish",
+    existingUrl: "/lawn-treatments-st-charles-parish/",
+    parish: "St. Charles",
+  },
 ] as const;
 
 export const serviceAreaCount = serviceAreas.length;
@@ -368,7 +474,7 @@ export function servedParishNames(): string[] {
   );
 }
 
-/** Unique marketing corridor labels from the 40-city inventory, A–Z. */
+/** Unique marketing corridor labels from the service-area inventory, A–Z. */
 export function servedRegionNames(): string[] {
   return [...new Set(serviceAreas.map((a) => a.region).filter(Boolean))].sort((a, b) =>
     a.localeCompare(b),
@@ -431,7 +537,7 @@ export function areaServedSchema(): string[] {
 }
 
 /**
- * Shared FAQ / coverage copy: 40 communities summarized by parish (keeps answers short).
+ * Shared FAQ / coverage copy: all communities summarized by parish (keeps answers short).
  */
 export function coverageFaqAnswer(officeCity = "St. Amant"): string {
   const parishes = servedParishLabels();
