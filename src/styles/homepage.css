@@ -54,7 +54,8 @@
 #gg-hero .hero-bg {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  /* Keep the photo behind the dark overlay. isolation on #gg-hero contains the negative z-index. */
+  z-index: -2;
   margin: 0;
 }
 #gg-hero .hero-bg img {
@@ -68,7 +69,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   background:
     radial-gradient(ellipse 55% 70% at 82% 35%, rgba(47, 122, 67, 0.18), transparent 62%),
     linear-gradient(
@@ -85,7 +86,7 @@
   position: absolute;
   inset: auto 0 0;
   height: 5.5rem;
-  z-index: 0;
+  z-index: -1;
   background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.08));
   pointer-events: none;
 }
