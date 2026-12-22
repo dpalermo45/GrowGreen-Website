@@ -43,6 +43,16 @@ const approvedBody = {
   source: FACEBOOK_ESTIMATE_LEAD_SOURCE,
 };
 
+it("keeps all approved disclosures, including the last condition", () => {
+  const detail = "Qualifying services. ".repeat(65) + "One per customer.";
+  const result = parseFacebookOfferResponse(
+    { ...approvedBody, detail },
+    MOCK_FACEBOOK_OFFER_ACTIVE_ID,
+    new Date("2026-12-21T12:00:00Z"),
+  );
+  expect(result.status === "approved" && result.offer.detail).toBe(detail);
+});
+
 describe("facebook funnel flag", () => {
   it("defaults off unless the runtime env is exactly true", () => {
     expect(isFacebookFunnelEnabled({})).toBe(false);

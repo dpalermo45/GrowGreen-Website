@@ -84,7 +84,7 @@ export function parseFacebookOfferResponse(
     offer: {
       offer_id: canonical,
       headline: clip(headline),
-      detail: clip(detail, 1200),
+      detail: detail.trim(),
       cta: clip(cta, 80),
       expires_at: expires,
       source: clip(source, 80),
