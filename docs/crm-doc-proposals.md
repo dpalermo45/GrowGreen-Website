@@ -13,6 +13,7 @@
    - Core: `first_name`, `last_name`, `email`, `phone`, `lead_source`, `notes`, `property.{address1,city,state,postal_code}`
    - Promotional SMS: `promotional_sms_opt_in`, `promotional_sms_disclosure` (must match CRM `PROMOTIONAL_SMS_DISCLOSURE` for consent to record; unchecked/false must remain false — never infer)
    - Attribution: `utm_*`, `fbclid`, `gclid`, `fbc`, `fbp`, `campaign_id`, `ad_id`, `browser_event_id` (aliases `event_id` / `eventID`), `event_source_url` (alias `page_url`)
+   - Facebook funnel (when website flag enabled): verified `facebook_offer_id` UUID; website first `GET /integrations/api/v1/facebook-offers/{uuid}/`
 
 3. **Acceptance response:** clients must require a non-null `customer.id` (HTTP 200/201 with null id is not success)
 

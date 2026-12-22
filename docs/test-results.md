@@ -13,6 +13,16 @@ Full write-up: **`docs/audit-prod-2026-11-09/FINAL-AUDIT-REPORT.md`**.
 | Live CRM mutating test | **Not authorized** — blocked |
 | `launch:verify` mock-lead | Fails while local preview uses live CRM mode (`GGWC_CRM_MODE=mock` required) |
 
+## Facebook funnel (local, flag default off)
+
+| Check | Result |
+| --- | --- |
+| `tests/facebook-funnel.test.ts` | **19/19 passed** — UUID canonicalization, mock lookup, injected live fetch contract, unavailable evergreen fallback, `gg_intent`, verified `facebook_offer_id`, attribution, consent-aware events |
+| Local Vitest run | **175/175 passed** |
+| Local preview smoke (`GGWC_CRM_MODE=mock`) | Flag off keeps seasonal page; flag on covers evergreen / approved offer / unavailable / restart / estimate and mock lead POST |
+| Live CRM offer GET | **Not run** — mock / injected fetch only |
+| `GGWC_FACEBOOK_FUNNEL_ENABLED` | Left unset/false |
+
 ## Automated (local)
 
 | Suite | Result | Notes |

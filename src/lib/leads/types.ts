@@ -41,6 +41,11 @@ export type WebsiteLeadInput = {
   website?: string;
   services_interest?: string;
   promotion_code?: string;
+  /**
+   * Server-verified Facebook offer UUID. Browser values are re-checked;
+   * unverified ids are stripped before CRM POST.
+   */
+  facebook_offer_id?: string;
 };
 
 export type CrmLeadPayload = {
@@ -73,6 +78,7 @@ export type CrmLeadPayload = {
   ad_id?: string;
   browser_event_id?: string;
   event_source_url?: string;
+  facebook_offer_id?: string;
 };
 
 export type LeadAcceptance = {

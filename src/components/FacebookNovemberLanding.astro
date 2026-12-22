@@ -10,13 +10,18 @@ import {
   resolveFacebookEstimateSeasonal,
   type FacebookEstimateSeasonKey,
 } from "../data/facebook-estimate-seasonal";
+import {
+  buildFacebookFunnelCopy,
+  type FacebookFunnelLandingState,
+} from "../lib/facebook/landing";
 
 interface Props {
   campaign: CampaignOffer;
   offerActive: boolean;
+  funnel?: FacebookFunnelLandingState | null;
 }
 
-const { campaign, offerActive: campaignOfferActive } = Astro.props;
+const { campaign, offerActive: campaignOfferActive, funnel = null } = Astro.props;
 
 const mapToken = import.meta.env.PUBLIC_MAPBOX_TOKEN || "";
 const seasonOverride = (import.meta.env.PUBLIC_FB_ESTIMATE_SEASON || "").trim();
@@ -25,63 +30,110 @@ const seasonal = resolveFacebookEstimateSeasonal(
   seasonOverride as FacebookEstimateSeasonKey,
 );
 const useSeasonalLanding = campaign.id === "facebook-estimate";
+const funnelOn = funnel?.enabled === true;
+const funnelCopy = funnelOn && funnel ? buildFacebookFunnelCopy(funnel) : null;
 const seasonalOfferOn = useSeasonalLanding && facebookEstimateOfferActive(seasonal);
 /** Timed campaign offer (e.g. facebook-50 November) OR seasonal pack offer. */
-const offerActive = useSeasonalLanding ? seasonalOfferOn : campaignOfferActive;
+const offerActive = funnelCopy
+  ? funnelCopy.offerActive
+  : useSeasonalLanding
+    ? seasonalOfferOn
+    : campaignOfferActive;
 
 const leadSource = useSeasonalLanding
   ? seasonal.leadSource
   : campaign.leadSourceHint || FACEBOOK_ESTIMATE_LEAD_SOURCE;
-const promotion = offerActive
-  ? useSeasonalLanding
-    ? seasonal.promotion || seasonal.offerLabel
-    : "November Facebook Promo - 50% Off First Lawn Treatment, Maximum $75 Discount"
-  : "";
+const promotion = funnelCopy
+  ? funnelCopy.promotion
+  : offerActive
+    ? useSeasonalLanding
+      ? seasonal.promotion || seasonal.offerLabel
+      : "November Facebook Promo - 50% Off First Lawn Treatment, Maximum $75 Discount"
+    : "";
 const serviceLabel = "Lawn Fertilization & Weed Control";
 const smsDisclosure = PROMOTIONAL_SMS_DISCLOSURE;
 
-const headlineBefore = useSeasonalLanding ? seasonal.headlineBefore : "Less weeds.";
-const headlineEmphasis = useSeasonalLanding
-  ? seasonal.headlineEmphasis
-  : "More lawn to love.";
-const heroLead = useSeasonalLanding
-  ? seasonal.heroLead
-  : "Give your lawn a plan for every season. Get a free estimate for professional weed control and fertilization from your local, firefighter-owned team.";
-const proofPoints = useSeasonalLanding
-  ? seasonal.proofPoints
-  : ([
-      "Free, no-obligation estimate",
-      "Local firefighter-owned team",
-      `Plans start at $${site.startingPrice.amount}/${site.startingPrice.period}`,
-    ] as [string, string, string]);
-const seasonNoteTitle = useSeasonalLanding ? seasonal.seasonNoteTitle : "Why start in the fall?";
-const seasonNoteBody = useSeasonalLanding
-  ? seasonal.seasonNoteBody
-  : "Weed prevention is part of a year-round plan. Starting now lets us review your lawn and plan the next steps through the cooler months and into spring. We’ll explain what your lawn needs in your estimate.";
-const kicker = useSeasonalLanding
-  ? seasonal.kicker
-  : "South Louisiana lawns · Local lawn experts";
-const ctaPrimary = offerActive
-  ? useSeasonalLanding
-    ? seasonal.ctaPrimary
-    : "Claim the November offer"
+const headlineBefore = funnelCopy
+  ? funnelCopy.headlineBefore
   : useSeasonalLanding
-    ? seasonal.ctaPrimary
-    : "Request my estimate";
-const formEyebrow = offerActive
-  ? useSeasonalLanding
-    ? seasonal.formEyebrow
-    : "Your November offer starts here"
+    ? seasonal.headlineBefore
+    : "Less weeds.";
+const headlineEmphasis = funnelCopy
+  ? funnelCopy.headlineEmphasis
   : useSeasonalLanding
-    ? seasonal.formEyebrow
-    : "Request your free estimate";
-const offerNumberLabel = useSeasonalLanding
-  ? (seasonal.offerLabel || "").replace(/\s+/g, " ").trim()
-  : "50% off your first lawn treatment";
-const offerDetailLine = useSeasonalLanding
-  ? seasonal.offerDetail || seasonal.seasonLabel
-  : "November special · Save up to $75";
-const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn treatment offer";
+    ? seasonal.headlineEmphasis
+    : "More lawn to love.";
+const heroLead = funnelCopy
+  ? funnelCopy.heroLead
+  : useSeasonalLanding
+    ? seasonal.heroLead
+    : "Give your lawn a plan for every season. Get a free estimate for professional weed control and fertilization from your local, firefighter-owned team.";
+const proofPoints = funnelCopy
+  ? funnelCopy.proofPoints
+  : useSeasonalLanding
+    ? seasonal.proofPoints
+    : ([
+        "Free, no-obligation estimate",
+        "Local firefighter-owned team",
+        `Plans start at $${site.startingPrice.amount}/${site.startingPrice.period}`,
+      ] as [string, string, string]);
+const seasonNoteTitle = funnelCopy
+  ? funnelCopy.seasonNoteTitle
+  : useSeasonalLanding
+    ? seasonal.seasonNoteTitle
+    : "Why start in the fall?";
+const seasonNoteBody = funnelCopy
+  ? funnelCopy.seasonNoteBody
+  : useSeasonalLanding
+    ? seasonal.seasonNoteBody
+    : "Weed prevention is part of a year-round plan. Starting now lets us review your lawn and plan the next steps through the cooler months and into spring. We’ll explain what your lawn needs in your estimate.";
+const kicker = funnelCopy
+  ? funnelCopy.kicker
+  : useSeasonalLanding
+    ? seasonal.kicker
+    : "South Louisiana lawns · Local lawn experts";
+const ctaPrimary = funnelCopy
+  ? funnelCopy.ctaPrimary
+  : offerActive
+    ? useSeasonalLanding
+      ? seasonal.ctaPrimary
+      : "Claim the November offer"
+    : useSeasonalLanding
+      ? seasonal.ctaPrimary
+      : "Request my estimate";
+const formEyebrow = funnelCopy
+  ? funnelCopy.formEyebrow
+  : offerActive
+    ? useSeasonalLanding
+      ? seasonal.formEyebrow
+      : "Your November offer starts here"
+    : useSeasonalLanding
+      ? seasonal.formEyebrow
+      : "Request your free estimate";
+const offerNumberLabel = funnelCopy
+  ? funnelCopy.offerLabel
+  : useSeasonalLanding
+    ? (seasonal.offerLabel || "").replace(/\s+/g, " ").trim()
+    : "50% off your first lawn treatment";
+const offerDetailLine = funnelCopy
+  ? funnelCopy.offerDetail
+  : useSeasonalLanding
+    ? seasonal.offerDetail || seasonal.seasonLabel
+    : "November special · Save up to $75";
+const ariaSeason = funnelCopy
+  ? funnelCopy.ariaLabel
+  : useSeasonalLanding
+    ? seasonal.seasonLabel
+    : "November lawn treatment offer";
+const stickyCta = funnelCopy
+  ? funnelCopy.stickyCta
+  : offerActive
+    ? useSeasonalLanding
+      ? `Free Estimate${offerNumberLabel ? ` · ${offerNumberLabel}` : ""}`
+      : "Free Estimate · 50% Off First Treatment*"
+    : "Get My Free Estimate";
+const defaultSubmitCta = funnelCopy ? funnelCopy.ctaPrimary : "Get My Free Estimate";
+const verifiedOfferId = funnelOn ? funnel?.verifiedOfferId || "" : "";
 ---
 
 <section
@@ -98,17 +150,23 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
   data-mapbox-bbox={LA_MAPBOX_BBOX}
   data-offer-active={offerActive ? "true" : "false"}
   data-sms-disclosure={smsDisclosure}
+  data-facebook-offer-id={verifiedOfferId}
+  data-default-cta={defaultSubmitCta}
   data-notes-landing={
-    useSeasonalLanding
-      ? `Landing page: Facebook estimate request (${seasonal.seasonLabel})`
-      : offerActive
-        ? "Landing page: Facebook - November 50% Off First Lawn Treatment (Up to $75)"
-        : "Landing page: Facebook estimate request"
+    funnelCopy
+      ? funnelCopy.notesLanding
+      : useSeasonalLanding
+        ? `Landing page: Facebook estimate request (${seasonal.seasonLabel})`
+        : offerActive
+          ? "Landing page: Facebook - November 50% Off First Lawn Treatment (Up to $75)"
+          : "Landing page: Facebook estimate request"
   }
   data-content-name={
-    useSeasonalLanding
-      ? `Facebook Estimate Request · ${seasonal.seasonLabel}`
-      : "Facebook November 50% Off First Treatment Estimate"
+    funnelCopy
+      ? funnelCopy.contentName
+      : useSeasonalLanding
+        ? `Facebook Estimate Request · ${seasonal.seasonLabel}`
+        : "Facebook November 50% Off First Treatment Estimate"
   }
   style={useSeasonalLanding
     ? `--gg-fb-hero-640: url('${seasonal.heroImage640}'); --gg-fb-hero-960: url('${seasonal.heroImage960}'); --gg-fb-hero-1280: url('${seasonal.heroImage1280}');`
@@ -116,7 +174,19 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
 >
   <div class="gg-topline">
     {
-      offerActive ? (
+      funnelCopy ? (
+        <>
+          <span>{funnelCopy.toplineLead}</span>
+          <span class="gg-topline__dot" aria-hidden="true" />
+          <strong>{funnelCopy.toplineStrong}</strong>
+          {funnelCopy.toplineTrail ? (
+            <>
+              <span class="gg-topline__dot" aria-hidden="true" />
+              <span>{funnelCopy.toplineTrail}</span>
+            </>
+          ) : null}
+        </>
+      ) : offerActive ? (
         useSeasonalLanding ? (
           <>
             <span>{seasonal.seasonLabel}</span>
@@ -191,20 +261,39 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
       <div class="gg-hero-copy">
         <span class="gg-kicker">{kicker}</span>
         <p class="gg-brand">Grow Green Weed Control</p>
+        {
+          funnelCopy?.unavailable ? (
+            <p class="gg-offer-unavailable" role="status">
+              This Facebook offer is unavailable. You can still request a free estimate.
+            </p>
+          ) : null
+        }
         <h1>
           {headlineBefore}
-          <br />
-          <em>{headlineEmphasis}</em>
+          {
+            headlineEmphasis ? (
+              <>
+                <br />
+                <em>{headlineEmphasis}</em>
+              </>
+            ) : null
+          }
         </h1>
         <p class="gg-hero-lead">{heroLead}</p>
+        {
+          funnelCopy?.offerExpiryLabel ? (
+            <p class="gg-offer-expiry">{funnelCopy.offerExpiryLabel}</p>
+          ) : null
+        }
 
         {
           offerActive ? (
             <div class="gg-offer">
-              {useSeasonalLanding ? (
+              {funnelCopy || useSeasonalLanding ? (
                 <div class="gg-offer-text">
                   {offerNumberLabel}
                   <span>{offerDetailLine}</span>
+                  {funnelCopy?.offerExpiryLabel ? <span>{funnelCopy.offerExpiryLabel}</span> : null}
                 </div>
               ) : (
                 <>
@@ -269,12 +358,26 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
             offerActive ? (
               <div class="gg-offer-banner">
                 <strong>
-                  {useSeasonalLanding
+                  {funnelCopy
                     ? `${offerNumberLabel}${offerDetailLine ? ` — ${offerDetailLine}` : ""}`
-                    : "50% off your first lawn treatment — up to $75 off."}
+                    : useSeasonalLanding
+                      ? `${offerNumberLabel}${offerDetailLine ? ` — ${offerDetailLine}` : ""}`
+                      : "50% off your first lawn treatment — up to $75 off."}
                 </strong>
                 <br />
+                {funnelCopy?.offerExpiryLabel ? (
+                  <>
+                    {funnelCopy.offerExpiryLabel}.
+                    <br />
+                  </>
+                ) : null}
                 Requesting an estimate is free. You decide before any service begins.
+              </div>
+            ) : funnelCopy?.unavailable ? (
+              <div class="gg-offer-banner">
+                <strong>This Facebook offer is unavailable.</strong>
+                <br />
+                You can still request a free estimate for your lawn.
               </div>
             ) : null
           }
@@ -285,6 +388,7 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
             method="post"
             autocomplete="on"
             data-estimate-form
+            data-ggwc-quote-form="facebook-estimate"
           >
             <input type="hidden" name="source" value={leadSource} />
             <input type="hidden" name="lead_source" value={leadSource} />
@@ -302,6 +406,11 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
             <input type="hidden" name="fbc" data-attribution="fbc" value="" />
             <input type="hidden" name="campaign_id" data-attribution="campaign_id" value="" />
             <input type="hidden" name="ad_id" data-attribution="ad_id" value="" />
+            {
+              verifiedOfferId ? (
+                <input type="hidden" name="facebook_offer_id" value={verifiedOfferId} />
+              ) : null
+            }
             <input type="hidden" name="state" value="LA" />
 
             <div class="gg-honeypot" aria-hidden="true">
@@ -349,7 +458,11 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
                 >
                 </div>
                 <p class="gg-address-hint">
-                  Choose a suggestion, or enter your address, city and ZIP manually.
+                  {
+                    funnelOn
+                      ? "Enter the lawn’s street address so we can confirm coverage and prepare a written estimate. Choose a suggestion, or type the address, city, and ZIP yourself."
+                      : "Choose a suggestion, or enter your address, city and ZIP manually."
+                  }
                 </p>
                 <div class="gg-field-error" data-error-for="address" aria-live="polite"></div>
               </div>
@@ -448,13 +561,20 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
               </div>
             </div>
 
+            {
+              funnelOn ? (
+                <p class="gg-sms-optional">
+                  Optional. Promotional texts are not required to request an estimate.
+                </p>
+              ) : null
+            }
             <label class="gg-consent" for="gg-sms-consent">
               <input id="gg-sms-consent" name="sms_consent" type="checkbox" value="yes" />
               <span>{smsDisclosure}</span>
             </label>
 
             <button class="gg-submit" id="gg-estimate-submit" type="submit" disabled>
-              <span data-button-label>Loading secure form…</span>
+              <span data-button-label>{defaultSubmitCta}</span>
               <span class="gg-button-arrow" aria-hidden="true">→</span>
             </button>
 
@@ -462,15 +582,25 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
               <strong>Usually sent within 1 business day.</strong>
               {
                 offerActive
-                  ? useSeasonalLanding
-                    ? offerNumberLabel || seasonal.seasonLabel
-                    : "50% off your first lawn treatment, up to $75 off."
+                  ? funnelCopy
+                    ? `${offerNumberLabel}${funnelCopy.offerExpiryLabel ? ` · ${funnelCopy.offerExpiryLabel}` : ""}`
+                    : useSeasonalLanding
+                      ? offerNumberLabel || seasonal.seasonLabel
+                      : "50% off your first lawn treatment, up to $75 off."
                   : site.startingPrice.short
               }
             </p>
             <p class="gg-privacy-note">
               By submitting, you agree we may call or email you about this estimate. Your information
               is used to respond to this request.
+              {
+                funnelOn ? (
+                  <>
+                    {" "}
+                    See our <a href="/privacy-policy/">Privacy Policy</a>.
+                  </>
+                ) : null
+              }
             </p>
             <div class="gg-form-status" id="gg-form-status" role="alert" aria-live="assertive"></div>
           </form>
@@ -491,9 +621,13 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
             {
               offerActive ? (
                 <p class="gg-success-offer">
-                  {useSeasonalLanding
-                    ? `${offerNumberLabel}${offerDetailLine ? ` · ${offerDetailLine}` : ""}`
-                    : "November offer: 50% off your first lawn treatment, up to $75 off."}
+                  {funnelCopy
+                    ? `${offerNumberLabel}${offerDetailLine ? ` · ${offerDetailLine}` : ""}${
+                        funnelCopy.offerExpiryLabel ? ` · ${funnelCopy.offerExpiryLabel}` : ""
+                      }`
+                    : useSeasonalLanding
+                      ? `${offerNumberLabel}${offerDetailLine ? ` · ${offerDetailLine}` : ""}`
+                      : "November offer: 50% off your first lawn treatment, up to $75 off."}
                 </p>
               ) : null
             }
@@ -645,11 +779,13 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
           Central, Zachary and surrounding communities. We’ll confirm availability for your address.
         </p>
         <button class="gg-scroll-button gg-local-cta" type="button" data-scroll-to-estimate>
-          {offerActive
-            ? useSeasonalLanding
-              ? ctaPrimary
-              : "Claim my November offer"
-            : "Get my free estimate"}
+          {funnelCopy
+            ? ctaPrimary
+            : offerActive
+              ? useSeasonalLanding
+                ? ctaPrimary
+                : "Claim my November offer"
+              : "Get my free estimate"}
           <span aria-hidden="true">→</span>
         </button>
       </div>
@@ -680,22 +816,26 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
           <h3>Make it official.</h3>
           <p>
             {
-              offerActive
-                ? useSeasonalLanding
-                  ? `Accept when you’re ready. ${offerNumberLabel || "Your seasonal offer"} will be confirmed in your estimate.`
-                  : "Accept when you’re ready. Your November discount applies to your first lawn treatment, up to $75 off."
-                : "Accept when you’re ready. Your estimate confirms the details for your lawn."
+              funnelCopy
+                ? funnelCopy.processOfferLine
+                : offerActive
+                  ? useSeasonalLanding
+                    ? `Accept when you’re ready. ${offerNumberLabel || "Your seasonal offer"} will be confirmed in your estimate.`
+                    : "Accept when you’re ready. Your November discount applies to your first lawn treatment, up to $75 off."
+                  : "Accept when you’re ready. Your estimate confirms the details for your lawn."
             }
           </p>
         </article>
       </div>
       <div class="gg-process__cta">
         <button class="gg-scroll-button" type="button" data-scroll-to-estimate>
-          {offerActive
-            ? useSeasonalLanding
-              ? ctaPrimary
-              : "Claim 50% off my first treatment"
-            : "Get my free estimate"}
+          {funnelCopy
+            ? ctaPrimary
+            : offerActive
+              ? useSeasonalLanding
+                ? ctaPrimary
+                : "Claim 50% off my first treatment"
+              : "Get my free estimate"}
           <span aria-hidden="true">→</span>
         </button>
       </div>
@@ -728,7 +868,20 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
           )
         }
         {
-          offerActive && useSeasonalLanding && (
+          offerActive && funnelCopy && (
+            <details open>
+              <summary>How does this offer work?</summary>
+              <p>
+                {funnelCopy.offerDetail}
+                {funnelCopy.offerExpiryLabel ? ` ${funnelCopy.offerExpiryLabel}.` : ""} Requesting an
+                estimate alone does not enroll you or authorize a charge. Your estimate will confirm
+                how the offer applies.
+              </p>
+            </details>
+          )
+        }
+        {
+          offerActive && !funnelCopy && useSeasonalLanding && (
             <details open>
               <summary>How does this seasonal offer work?</summary>
               <p>
@@ -772,11 +925,13 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
         <h2>A better lawn starts with a plan.</h2>
         <p>
           {
-            offerActive
-              ? useSeasonalLanding
-                ? `Start with a free estimate${offerNumberLabel ? ` — ${offerNumberLabel}` : ""}.`
-                : "Start yours with 50% off your first lawn treatment. Up to $75 off."
-              : "Start with a free estimate from your local, firefighter-owned team."
+            funnelCopy
+              ? funnelCopy.finalLead
+              : offerActive
+                ? useSeasonalLanding
+                  ? `Start with a free estimate${offerNumberLabel ? ` — ${offerNumberLabel}` : ""}.`
+                  : "Start yours with 50% off your first lawn treatment. Up to $75 off."
+                : "Start with a free estimate from your local, firefighter-owned team."
           }
         </p>
       </div>
@@ -790,12 +945,19 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
     {
       offerActive ? (
         <p>
-          <strong>{useSeasonalLanding ? "Seasonal offer:" : "November offer:"}</strong>{" "}
-          {useSeasonalLanding
-            ? `${offerNumberLabel}${offerDetailLine ? ` · ${offerDetailLine}` : ""}.`
-            : "50% off the first lawn treatment, maximum savings $75."}{" "}
+          <strong>{funnelCopy ? "Offer terms:" : useSeasonalLanding ? "Seasonal offer:" : "November offer:"}</strong>{" "}
+          {funnelCopy
+            ? funnelCopy.footerTerms
+            : useSeasonalLanding
+              ? `${offerNumberLabel}${offerDetailLine ? ` · ${offerDetailLine}` : ""}.`
+              : "50% off the first lawn treatment, maximum savings $75."}{" "}
           Requesting an estimate alone does not apply a discount. Regular program pricing applies to
           subsequent treatments. Offer details will be confirmed in your estimate.
+        </p>
+      ) : funnelCopy?.unavailable ? (
+        <p>
+          <strong>Offer unavailable.</strong> You can still request a free estimate. Starting price
+          depends on lawn size and selected services.
         </p>
       ) : null
     }
@@ -811,18 +973,32 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
 
   <div class="gg-sticky" aria-label="Request your lawn estimate">
     <button class="gg-sticky-button" type="button" data-scroll-to-estimate>
-      {
-        offerActive
-          ? useSeasonalLanding
-            ? `Free Estimate${offerNumberLabel ? ` · ${offerNumberLabel}` : ""}`
-            : "Free Estimate · 50% Off First Treatment*"
-          : "Get My Free Estimate"
-      }
+      {stickyCta}
     </button>
   </div>
 </section>
 
 <style>
+  #gg-fb-estimate .gg-offer-unavailable,
+  #gg-fb-estimate .gg-offer-expiry,
+  #gg-fb-estimate .gg-sms-optional {
+    margin: 0.65rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  #gg-fb-estimate .gg-offer-unavailable {
+    padding: 0.7rem 0.85rem;
+    background: #fff4d6;
+    border: 1px solid #e2c36a;
+    border-radius: 10px;
+    color: #6a4b08;
+  }
+  #gg-fb-estimate .gg-privacy-note a {
+    color: inherit;
+    font-weight: 800;
+    text-decoration: underline;
+  }
+
   #gg-fb-estimate {
     --ink: #103b25;
     --green: #24843d;
@@ -2068,8 +2244,12 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
     var addressInput = root.querySelector("#gg-address");
     var addressResults = root.querySelector("#gg-address-results");
     var smsConsent = root.querySelector("#gg-sms-consent");
-    var defaultButtonText = "Get My Free Estimate";
+    var defaultButtonText =
+      root.getAttribute("data-default-cta") || "Get My Free Estimate";
     var submitting = false;
+    var submissionKey = "gg_facebook_november_2026_estimate_key";
+    var approvedVersion = root.getAttribute("data-facebook-offer-id");
+    if (approvedVersion) submissionKey += "_" + approvedVersion;
     var leadKey = getLeadKey();
     var addressRequestSeq = 0;
     var addressTimer = null;
@@ -2103,7 +2283,7 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
     }
 
     function getLeadKey() {
-      var storageKey = "gg_facebook_november_2026_estimate_key";
+      var storageKey = submissionKey;
       var existing = normalizeBrowserEventIdForCrm(safeSessionGet(storageKey) || "");
       if (existing) return existing;
 
@@ -2274,7 +2454,7 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
       var smsChecked = !!(smsConsent && smsConsent.checked);
       var disclosure =
         (root.dataset && root.dataset.smsDisclosure) || SMS_DISCLOSURE || "";
-      return {
+      var payload = {
         name: cleanValue(fieldByName("name").value, 120),
         phone: digitsOnly(fieldByName("phone").value),
         email: cleanValue(fieldByName("email").value, 160),
@@ -2308,6 +2488,14 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
         idempotency_key: leadKey,
         website: cleanValue(fieldByName("website") && fieldByName("website").value, 120),
       };
+      var verifiedOfferId = root.getAttribute("data-facebook-offer-id") || "";
+      if (verifiedOfferId) {
+        var offerQuery = new URLSearchParams(window.location.search);
+        payload.facebook_offer_id = verifiedOfferId;
+        payload.campaign_id = offerQuery.get("campaign_id") || "";
+        payload.ad_id = offerQuery.get("ad_id") || "";
+      }
+      return payload;
     }
 
     function applyServerErrors(data) {
@@ -2749,7 +2937,7 @@ const ariaSeason = useSeasonalLanding ? seasonal.seasonLabel : "November lawn tr
             /* Pixel failures must never block success UX. */
           }
 
-          safeSessionRemove("gg_facebook_november_2026_estimate_key");
+          safeSessionRemove(submissionKey);
         })
         .catch(function (error) {
           var hasFieldErrors = applyServerErrors(error.serverData);

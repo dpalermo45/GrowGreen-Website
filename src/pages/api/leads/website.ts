@@ -1,7 +1,10 @@
+import { FACEBOOK_ESTIMATE_LEAD_SOURCE } from "../../../data/facebook-estimate-seasonal";
 import type { APIRoute } from "astro";
+import { verifiedFacebookOfferIdForLead } from "../../../lib/facebook/offers";
 import { checkRateLimit } from "../../../lib/leads/rateLimit";
 import { readCrmConfigFromEnv, submitWebsiteLead } from "../../../lib/leads/submit";
 import { validateWebsiteLead } from "../../../lib/leads/validate";
+import { resolveServerEnv } from "../../../lib/loadDotEnv";
 
 export const prerender = false;
 
@@ -61,8 +64,34 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const config = readCrmConfigFromEnv();
-  const result = await submitWebsiteLead(validated.value, config);
+  const env = resolveServerEnv();
+  const config = readCrmConfigFromEnv(env);
+  const verifiedOfferId = await verifiedFacebookOfferIdForLead(
+    typeof body.facebook_offer_id === "string" ? body.facebook_offer_id : "",
+    {
+      env, config,
+      attribution: {
+        campaignId: validated.value.campaign_id || "",
+        adId: validated.value.ad_id || "",
+      },
+    },
+  );
+  if (body.facebook_offer_id && (!verifiedOfferId ||
+      validated.value.lead_source !== FACEBOOK_ESTIMATE_LEAD_SOURCE)) {
+    return json({
+      ok: false,
+      code: "offer_unavailable",
+      message: "We couldn’t confirm this offer. Refresh to check current terms or call (225) 461-3199 before submitting.",
+      retryable: true,
+    }, 409);
+  }
+  const result = await submitWebsiteLead(
+    {
+      ...validated.value,
+      facebook_offer_id: verifiedOfferId || undefined,
+    },
+    config,
+  );
 
   if (!result.ok) {
     return json(

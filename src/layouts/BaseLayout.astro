@@ -238,10 +238,13 @@ const analyticsSlots = [
     }
     <script>
       import { captureAndPersistBrowserAttribution } from "../lib/analytics/attribution";
+      import { bootFacebookFunnelAnalytics } from "../lib/analytics/funnelEvents";
       /* First-touch UTM / click-ID capture so later quote forms keep Meta/CRM attribution. */
       captureAndPersistBrowserAttribution();
+      bootFacebookFunnelAnalytics();
       document.addEventListener("astro:page-load", () => {
         captureAndPersistBrowserAttribution();
+        bootFacebookFunnelAnalytics();
       });
     </script>
     <script is:inline>

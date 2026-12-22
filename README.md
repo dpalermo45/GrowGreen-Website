@@ -31,6 +31,7 @@ See `.env.example`. Important:
 | `PUBLIC_SITE_INDEXING` | `false` keeps `noindex` for previews |
 | `GGWC_CRM_MODE` | `mock` (default) or `live` |
 | `GGWC_CRM_BASE_URL` / `GGWC_CRM_API_KEY` | Required only for `live` |
+| `GGWC_FACEBOOK_FUNNEL_ENABLED` | Runtime flag for Facebook offer lookup + funnel events; leave unset/false until CRM is ready |
 | `PUBLIC_MAPBOX_TOKEN` | Optional address autocomplete |
 | `PUBLIC_META_PIXEL_ID` | Meta Pixel ID for PageView + post-acceptance Lead (empty locally; production `1014961828315598` — see `docs/meta-pixel.md`) |
 | `PUBLIC_GA_MEASUREMENT_ID` | GA4 Measurement ID for page views (empty locally; production `G-8PF7LD6SRT` — see `docs/ga4.md`) |

@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FacebookNovemberLanding from "../components/FacebookNovemberLanding.astro";
+import { campaignBySlug, campaignRobotsMeta } from "../data/campaigns";
+import { resolveFacebookFunnelLanding } from "../lib/facebook/landing";
+import { resolveServerEnv } from "../lib/loadDotEnv";
+
+export const prerender = false;
+
+const campaign = campaignBySlug["facebook-estimate-request"];
+const env = resolveServerEnv();
+const funnel = await resolveFacebookFunnelLanding(Astro.url.searchParams, { env });
+
+Astro.response.headers.set("Cache-Control", "no-store");
+
+const description = funnel.enabled
+  ? funnel.offerStatus === "approved" && funnel.offer
+    ? funnel.offer.detail
+    : "Request a free estimate for lawn fertilization and weed control from Grow Green Weed Control."
+  : campaign.summary;
+---
+
+<BaseLayout
+  title={`${campaign.title} | Grow Green Weed Control`}
+  description={description}
+  canonicalPath="/facebook-estimate-request/"
+  robots={campaignRobotsMeta(campaign)}
+  hideChrome
+  ogImage="/images/campaigns/facebook-nov/lawn-sign.jpg"
+>
+  <FacebookNovemberLanding
+    campaign={campaign}
+    offerActive={false}
+    funnel={funnel.enabled ? funnel : null}
+  />
+</BaseLayout>

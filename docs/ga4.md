@@ -39,3 +39,15 @@ Do **not** set this in local `.env` unless you intentionally want GA4 traffic fr
 - Do not send quote form fields or customer PII to GA4.
 - Do not replace Meta Pixel Lead with a GA4 conversion in this change.
 - Do not enable CRM CAPI from this website repo.
+
+## Funnel events (flagged)
+
+When runtime `GGWC_FACEBOOK_FUNNEL_ENABLED=true`, the site may emit consent-aware custom events with no PII:
+
+| Event | When |
+| --- | --- |
+| `QuoteFormStart` | Once per quote form, on first meaningful input (not honeypot / empty focus) |
+| `ServicePageEngagement` | Once per service page after scroll, click, or key engagement |
+| `CallClick` | `tel:` link click |
+
+These events honor `window.__ggwcMarketingConsent === false`. Existing confirmed-acceptance Lead tracking is unchanged. Default is off with the Facebook funnel flag.

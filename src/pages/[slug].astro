@@ -49,7 +49,11 @@ export function getStaticPaths() {
     if (!dedicatedPageSlugs.has(s)) slugs.add(s);
   });
   allGeoPageSlugs().forEach((s) => slugs.add(s));
-  Object.keys(campaignBySlug).forEach((s) => slugs.add(s));
+  Object.keys(campaignBySlug).forEach((s) => {
+    // Facebook estimate landing is SSR so gg_offer can be resolved at request time.
+    if (s === "facebook-estimate-request") return;
+    slugs.add(s);
+  });
   blogPosts.forEach((p) => slugs.add(p.slug));
 
   ["liquid-aeration-quote-request-received", "test"].forEach((s) => slugs.add(s));

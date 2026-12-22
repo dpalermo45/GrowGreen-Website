@@ -1,4 +1,5 @@
 import { promotionalSmsOptedIn } from "./promotionalSms";
+import { canonicalizeFacebookOfferId } from "../facebook/offerId";
 import type { CrmLeadPayload, WebsiteLeadInput } from "./types";
 
 export function splitName(full: string): { first_name: string; last_name: string } {
@@ -116,6 +117,9 @@ export function mapWebsiteLeadToCrm(input: WebsiteLeadInput): CrmLeadPayload {
     "event_source_url",
     trimAttr(input.event_source_url) || trimAttr(input.page_url),
   );
+
+  const facebookOfferId = canonicalizeFacebookOfferId(input.facebook_offer_id);
+  if (facebookOfferId) payload.facebook_offer_id = facebookOfferId;
 
   return payload;
 }
