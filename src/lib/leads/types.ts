@@ -45,6 +45,7 @@ export type WebsiteLeadInput = {
    * Server-verified Facebook offer UUID. Browser values are re-checked;
    * unverified ids are stripped before CRM POST.
    */
+  meta_lead_opt_in?: boolean;
   facebook_offer_id?: string;
 };
 
@@ -78,6 +79,7 @@ export type CrmLeadPayload = {
   ad_id?: string;
   browser_event_id?: string;
   event_source_url?: string;
+  meta_lead_opt_in?: boolean;
   facebook_offer_id?: string;
 };
 

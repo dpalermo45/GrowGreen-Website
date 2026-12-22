@@ -1,5 +1,6 @@
 import { FACEBOOK_ESTIMATE_LEAD_SOURCE } from "../../../data/facebook-estimate-seasonal";
 import type { APIRoute } from "astro";
+import { isFacebookFunnelEnabled } from "../../../lib/facebook/funnelFlag";
 import { verifiedFacebookOfferIdForLead } from "../../../lib/facebook/offers";
 import { checkRateLimit } from "../../../lib/leads/rateLimit";
 import { readCrmConfigFromEnv, submitWebsiteLead } from "../../../lib/leads/submit";
@@ -88,6 +89,9 @@ export const POST: APIRoute = async ({ request }) => {
   const result = await submitWebsiteLead(
     {
       ...validated.value,
+      meta_lead_opt_in: isFacebookFunnelEnabled(env) && body.meta_lead_opt_in === true &&
+        request.headers.get("Sec-GPC") !== "1" &&
+        validated.value.lead_source === FACEBOOK_ESTIMATE_LEAD_SOURCE,
       facebook_offer_id: verifiedOfferId || undefined,
     },
     config,

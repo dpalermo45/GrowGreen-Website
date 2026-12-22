@@ -118,6 +118,7 @@ export function mapWebsiteLeadToCrm(input: WebsiteLeadInput): CrmLeadPayload {
     trimAttr(input.event_source_url) || trimAttr(input.page_url),
   );
 
+  if (input.meta_lead_opt_in === true) payload.meta_lead_opt_in = true;
   const facebookOfferId = canonicalizeFacebookOfferId(input.facebook_offer_id);
   if (facebookOfferId) payload.facebook_offer_id = facebookOfferId;
 

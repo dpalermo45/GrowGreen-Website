@@ -573,6 +573,12 @@ const campaignField = (key: string) => {
                 </p>
               ) : null
             }
+            {funnelOn && (
+              <label class="gg-consent" for="gg-meta-consent">
+                <input id="gg-meta-consent" type="checkbox" />
+                <span>Optional. I agree to share my quote request event, hashed name and contact details, and browser identifiers with Meta to measure advertising. I can request a quote without agreeing.</span>
+              </label>
+            )}
             <label class="gg-consent" for="gg-sms-consent">
               <input id="gg-sms-consent" name="sms_consent" type="checkbox" value="yes" />
               <span>{smsDisclosure}</span>
@@ -2492,6 +2498,8 @@ const campaignField = (key: string) => {
         fbc: cleanValue(fieldByName("fbc").value, 500),
         campaign_id: cleanValue(fieldByName("campaign_id").value, 500),
         ad_id: cleanValue(fieldByName("ad_id").value, 500),
+        meta_lead_opt_in: !!root.querySelector("#gg-meta-consent:checked") &&
+          window.__ggwcMarketingConsent !== false && navigator.globalPrivacyControl !== true,
         browser_event_id: leadKey,
         idempotency_key: leadKey,
         website: cleanValue(fieldByName("website") && fieldByName("website").value, 120),
@@ -2874,6 +2882,7 @@ const campaignField = (key: string) => {
         if (controller) controller.abort();
       }, 20000);
 
+      var submittedLead = buildPayload();
       fetch(CRM_ENDPOINT, {
         method: "POST",
         credentials: "same-origin",
@@ -2881,7 +2890,7 @@ const campaignField = (key: string) => {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(buildPayload()),
+        body: JSON.stringify(submittedLead),
         signal: controller ? controller.signal : undefined,
       })
         .then(function (response) {
@@ -2934,7 +2943,8 @@ const campaignField = (key: string) => {
 
           /* Shared Meta Lead helper — empty params, browser_event_id as eventID. */
           try {
-            if (typeof window.ggwcTrackMetaLead === "function") {
+            if ((root.dataset.facebookRoute === "disabled" || submittedLead.meta_lead_opt_in) &&
+                typeof window.ggwcTrackMetaLead === "function") {
               window.ggwcTrackMetaLead({
                 response: result.data,
                 httpOk: result.response.ok,
