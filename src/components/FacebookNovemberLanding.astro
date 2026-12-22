@@ -134,6 +134,10 @@ const stickyCta = funnelCopy
     : "Get My Free Estimate";
 const defaultSubmitCta = funnelCopy ? funnelCopy.ctaPrimary : "Get My Free Estimate";
 const verifiedOfferId = funnelOn ? funnel?.verifiedOfferId || "" : "";
+const campaignField = (key: string) => {
+  const raw = funnelOn ? Astro.url.searchParams.get(key) || "" : "";
+  return /^[a-zA-Z0-9_-]{1,64}$/.test(raw) ? raw : "";
+};
 ---
 
 <section
@@ -151,6 +155,7 @@ const verifiedOfferId = funnelOn ? funnel?.verifiedOfferId || "" : "";
   data-offer-active={offerActive ? "true" : "false"}
   data-sms-disclosure={smsDisclosure}
   data-facebook-offer-id={verifiedOfferId}
+  data-facebook-route={funnelOn ? (verifiedOfferId ? "offer" : funnel?.intent || "estimate") : "disabled"}
   data-default-cta={defaultSubmitCta}
   data-notes-landing={
     funnelCopy
@@ -404,8 +409,8 @@ const verifiedOfferId = funnelOn ? funnel?.verifiedOfferId || "" : "";
             <input type="hidden" name="gclid" data-attribution="gclid" value="" />
             <input type="hidden" name="fbp" data-attribution="fbp" value="" />
             <input type="hidden" name="fbc" data-attribution="fbc" value="" />
-            <input type="hidden" name="campaign_id" data-attribution="campaign_id" value="" />
-            <input type="hidden" name="ad_id" data-attribution="ad_id" value="" />
+            <input type="hidden" name="campaign_id" data-attribution="campaign_id" value={campaignField("campaign_id")} />
+            <input type="hidden" name="ad_id" data-attribution="ad_id" value={campaignField("ad_id")} />
             {
               verifiedOfferId ? (
                 <input type="hidden" name="facebook_offer_id" value={verifiedOfferId} />
@@ -2405,6 +2410,9 @@ const verifiedOfferId = funnelOn ? funnel?.verifiedOfferId || "" : "";
       keys.forEach(function (key) {
         var field = form.querySelector('[data-attribution="' + key + '"]');
         var value = tracking[key] || "";
+        if (root.dataset.facebookRoute !== "disabled" && (key === "campaign_id" || key === "ad_id")) {
+          value = new URLSearchParams(window.location.search).get(key) || value;
+        }
         if (field && value) field.value = cleanValue(value, 500);
       });
     }
