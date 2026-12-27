@@ -18,6 +18,13 @@ const site =
 export default defineConfig({
   site,
   output: "server",
+  security: {
+    allowedDomains: [
+      { protocol: "https", hostname: "growgreenweedcontrol.com" },
+      { protocol: "https", hostname: "www.growgreenweedcontrol.com" },
+      { protocol: "https", hostname: "growgreen-website.onrender.com" },
+    ],
+  },
   adapter: node({ mode: "standalone" }),
   // "ignore" keeps preferred trailing-slash URLs while allowing Google's registered
   // OAuth callback (`/api/google-reviews/callback` with no trailing slash) to resolve.
