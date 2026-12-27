@@ -121,6 +121,7 @@ export async function proxyPublicEstimate(request: Request, url: URL): Promise<R
     outgoing.set('Referrer-Policy', 'no-referrer');
     outgoing.set('X-Robots-Tag', 'noindex, nofollow');
     if (!asset) {
+      outgoing.set('X-GGWC-Estimate-Route', 'v1');
       for (const cookie of upstream.headers.getSetCookie()) {
         const scoped = websiteCookie(cookie);
         if (scoped) outgoing.append('Set-Cookie', scoped);

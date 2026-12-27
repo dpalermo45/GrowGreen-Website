@@ -37,6 +37,16 @@ describe('public estimate proxy', () => {
     expect(headers.get('X-GGWC-Estimate-Proxy')).toBe('growgreenweedcontrol.com');
   });
 
+  it('preserves the CRM readiness marker on a successful HEAD request', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(null, {
+      headers: { 'X-GGWC-Estimate-Route': 'v1' },
+    })));
+    const response = await call(preview, { method: 'HEAD' });
+    expect(response.status).toBe(200);
+    expect(response.headers.get('X-GGWC-Estimate-Route')).toBe('v1');
+    expect(await response.text()).toBe('');
+  });
+
   it('returns only isolated proposal cookies to the browser', async () => {
     const headers = new Headers({ 'X-GGWC-Estimate-Route': 'v1' });
     headers.append('Set-Cookie', 'sessionid=public; Domain=.ggwc.app; Path=/; Max-Age=120');
