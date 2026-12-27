@@ -1,4 +1,5 @@
 import { defineMiddleware } from "astro:middleware";
+import { proxyPublicEstimate } from "./lib/estimates/public-proxy";
 
 /**
  * Preserve legacy WP aliases and typo URLs.
@@ -47,6 +48,10 @@ const redirectsByLower = new Map(
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const path = context.url.pathname;
+  if (process.env.GGWC_PUBLIC_ESTIMATE_PROXY_ENABLED === "1" &&
+      (path.startsWith("/e/") || path.startsWith("/_ggwc-estimate-static/"))) {
+    return proxyPublicEstimate(context.request, context.url);
+  }
   const target = redirects[path] || redirectsByLower.get(path.toLowerCase());
   // Redirect when the request path is an alias — including case-only typos where
   // path.toLowerCase() already equals the canonical target.
