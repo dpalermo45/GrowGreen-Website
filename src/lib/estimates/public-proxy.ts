@@ -3,7 +3,7 @@ const crmOrigin = 'https://ggwc.app';
 const assetPrefix = '/_ggwc-estimate-static/';
 const tokenPattern = '[A-Za-z0-9]{6,16}';
 const readPath = new RegExp(
-  '^/e/(' + tokenPattern + ')(?:/|/(?:visit-photos/[0-9]+|proposal-default-image|turf-snapshot)/)?$'
+  '^/e/(' + tokenPattern + ')(?:/|/(?:visit-photos/[0-9]+|proposal-default-image|turf-snapshot|thanks)/)?$'
 );
 const writePath = new RegExp(
   '^/e/(' + tokenPattern + ')/(?:lines/[0-9]+/select|approve|billing-choice|reject|payment-setup|acceptance-events)/$'

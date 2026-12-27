@@ -78,14 +78,22 @@ describe('public estimate proxy', () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
+  it('serves the estimate confirmation as a read-only, same-token route', async () => {
+    const fetcher = vi.fn(async () => crmResponse('Thank you'));
+    vi.stubGlobal('fetch', fetcher);
+    expect(await (await call(preview + '/thanks/')).text()).toBe('Thank you');
+    expect((await call(preview + '/thanks/', { method: 'POST', headers: { origin } })).status).toBe(404);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps same-token redirects local and rejects missing CRM route markers', async () => {
     const fetcher = vi.fn();
     vi.stubGlobal('fetch', fetcher);
     fetcher.mockResolvedValueOnce(new Response(null, {
       status: 302,
-      headers: { 'X-GGWC-Estimate-Route': 'v1', Location: '/e/TestToken123/?accepted=1' },
+      headers: { 'X-GGWC-Estimate-Route': 'v1', Location: '/e/TestToken123/thanks/' },
     }));
-    expect((await call()).headers.get('location')).toBe('/e/TestToken123/?accepted=1');
+    expect((await call()).headers.get('location')).toBe('/e/TestToken123/thanks/');
     fetcher.mockResolvedValueOnce(new Response(null, {
       status: 302,
       headers: { 'X-GGWC-Estimate-Route': 'v1', Location: '/e/OtherToken123/' },
