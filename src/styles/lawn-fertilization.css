@@ -1545,3 +1545,112 @@
 .lawn-page--calendar-first .lawn-program--featured .lawn-seasons {
   margin-top: 1.35rem;
 }
+
+/* —— Lawn photography —— */
+.lawn-photos {
+  background: #fff;
+}
+
+.lawn-photos__head {
+  max-width: 44rem;
+  margin-bottom: 1.5rem;
+}
+
+.lawn-photos__featured,
+.lawn-photos__item,
+.lawn-local__photo,
+.lawn-local__wide,
+.lawn-process__photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--lawn-radius);
+  border: 1px solid var(--lawn-line);
+  background: #fff;
+  box-shadow: var(--lawn-shadow-soft);
+}
+
+.lawn-photos__featured {
+  margin-bottom: 0.95rem;
+}
+
+.lawn-photos__featured img,
+.lawn-photos__item img,
+.lawn-local__photo img,
+.lawn-local__wide img,
+.lawn-process__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.lawn-photos__featured img {
+  aspect-ratio: 16 / 9;
+  object-position: center 62%;
+}
+
+.lawn-photos__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.lawn-photos__item img {
+  aspect-ratio: 4 / 3;
+}
+
+.lawn-photos__featured figcaption,
+.lawn-photos__item figcaption,
+.lawn-local__photo figcaption,
+.lawn-local__wide figcaption,
+.lawn-process__photo figcaption {
+  padding: 0.7rem 0.9rem 0.85rem;
+  color: var(--lawn-copy);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lawn-local__photo {
+  margin-top: 1.35rem;
+}
+
+.lawn-local__photo img {
+  aspect-ratio: 4 / 3;
+  object-position: center 42%;
+}
+
+.lawn-local__wide {
+  max-width: 45rem;
+  margin: 1.75rem auto 0;
+}
+
+.lawn-local__wide img {
+  aspect-ratio: 4 / 3;
+  object-position: center 58%;
+}
+
+.lawn-process__photo {
+  max-width: 50rem;
+  margin: 2.15rem auto 0;
+}
+
+.lawn-process__photo img {
+  aspect-ratio: 16 / 9;
+  object-position: center 40%;
+}
+
+@media (max-width: 560px) {
+  .lawn-photos__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lawn-photos__featured img,
+  .lawn-process__photo img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .lawn-local__photo img {
+    object-position: center 35%;
+  }
+}

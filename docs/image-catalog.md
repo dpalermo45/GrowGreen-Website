@@ -51,7 +51,14 @@ All paths under `/images/mascot/`. Original owner art — do not redraw or disto
 | Path | Alt / use | Notes |
 | --- | --- | --- |
 | `/images/home/hero-lawn.webp` | Homepage hero lawn + yard sign | From WP `2025/10/Untitled-design.jpg` |
-| `src/assets/home/lush-green-front-lawn-landscaped-beds.jpg` | Homepage program card lawn photo | Crop of WP `2025/10/Grow-Green-Weed-Control-Cover.jpg`; Astro `<Picture>` emits AVIF/WebP. Alt describes the visible lawn only. Logo overlay uses `/images/brand/logo.png` with `alt=""`. |
+| `src/assets/home/lush-green-front-lawn-landscaped-beds.jpg` | Homepage program card lawn photo; also the lawn-service page featured photo | Crop of WP `2025/10/Grow-Green-Weed-Control-Cover.jpg`; Astro `<Picture>` emits AVIF/WebP. Alt describes the visible lawn only. Homepage logo overlay uses `/images/brand/logo.png` with `alt=""`. |
+| `src/assets/lawn-program/white-house-front-lawn.jpg` | Lawn service gallery | From WP `2025/11/carter-plantation-lawn-springfield-la-grow-green-weed-control.jpg`. Alt describes the visible lawn and house only. |
+| `src/assets/lawn-program/porch-house-front-lawn.jpg` | Lawn service gallery | From WP `2025/11/lawn-treatment-walker-grow-green-weed-control.jpg`. |
+| `src/assets/lawn-program/brick-home-side-lawn.jpg` | Lawn service gallery | From WP `2025/11/lawn-fertilization-ascension-grow-green-weed-control.jpg`. |
+| `src/assets/lawn-program/dense-lawn-beside-walk.jpg` | Lawn service gallery | From WP `2025/11/lawn-treatment-gonzales-grow-green-weed-control.jpg`. |
+| `src/assets/lawn-program/side-lawn-beside-driveway.jpg` | Lawn service local section | From WP `2025/10/randyfrontafter.jpg`. Filename is not used as a result claim. |
+| `src/assets/lawn-program/striped-lawn-with-drain.jpg` | Lawn service local section | From WP `2025/11/lawn-treatment-denham-springs-grow-green-weed-control.jpg`. |
+| `src/assets/lawn-program/lawn-with-treatment-hose.jpg` | Lawn service process section | Lawn-and-hose crop of WP `2025/11/lawn-fertilization-gonzales-grow-green-weed-control.jpg`; truck omitted. |
 | `/images/home/video-poster.webp` | Dereck intro video poster | From WP `2025/10/video_thumb_00_01.jpg` |
 | `/videos/dereck-intro.mp4` | Owner intro video | From WP `2025/10/Hello-Im-Dereck-with-Grow-Green-Weed-Control-1.mp4` |
 | `/videos/core-aeration.mp4` | Core aeration field explainer | From desktop `GrowGreen_Aeration_Facebook_Ad.mp4`; web-encoded 720×900 H.264 (~6 MB), `preload=metadata`; burnt-in captions (no separate VTT track) |

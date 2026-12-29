@@ -1,7 +1,16 @@
 ---
+import { Picture } from "astro:assets";
 import QuoteForm from "./QuoteForm.astro";
 import GoogleReviews from "./GoogleReviews.astro";
 import Breadcrumbs from "./Breadcrumbs.astro";
+import featuredLawn from "../assets/home/lush-green-front-lawn-landscaped-beds.jpg";
+import whiteHouseLawn from "../assets/lawn-program/white-house-front-lawn.jpg";
+import porchHouseLawn from "../assets/lawn-program/porch-house-front-lawn.jpg";
+import brickHomeLawn from "../assets/lawn-program/brick-home-side-lawn.jpg";
+import denseLawn from "../assets/lawn-program/dense-lawn-beside-walk.jpg";
+import sideLawn from "../assets/lawn-program/side-lawn-beside-driveway.jpg";
+import stripedLawn from "../assets/lawn-program/striped-lawn-with-drain.jpg";
+import hoseLawn from "../assets/lawn-program/lawn-with-treatment-hose.jpg";
 import { site } from "../data/site";
 import { coverageFaqAnswer, areaServedSchema } from "../data/service-areas";
 import { heroImageAlts } from "../data/hero-image-alts";
@@ -117,6 +126,29 @@ const seasons = [
         body: "Winterizer supports root health, a second pre-emergent extends weed prevention, and technicians spot-treat active weeds or fungus as needed.",
       },
     ],
+  },
+] as const;
+
+const lawnGallery = [
+  {
+    src: whiteHouseLawn,
+    alt: "Green front lawn in front of a white house with arched openings",
+    caption: "Front lawn and a white house with arched openings",
+  },
+  {
+    src: porchHouseLawn,
+    alt: "Front lawn and a white house with a covered porch",
+    caption: "Front lawn beside a covered porch",
+  },
+  {
+    src: brickHomeLawn,
+    alt: "Green lawn beside a brick home and a mulched shrub bed",
+    caption: "Lawn beside a brick home and shrub bed",
+  },
+  {
+    src: denseLawn,
+    alt: "Dense green lawn beside a brick home and a concrete walk",
+    caption: "Dense lawn beside a walkway",
   },
 ] as const;
 
@@ -361,6 +393,51 @@ function featureIcon(kind: (typeof features)[number]["icon"]) {
     </div>
   </section>
 
+  <section class="lawn-section lawn-photos motion-rise" aria-labelledby="ggl-photos-title">
+    <div class="lawn-inner">
+      <div class="lawn-photos__head">
+        <p class="lawn-kicker">Owner photography</p>
+        <h2 class="lawn-heading" id="ggl-photos-title">Lawns this program is built around</h2>
+        <p class="lawn-lead">
+          These are real photos from Grow Green work. They show residential turf, not a promised
+          result for every yard. Lawn condition still depends on weather, shade, watering, and care.
+        </p>
+      </div>
+      <figure class="lawn-photos__featured">
+        <Picture
+          src={featuredLawn}
+          alt="Lush green front lawn with landscaped beds, a drain, and a Grow Green yard sign"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(max-width: 1180px) calc(100vw - 2.25rem), 1180px"
+          formats={["avif", "webp"]}
+          fallbackFormat="jpg"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Front lawn with landscaped beds and a yard sign</figcaption>
+      </figure>
+      <div class="lawn-photos__grid">
+        {
+          lawnGallery.map((photo) => (
+            <figure class="lawn-photos__item">
+              <Picture
+                src={photo.src}
+                alt={photo.alt}
+                widths={[400, 640, 800]}
+                sizes="(max-width: 560px) calc(100vw - 1.5rem), (max-width: 1180px) calc((100vw - 3.5rem) / 2), 560px"
+                formats={["avif", "webp"]}
+                fallbackFormat="jpg"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <section class="lawn-intro lawn-section motion-rise" aria-labelledby="lawn-intro-title">
     <div class="lawn-inner lawn-intro__grid">
       <div>
@@ -450,8 +527,9 @@ function featureIcon(kind: (typeof features)[number]["icon"]) {
   </section>
 
   <section class="lawn-section lawn-local motion-rise" aria-labelledby="ggl-local-title">
-    <div class="lawn-inner lawn-local__grid">
-      <div class="lawn-local__copy">
+    <div class="lawn-inner">
+      <div class="lawn-local__grid">
+        <div class="lawn-local__copy">
         <p class="lawn-kicker">A program designed here</p>
         <h2 class="lawn-heading" id="ggl-local-title">
           Built for South Louisiana growing conditions—not a generic calendar.
@@ -461,9 +539,22 @@ function featureIcon(kind: (typeof features)[number]["icon"]) {
           aligned with the season you are in.
         </p>
         <p class="lawn-turf-line">Built for St. Augustine, centipede, zoysia, and bermuda lawns.</p>
-      </div>
+        <figure class="lawn-local__photo">
+          <Picture
+            src={stripedLawn}
+            alt="Striped green lawn with a drain grate and foundation plantings"
+            widths={[400, 640, 800]}
+            sizes="(max-width: 1050px) calc(100vw - 2.25rem), 420px"
+            formats={["avif", "webp"]}
+            fallbackFormat="jpg"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Striped lawn with a drain and foundation plantings</figcaption>
+        </figure>
+        </div>
 
-      <div class="lawn-feature-grid">
+        <div class="lawn-feature-grid">
         {
           features.map((feature) => (
             <article class="lawn-feature">
@@ -483,7 +574,21 @@ function featureIcon(kind: (typeof features)[number]["icon"]) {
             maintained also affect results. We will tell you what we see and what the lawn needs next.
           </p>
         </div>
+        </div>
       </div>
+      <figure class="lawn-local__wide">
+        <Picture
+          src={sideLawn}
+          alt="Side lawn beside a concrete driveway and a brick home"
+          widths={[400, 640, 800]}
+          sizes="(max-width: 760px) calc(100vw - 2.25rem), 720px"
+          formats={["avif", "webp"]}
+          fallbackFormat="jpg"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Side lawn along a driveway</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -630,6 +735,19 @@ function featureIcon(kind: (typeof features)[number]["icon"]) {
           ))
         }
       </div>
+      <figure class="lawn-process__photo">
+        <Picture
+          src={hoseLawn}
+          alt="Yellow treatment hose laid across a green lawn"
+          widths={[400, 640, 800]}
+          sizes="(max-width: 840px) calc(100vw - 2.25rem), 800px"
+          formats={["avif", "webp"]}
+          fallbackFormat="jpg"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Treatment hose laid across a green lawn</figcaption>
+      </figure>
     </div>
   </section>
 
