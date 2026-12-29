@@ -1,6 +1,8 @@
 ---
+import { Picture } from "astro:assets";
 import QuoteForm from "./QuoteForm.astro";
 import GoogleReviews from "./GoogleReviews.astro";
+import lushLawnPhoto from "../assets/home/lush-green-front-lawn-landscaped-beds.jpg";
 import { site } from "../data/site";
 import {
   areaServedSchema,
@@ -421,6 +423,31 @@ const serviceListJsonLd = {
               and nearby areas.</span
             >
           </div>
+
+          <figure class="turf-photo">
+            <div class="turf-photo-frame">
+              <Picture
+                src={lushLawnPhoto}
+                alt="Lush green front lawn with landscaped beds, a tree island, and a Grow Green yard sign"
+                widths={[480, 640, 800, 960, 1200]}
+                sizes="(max-width: 960px) calc(100vw - 68px), 600px"
+                formats={["avif", "webp"]}
+                fallbackFormat="jpg"
+                loading="lazy"
+                decoding="async"
+                class="turf-photo-img"
+              />
+              <img
+                class="turf-photo-logo"
+                src="/images/brand/logo.png"
+                alt=""
+                width="1024"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </figure>
         </div>
       </div>
 
