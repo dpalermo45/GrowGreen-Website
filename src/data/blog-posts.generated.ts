@@ -11,9 +11,75 @@ export type BlogPost = {
   list_items: string[];
   images: string[];
   alts: string[];
+  datePublished?: string;
+  dateModified?: string;
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    "slug": "january-lawn-care-south-louisiana",
+    "path": "/january-lawn-care-south-louisiana/",
+    "title": "January Lawn Care in South Louisiana: Start Your Plan Now",
+    "seoTitle": "January Lawn Care in South Louisiana | Grow Green",
+    "seoDesc": "Start January lawn care in South Louisiana with a soil sample, weed control, and potassium while turf is dormant. Fall is ideal; January is still a strong start.",
+    "priority": false,
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "headings": [
+      "What January lawn care looks like in South Louisiana",
+      "Start new accounts with a soil sample",
+      "Start the 8-step lawn treatment program in January",
+      "Pre-emergents and post-emergents in January",
+      "Stickers, burweed, and what January can still do",
+      "Early spring weeds you can still get ahead of",
+      "Why a little potassium belongs in a January plan",
+      "Insects and fungus are usually quiet in January",
+      "Why starting a plan now beats waiting for green-up",
+      "Simple January lawn habits that support the program",
+      "Start your January lawn plan with Grow Green",
+      "FAQs: January lawn care in South Louisiana"
+    ],
+    "paragraphs": [
+      "January is a smart time to start lawn care in South Louisiana. Warm-season grass is usually dormant, insects and fungus are typically quiet, and a soil sample plus the first visits of an 8-step lawn program can set the soil, weeds, and winter hardiness on a clear plan before spring growth returns.",
+      "Many homeowners look at a tan winter lawn and assume the yard can wait until it greens up. In our climate, waiting often means spring weeds get a head start, soil problems stay hidden, and the first warm weeks turn into catch-up work. There is never a bad time to get started. Fall is one of the best times to begin. January is still early enough to make a real difference.",
+      "South Louisiana winters are milder than much of the country, but January is typically the coldest month here. St. Augustine, centipede, zoysia, and bermuda slow down or go dormant. Top growth pauses. The lawn is conserving energy in the roots and crowns.",
+      "That quieter stretch is useful. It is a good window to read the soil, start weed control, and support winter hardiness without pushing leafy growth at the wrong time. A January plan is about preparation: healthier soil, fewer weeds heading into spring, and turf that can handle the remaining cold snaps.",
+      "On new accounts, we like to pull a soil sample in January. The lawn is quiet, the sample gives a baseline of the soil, and the rest of the year’s plan can follow the actual conditions under the turf instead of a generic fertilizer habit.",
+      "A professional soil sample looks at the chemistry that drives lawn performance: pH, organic matter, phosphorus, potassium, calcium, magnesium, salts, and micronutrients such as iron. Those numbers explain why two lawns on the same street can respond differently to the same fertilizer routine.",
+      "After the baseline, we start the 8-step lawn program right away. The January visit is built around weed control: pre-emergents for weeds that have not germinated yet, post-emergents for weeds that are already up, and a little potassium to help with winter hardening.",
+      "Our year-round program is a seasonal 8-round plan, with visits generally spaced about six weeks apart. Exact timing can shift with weather, turf type, and product labels. Starting in January means you join the calendar at the winter weed-control visit, then stay on the remaining rounds.",
+      "January weed control uses two tools for two different jobs. Pre-emergents help stop many weeds before they emerge. Post-emergents target weeds that are already growing, including annual bluegrass, chickweed, henbit, and lawn burweed.",
+      "Lawn burweed — the weed most people here call stickers or pickers — usually starts germinating in the fall. By January, the best prevention window for that generation has likely passed. Existing plants are still worth controlling while they are young and before spring burs harden.",
+      "January is late for some winter weeds and still early for others. A well-timed pre-emergent can help reduce some of the early-germinating spring weeds before they break through. A post-emergent pass can keep weeds that already germinated from thickening up while the lawn is dormant.",
+      "January is a poor month to push nitrogen and force a green lawn. Potassium supports winter hardening: stronger turf, better cold tolerance, and roots that are better prepared for the rest of winter.",
+      "At this time of year, insects and fungus usually are not the main issue. The lawn is dormant, and January’s colder weather keeps most lawn insects from being a practical problem. Later visits pick up insect and disease monitoring when those pressures actually show up.",
+      "A January plan gets the quiet work done first: soil baseline, weed prevention, post-emergent control, potassium support, and a calendar for the rest of the 8-step program. Fall remains one of the best times to start. January is still a strong start.",
+      "Keep leaves off the turf, avoid scalping dormant grass, water only if the soil is dry, stay off frozen or soggy turf, and skip heavy nitrogen until the lawn is ready to use it.",
+      "If your lawn is dormant, weedy, or simply overdue for a plan, January is a practical month to begin. Call (225) 461-3199 or request a free estimate. Office hours are Monday through Friday, 8 AM to 4 PM."
+    ],
+    "list_items": [
+      "January is a smart month to start a South Louisiana lawn plan while warm-season turf is dormant.",
+      "New accounts benefit from a soil sample and a treatment plan based on the soil baseline.",
+      "January visits focus on pre-emergent and post-emergent weed control plus potassium for winter hardening.",
+      "Fall is one of the best times to start; there is never a bad time to get a lawn plan underway."
+    ],
+    "images": [
+      "/images/blog/inline/january-dormant-south-louisiana-lawn.jpg",
+      "/images/blog/inline/january-lawn-soil-sample-probe.jpg",
+      "/images/blog/inline/january-lawn-soil-sample-cores.jpg",
+      "/images/blog/inline/january-lawn-treatment-hose-winter-turf.jpg",
+      "/images/blog/inline/january-lawn-burweed-winter-weed.jpg",
+      "/images/blog/inline/january-lawn-spring-goal-dense-turf.jpg"
+    ],
+    "alts": [
+      "Dormant tan St. Augustine lawn in South Louisiana during winter with a Grow Green yard sign",
+      "Soil probe pulling a lawn soil sample from the ground",
+      "Hand holding soil cores collected for a lawn soil test",
+      "Grow Green truck and treatment hose on a winter lawn with tan turf and green weeds",
+      "Low-growing lawn burweed with finely divided leaves in winter turf",
+      "Dense green front lawn with landscaped beds and a Grow Green yard sign"
+    ]
+  },
   {
     "slug": "common-lawn-insects-in-prairieville",
     "path": "/common-lawn-insects-in-prairieville/",

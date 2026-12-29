@@ -28,7 +28,6 @@ const { post, rich, articleHtml = null } = Astro.props;
 const topic = topicFor(post.slug, post.title);
 const thumb = thumbFor(post.slug);
 const lead = cleanExcerpt(post, 180);
-const minutes = readingMinutes(post, rich?.paragraphs || []);
 const related = relatedPostsFor(post.slug, topic, 3);
 const services = relatedServicesFor(topic);
 const video = blogVideoEmbeds[post.slug];
@@ -47,6 +46,10 @@ const generatedFallbackHtml =
     : null;
 const resolvedArticleHtml = (articleHtml && articleHtml.trim().length > 40 ? articleHtml : generatedFallbackHtml) || "";
 const hasFallbackHtml = Boolean(resolvedArticleHtml.trim().length > 40);
+const articlePlain = resolvedArticleHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const minutes = articlePlain.length > 40
+  ? readingMinutes({ ...post, paragraphs: [articlePlain] })
+  : readingMinutes(post, rich?.paragraphs || []);
 const takeaways = (rich?.list_items || [])
   .filter((item) => item.length > 20 && item.length < 140)
   .slice(0, 4);
@@ -73,6 +76,10 @@ const articleSchema = {
     },
   },
   about: topic,
+  ...(post.datePublished ? { datePublished: post.datePublished } : {}),
+  ...(post.dateModified || post.datePublished
+    ? { dateModified: post.dateModified || post.datePublished }
+    : {}),
 };
 
 const breadcrumbSchema = {

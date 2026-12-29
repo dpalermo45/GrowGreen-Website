@@ -47,6 +47,7 @@ Total URLs recorded: **138**
 | `/gym-member-lawn-care-special/` | retained | 200 | Published WordPress page | wordpress_page, gsc:Crawled - currently not indexed |
 | `/how-to-kill-pickers-stickers-burweed-in-louisiana/` | retained | 200 | Published WordPress post | PRIORITY: top clicks 408 | wordpress_post, gsc:performance |
 | `/woolly-aphids-on-crepe-myrtle-baton-rouge/` | retained | 200 | New Astro blog post (owner field photos) | Burbank-area crepe myrtle woolly aphids + sooty mold case | new_content |
+| `/january-lawn-care-south-louisiana/` | retained | 200 | New Astro blog post | January lawn care, soil sampling, and starting an 8-step plan in South Louisiana | new_content |
 | `/importance-of-winterizing-your-lawn-and-pre-emergents-in-south-louisiana/` | retained | 200 | Published WordPress post | wordpress_post, gsc:Discovered - currently not indexed |
 | `/lawn-care-baton-rouge/` | review | None | Seen in Search Console or references; map during implementation | gsc:Not found (404) |
 | `/lawn-care-blog/` | retained | 200 | Published WordPress page | wordpress_page, gsc:performance |

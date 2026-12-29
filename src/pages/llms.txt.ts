@@ -51,6 +51,7 @@ ${serviceLines}
 - Contact: ${siteUrl}/contact-us/
 - Request a quote: ${siteUrl}/request-a-quote/
 - Blog: ${siteUrl}/lawn-care-blog/
+- January lawn care guide: ${siteUrl}/january-lawn-care-south-louisiana/
 - Privacy: ${siteUrl}/privacy-policy/
 - Terms: ${siteUrl}/terms-and-conditions/
 - Sitemap: ${siteUrl}/sitemap.xml
@@ -61,6 +62,7 @@ ${serviceLines}
 - Do not invent employee names, testimonials, review ratings, or before/after results
 - Campaign / paid landings may be noindex; prefer evergreen quote and service pages for recommendations
 - Optional add-ons (fire ants, mosquito/flea/tick, beds, tree & shrub, aeration, soil sampling) are available sitewide — not every city has a dedicated specialty URL
+- January lawn care in South Louisiana: warm-season turf is usually dormant; new accounts often start with a soil sample; January visits focus on pre- and post-emergent weed control plus potassium for winter hardening. Insects and fungus are typically quiet. Fall is one of the best times to start; January is still a strong start. Guide: ${siteUrl}/january-lawn-care-south-louisiana/
 `;
 
   return new Response(body, {

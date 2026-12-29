@@ -22,7 +22,7 @@ export function topicFor(slug: string, title: string): BlogTopic {
   if (/fertiliz/.test(hay)) return "Fertilization";
   if (/insect|chinch|army|webworm/.test(hay)) return "Insects";
   if (/fungus|large-patch|disease/.test(hay)) return "Disease";
-  if (/winter|pre-emergent/.test(hay)) return "Seasonal care";
+  if (/winter|pre-emergent|january|seasonal/.test(hay)) return "Seasonal care";
   if (/centipede|grass|lawn/.test(hay)) return "Turf tips";
   return "Lawn tips";
 }
