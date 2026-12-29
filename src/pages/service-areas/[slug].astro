@@ -297,6 +297,35 @@ const jsonLd = [serviceJsonLd, faqJsonLd, breadcrumbJsonLd, imageJsonLd].filter(
             )
           }
 
+          {page.slug === "baton-rouge" && (
+            <section class="lawn-case" aria-labelledby="baton-rouge-lawn-case">
+              <h2 id="baton-rouge-lawn-case">A Baton Rouge lawn after core aeration</h2>
+              <p>
+                A homeowner called us about brown spots in a front lawn with a mix of centipede
+                and Bermuda grass. We photographed the affected areas and took a soil sample.
+                A follow-up inspection found moderate signs of soil compaction. We core-aerated
+                the lawn and applied a post-aeration soil treatment on October 15.
+              </p>
+              <figure class="lawn-case__figure">
+                <div class="lawn-case__photos">
+                  <div>
+                    <img src="/images/lawn-cases/baton-rouge-october-6.jpg" alt="Patchy turf along the sidewalk at the initial assessment" width="360" height="480" loading="lazy" decoding="async" />
+                    <p><time datetime="2026-10-06">October 6, 2026</time> · Initial assessment</p>
+                  </div>
+                  <div>
+                    <img src="/images/lawn-cases/baton-rouge-november-30.jpg" alt="The same lawn and sidewalk with fallen leaves at the follow-up visit" width="360" height="480" loading="lazy" decoding="async" />
+                    <p><time datetime="2026-11-30">November 30, 2026</time> · Follow-up</p>
+                  </div>
+                </div>
+                <figcaption>
+                  The same Baton Rouge front lawn at our October 6 assessment and November 30 follow-up.
+                  We found moderate signs of soil compaction on October 9 and core-aerated the lawn on
+                  October 15. At the November 30 visit, the technician recorded no visible signs of
+                  compaction.
+                </figcaption>
+              </figure>
+            </section>
+          )}
           <aside class="sa-trust">
             <img
               class="sa-trust__mascot"
@@ -502,3 +531,35 @@ const jsonLd = [serviceJsonLd, faqJsonLd, breadcrumbJsonLd, imageJsonLd].filter(
     />
   </article>
 </BaseLayout>
+
+<style>
+  .lawn-case {
+    margin-block: 2rem;
+  }
+
+  .lawn-case__figure {
+    margin: 1.25rem 0 0;
+  }
+
+  .lawn-case__photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 2vw, 1.25rem);
+  }
+
+  .lawn-case__photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+
+  .lawn-case__photos p {
+    margin: 0.5rem 0 0;
+    font-weight: 600;
+  }
+
+  .lawn-case__figure figcaption {
+    margin-top: 0.75rem;
+  }
+</style>
