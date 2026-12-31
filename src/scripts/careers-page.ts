@@ -708,14 +708,14 @@ function boot() {
         signal: controller.signal,
       });
       const text = await response.text();
-      let payload: Record<string, unknown> = {};
+      let result: Record<string, unknown> = {};
       try {
-        payload = text ? JSON.parse(text) : {};
+        result = text ? JSON.parse(text) : {};
       } catch {
-        payload = {};
+        result = {};
       }
 
-      if (response.status === 201 && payload.ok === true) {
+      if (response.status === 201 && result.ok === true) {
         const experience = one<HTMLElement>("#ggc-form-experience");
         const success = one<HTMLElement>("#ggc-success");
         if (experience) experience.hidden = true;
@@ -727,10 +727,10 @@ function boot() {
         return;
       }
 
-      if (payload.field_errors && typeof payload.field_errors === "object") {
+      if (result.field_errors && typeof result.field_errors === "object") {
         showServerErrors(
-          payload.field_errors as Record<string, string | string[]>,
-          typeof payload.error === "string" ? payload.error : undefined,
+          result.field_errors as Record<string, string | string[]>,
+          typeof result.error === "string" ? result.error : undefined,
         );
       } else if (response.status === 429) {
         showMessage(
@@ -748,7 +748,7 @@ function boot() {
         showMessage("The application could not be accepted from this page. Please refresh and try again.", "error");
       } else {
         showMessage(
-          (typeof payload.error === "string" && payload.error) ||
+          (typeof result.error === "string" && result.error) ||
             "We could not submit your application. Please check your information and try again.",
           "error",
         );
