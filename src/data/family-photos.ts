@@ -26,3 +26,12 @@ export const communityTrunkOrTreat = {
   width: 960,
   height: 720,
 } as const;
+
+export const communityTentBooth = {
+  alt: "Grow Green Weed Control tent booth with a branded canopy, mascot graphics, wreaths, and handmade wooden Christmas trees",
+  src: "/images/home/community-tent-booth-960.webp",
+  srcset:
+    "/images/home/community-tent-booth-640.webp 640w, /images/home/community-tent-booth-960.webp 960w, /images/home/community-tent-booth-1280.webp 1280w",
+  width: 960,
+  height: 720,
+} as const;

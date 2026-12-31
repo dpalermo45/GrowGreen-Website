@@ -619,7 +619,7 @@
   padding: clamp(3.1rem, 6vw, 4.75rem) 22px;
 }
 #gg-home-family .family-header {
-  max-width: 40rem;
+  max-width: 46rem;
   margin: 0 0 1.75rem;
 }
 #gg-home-family .eyebrow {
@@ -652,13 +652,33 @@
   font-size: 1.02rem;
   line-height: 1.65;
 }
+#gg-home-family .family-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.05rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+#gg-home-family .family-points li {
+  padding: 0.42rem 0.75rem;
+  border: 1px solid #d5e3d9;
+  border-radius: 999px;
+  background: #fff;
+  color: #1a522c;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
 #gg-home-family .family-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  gap: 1.15rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto auto;
+  gap: 1rem;
+  align-items: stretch;
 }
 #gg-home-family .family-card {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   overflow: hidden;
   border: 1px solid #d5e3d9;
@@ -672,13 +692,18 @@
   height: auto;
   object-fit: cover;
 }
+#gg-home-family .family-card--portrait {
+  grid-row: 1 / span 2;
+}
 #gg-home-family .family-card--portrait img {
-  aspect-ratio: 4 / 5;
-  object-position: center 42%;
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-position: center 38%;
 }
 #gg-home-family .family-card--landscape img {
-  aspect-ratio: 4 / 3;
-  object-position: center 55%;
+  aspect-ratio: 16 / 10;
+  object-position: center 52%;
 }
 #gg-home-family .family-card figcaption {
   padding: 0.85rem 1rem 1rem;
@@ -699,10 +724,17 @@
 @media (max-width: 800px) {
   #gg-home-family .family-grid {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
   }
-  #gg-home-family .family-card--portrait img,
+  #gg-home-family .family-card--portrait {
+    grid-row: auto;
+  }
+  #gg-home-family .family-card--portrait img {
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+  }
   #gg-home-family .family-card--landscape img {
-    height: auto;
+    aspect-ratio: 4 / 3;
   }
 }
 @media (max-width: 620px) {

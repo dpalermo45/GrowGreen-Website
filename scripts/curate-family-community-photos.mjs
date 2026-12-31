@@ -11,6 +11,8 @@ const familySrc =
   "/mnt/c/Users/dpale/.grok/agent-host-daemon/projects/wsl-localhost-Ubuntu-22-04-home-dpalermo45-projects-GrowGreen-Website/assets/Family_-_Grow_Green_Hat_at_Ball_Field-daa18504-cb37-4700-b4bf-c95b7e59f3b8.jpg";
 const communitySrc =
   "/mnt/c/Users/dpale/.grok/agent-host-daemon/projects/wsl-localhost-Ubuntu-22-04-home-dpalermo45-projects-GrowGreen-Website/assets/Halloween_Community_Booth_-_Green_Costume-5f40b9f7-c734-4964-b8c6-3d5d1c3f2f09.jpg";
+const tentSrc =
+  "/mnt/c/Users/dpale/.grok/agent-host-daemon/projects/wsl-localhost-Ubuntu-22-04-home-dpalermo45-projects-GrowGreen-Website/assets/image0-22c8cd6b-caf1-4dc6-9e06-82d090ed8a97.jpg";
 
 const aboutDir = path.join(root, "public/images/about");
 const homeDir = path.join(root, "public/images/home");
@@ -88,6 +90,9 @@ await writeLadder(familySrc, aboutDir, "owner-with-son-ballfield", [640, 960, 12
 });
 await writePortraitCrops(familySrc, aboutDir, "owner-with-son-ballfield");
 await writeLadder(communitySrc, homeDir, "community-trunk-or-treat", [640, 960, 1280, 1600], {
+  jpegWidth: 1600,
+});
+await writeLadder(tentSrc, homeDir, "community-tent-booth", [640, 960, 1280, 1600], {
   jpegWidth: 1600,
 });
 

@@ -11,7 +11,11 @@ import {
   serviceAreaCount,
 } from "../data/service-areas";
 import { heroImageAlts } from "../data/hero-image-alts";
-import { communityTrunkOrTreat, ownerWithSonBallfield } from "../data/family-photos";
+import {
+  communityTentBooth,
+  communityTrunkOrTreat,
+  ownerWithSonBallfield,
+} from "../data/family-photos";
 import "../styles/homepage.css";
 
 const checkSvg = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -240,12 +244,18 @@ const serviceListJsonLd = {
   <section id="gg-home-family" aria-labelledby="gg-family-title">
     <div class="family-wrap">
       <header class="family-header">
-        <p class="eyebrow">Family-owned · Firefighter-owned</p>
-        <h2 id="gg-family-title">A local family business, in the community.</h2>
+        <p class="eyebrow">Family-owned · Firefighter-owned · Independent</p>
+        <h2 id="gg-family-title">Lawn treatments are the whole business.</h2>
         <p class="family-lead">
-          Grow Green is family-operated and firefighter-owned in {site.address.city}. Family time at
-          the ball field, and a community trunk-or-treat event.
+          Grow Green is the only company in Baton Rouge that specializes in lawn treatments. We have
+          not sold to private equity, and we are not a franchise. We are a local, family-operated
+          team based in {site.address.city}.
         </p>
+        <ul class="family-points">
+          <li>Lawn-treatment specialists</li>
+          <li>Independently owned</li>
+          <li>Not a franchise</li>
+        </ul>
       </header>
 
       <div class="family-grid">
@@ -274,7 +284,21 @@ const serviceListJsonLd = {
             loading="lazy"
             decoding="async"
           />
-          <figcaption>Grow Green at a community trunk-or-treat event.</figcaption>
+          <figcaption>Trunk-or-treat with the Grow Green crew.</figcaption>
+        </figure>
+
+        <figure class="family-card family-card--landscape">
+          <img
+            src={communityTentBooth.src}
+            srcset={communityTentBooth.srcset}
+            sizes="(max-width: 800px) 92vw, 640px"
+            width={communityTentBooth.width}
+            height={communityTentBooth.height}
+            alt={communityTentBooth.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>The Grow Green tent at a community event.</figcaption>
         </figure>
       </div>
 
