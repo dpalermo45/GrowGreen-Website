@@ -66,7 +66,9 @@ All paths under `/images/mascot/`. Original owner art — do not redraw or disto
 | `/videos/grow-green-trust-ad.mp4` | Owner trust ad (Dereck) | From desktop `GrowGreen_Trust_Ad_Smooth_Feed_4x5.mp4`; web-encoded 720×900 H.264 (~5.7 MB), `preload=metadata`; burnt-in captions; used on St. Tammany / Tangipahoa / Jefferson parish hubs |
 | `/images/parishes/grow-green-trust-ad-poster.webp` | Trust-ad video poster | Frame from same source (~640×800 WebP) |
 | `/images/services/zoysia.webp` | Zoysia lawn service card | From WP `2022/09/zoysia.jpg` |
-| `/images/about/owner-family.jpg` (+ webp/sizes) | Owner Dereck Palermo with his son | From WP 2026/04 upload |
+| `/images/about/owner-family.jpg` (+ webp/sizes) | Owner Dereck Palermo with his son beside the branded truck | From WP 2026/04 upload; still used on About, tree/shrub, fungus, and insects pages |
+| `/images/about/owner-with-son-ballfield.jpg` (+ webp/avif/sizes) | Owner Dereck with his son at a ball field | Owner photo, Dec 2026. Full portrait plus 4:5 `*-portrait-*` crops for service-page cards. Used on homepage, services hub, core aeration, liquid aeration, soil sample, and mosquito/flea/tick |
+| `/images/home/community-trunk-or-treat.jpg` (+ webp/avif/sizes) | Grow Green community booth at a trunk-or-treat event | Owner photo, Dec 2026. Homepage family/community section |
 | `/images/hero/lawn-hero.jpg` (+ webp) | Supporting lawn photography | From WP `lawn-treatment-ascension-parish-scaled.jpg` — not labeled as a specific customer property |
 | `/images/hero/cover.webp` | Homepage hero background | Authentic lush lawn + yard sign |
 | `/images/services/*.webp` | Service card photography | Ant mound, mosquito, soil sampling, core aeration |

@@ -3,6 +3,7 @@ import QuoteForm from "./QuoteForm.astro";
 import { site } from "../data/site";
 import { coverageFaqAnswer, coverageShortPhrase, areaServedSchema } from "../data/service-areas";
 import { heroImageAlts } from "../data/hero-image-alts";
+import { ownerWithSonBallfield } from "../data/family-photos";
 import "../styles/liquid-aeration.css";
 
 const source = "Liquid Aeration Service Page";
@@ -505,12 +506,12 @@ const breadcrumbSchema = {
       <figure class="liquid-owner">
         <img
           class="liquid-local__photo"
-          src="/images/services/liquid-aeration-local-960.webp"
-          srcset="/images/about/owner-with-son-640.webp 640w, /images/services/liquid-aeration-local-960.webp 960w, /images/about/owner-with-son-1280.webp 1280w"
+          src={ownerWithSonBallfield.portrait.src}
+          srcset={ownerWithSonBallfield.portrait.srcset}
           sizes="(max-width: 900px) 90vw, 420px"
-          width="960"
-          height="1200"
-          alt="Grow Green owner with his son beside a branded Grow Green service truck"
+          width={ownerWithSonBallfield.portrait.width}
+          height={ownerWithSonBallfield.portrait.height}
+          alt={ownerWithSonBallfield.alt}
           loading="lazy"
           decoding="async"
         />

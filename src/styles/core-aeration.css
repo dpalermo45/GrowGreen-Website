@@ -1240,6 +1240,7 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center 42%;
   border-radius: 1.15rem;
   box-shadow: 0 20px 44px rgba(16, 44, 27, 0.16);
 }

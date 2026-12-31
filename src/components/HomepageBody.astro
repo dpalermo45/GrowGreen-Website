@@ -11,6 +11,7 @@ import {
   serviceAreaCount,
 } from "../data/service-areas";
 import { heroImageAlts } from "../data/hero-image-alts";
+import { communityTrunkOrTreat, ownerWithSonBallfield } from "../data/family-photos";
 import "../styles/homepage.css";
 
 const checkSvg = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -235,7 +236,55 @@ const serviceListJsonLd = {
     </div>
   </section>
 
-  <!-- 3. How it works -->
+  <!-- 3. Family and community photos -->
+  <section id="gg-home-family" aria-labelledby="gg-family-title">
+    <div class="family-wrap">
+      <header class="family-header">
+        <p class="eyebrow">Family-owned · Firefighter-owned</p>
+        <h2 id="gg-family-title">A local family business, in the community.</h2>
+        <p class="family-lead">
+          Grow Green is family-operated and firefighter-owned in {site.address.city}. Family time at
+          the ball field, and a community trunk-or-treat event.
+        </p>
+      </header>
+
+      <div class="family-grid">
+        <figure class="family-card family-card--portrait">
+          <img
+            src={ownerWithSonBallfield.full.src}
+            srcset={ownerWithSonBallfield.full.srcset}
+            sizes="(max-width: 800px) 92vw, 420px"
+            width={ownerWithSonBallfield.full.width}
+            height={ownerWithSonBallfield.full.height}
+            alt={ownerWithSonBallfield.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Dereck with his son at a ball field.</figcaption>
+        </figure>
+
+        <figure class="family-card family-card--landscape">
+          <img
+            src={communityTrunkOrTreat.src}
+            srcset={communityTrunkOrTreat.srcset}
+            sizes="(max-width: 800px) 92vw, 640px"
+            width={communityTrunkOrTreat.width}
+            height={communityTrunkOrTreat.height}
+            alt={communityTrunkOrTreat.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Grow Green at a community trunk-or-treat event.</figcaption>
+        </figure>
+      </div>
+
+      <p class="family-more">
+        <a href="/about-us/">Meet the local team →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. How it works -->
   <section id="gg-how-it-works" aria-label="How Grow Green lawn treatment works">
     <div class="process-wrap">
       <header class="process-header">
@@ -297,7 +346,7 @@ const serviceListJsonLd = {
     </div>
   </section>
 
-  <!-- 4. Signature program -->
+  <!-- 5. Signature program -->
   <section id="gg-about-program" aria-labelledby="gg-program-title">
     <div class="program-wrap">
       <header class="program-header">
@@ -454,7 +503,7 @@ const serviceListJsonLd = {
     </div>
   </section>
 
-  <!-- 5. Services + areas -->
+  <!-- 6. Services + areas -->
   <section id="gg-services-home" aria-label="Grow Green lawn and pest services">
     <div class="services-wrap">
       <header class="services-header">
@@ -512,7 +561,7 @@ const serviceListJsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(serviceListJsonLd)} />
   </section>
 
-  <!-- 6. Concrete benefits (distinct from owner intro; work photo) -->
+  <!-- 7. Concrete benefits (distinct from owner intro; work photo) -->
   <section id="gg-why-choose" aria-labelledby="gg-why-title">
     <div class="why-wrap">
       <div class="why-grid">
@@ -589,14 +638,14 @@ const serviceListJsonLd = {
     </div>
   </section>
 
-  <!-- 7. Google reviews (cached Business Profile API; falls back to profile link) -->
+  <!-- 8. Google reviews (cached Business Profile API; falls back to profile link) -->
   <GoogleReviews
     id="gg-home-reviews"
     heading="What neighbors say on Google"
     lead="Recent five-star write-ups about our technicians, communication, and lawn treatments."
   />
 
-  <!-- 8. Final estimate CTA -->
+  <!-- 9. Final estimate CTA -->
   <section id="gg-quote-banner" aria-labelledby="ggq-title">
     <div class="ggq-wrap">
       <div class="ggq-grid">
