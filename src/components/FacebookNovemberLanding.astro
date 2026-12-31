@@ -15,13 +15,17 @@ import {
   type FacebookFunnelLandingState,
 } from "../lib/facebook/landing";
 
+import type { FacebookAdArea } from "../lib/facebook/area";
+
 interface Props {
   campaign: CampaignOffer;
   offerActive: boolean;
   funnel?: FacebookFunnelLandingState | null;
+  /** The ad's city, when the ad link names exactly one area. */
+  area?: FacebookAdArea | null;
 }
 
-const { campaign, offerActive: campaignOfferActive, funnel = null } = Astro.props;
+const { campaign, offerActive: campaignOfferActive, funnel = null, area = null } = Astro.props;
 
 const mapToken = import.meta.env.PUBLIC_MAPBOX_TOKEN || "";
 const seasonOverride = (import.meta.env.PUBLIC_FB_ESTIMATE_SEASON || "").trim();
@@ -87,7 +91,9 @@ const seasonNoteBody = funnelCopy
   : useSeasonalLanding
     ? seasonal.seasonNoteBody
     : "Weed prevention is part of a year-round plan. Starting now lets us review your lawn and plan the next steps through the cooler months and into spring. We’ll explain what your lawn needs in your estimate.";
-const kicker = funnelCopy
+const kicker = area
+  ? `Serving ${area.label} · Local lawn experts`
+  : funnelCopy
   ? funnelCopy.kicker
   : useSeasonalLanding
     ? seasonal.kicker
@@ -479,7 +485,7 @@ const campaignField = (key: string) => {
                   id="gg-city"
                   name="city"
                   type="text"
-                  placeholder="Prairieville"
+                  placeholder={area?.cityExample ?? "Prairieville"}
                   required
                   minlength="2"
                   maxlength="80"
@@ -497,7 +503,7 @@ const campaignField = (key: string) => {
                   id="gg-zip"
                   name="zip"
                   type="text"
-                  placeholder="70769"
+                  placeholder={area?.zipExample ?? "70769"}
                   required
                   inputmode="numeric"
                   pattern="[0-9]{5}"
@@ -775,8 +781,9 @@ const campaignField = (key: string) => {
         <span class="gg-section-label">Your neighbors in lawn care</span>
         <h2>Local roots. Care you can count on.</h2>
         <p>
-          Grow Green is a family-owned, firefighter-owned lawn treatment company serving the Greater
-          Baton Rouge area. We believe good service starts with showing up, doing the work and
+          Grow Green is a family-owned, firefighter-owned lawn treatment company serving {
+            area ? `${area.label} and South Louisiana` : "the Greater Baton Rouge area"
+          }. We believe good service starts with showing up, doing the work and
           keeping you informed.
         </p>
         <ul class="gg-local-list">
@@ -786,8 +793,11 @@ const campaignField = (key: string) => {
           <li>Spread program costs with level monthly billing.</li>
         </ul>
         <p class="gg-service-area">
-          <strong>Serving</strong> Prairieville, Gonzales, Baton Rouge, Denham Springs, Walker,
-          Central, Zachary and surrounding communities. We’ll confirm availability for your address.
+          <strong>Serving</strong> {
+            area
+              ? area.towns
+              : "Prairieville, Gonzales, Baton Rouge, Denham Springs, Walker, Central, Zachary"
+          } and surrounding communities. We’ll confirm availability for your address.
         </p>
         <button class="gg-scroll-button gg-local-cta" type="button" data-scroll-to-estimate>
           {funnelCopy

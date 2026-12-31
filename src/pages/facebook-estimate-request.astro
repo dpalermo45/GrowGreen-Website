@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import FacebookNovemberLanding from "../components/FacebookNovemberLanding.astro";
 import { campaignBySlug, campaignRobotsMeta } from "../data/campaigns";
 import { resolveFacebookFunnelLanding } from "../lib/facebook/landing";
+import { resolveFacebookAdArea } from "../lib/facebook/area";
 import { resolveServerEnv } from "../lib/loadDotEnv";
 
 export const prerender = false;
@@ -32,5 +33,6 @@ const description = funnel.enabled
     campaign={campaign}
     offerActive={false}
     funnel={funnel.enabled ? funnel : null}
+    area={resolveFacebookAdArea(Astro.url.searchParams)}
   />
 </BaseLayout>
