@@ -78,6 +78,11 @@ describe('public estimate proxy', () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
+  it('lets the accept and decline forms send a real Origin without leaking the link off-site', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => crmResponse('Proposal', { 'Referrer-Policy': 'no-referrer' })));
+    expect((await call()).headers.get('referrer-policy')).toBe('same-origin');
+  });
+
   it('serves the estimate confirmation as a read-only, same-token route', async () => {
     const fetcher = vi.fn(async () => crmResponse('Thank you'));
     vi.stubGlobal('fetch', fetcher);

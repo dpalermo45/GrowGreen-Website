@@ -118,7 +118,8 @@ export async function proxyPublicEstimate(request: Request, url: URL): Promise<R
       }
     }
     outgoing.set('Cache-Control', asset ? (upstream.headers.get('cache-control') || 'no-cache') : 'private, no-store');
-    outgoing.set('Referrer-Policy', 'no-referrer');
+    // Not no-referrer: browsers then post forms with Origin: null, which the origin check above rejects.
+    outgoing.set('Referrer-Policy', 'same-origin');
     outgoing.set('X-Robots-Tag', 'noindex, nofollow');
     if (!asset) {
       outgoing.set('X-GGWC-Estimate-Route', 'v1');
